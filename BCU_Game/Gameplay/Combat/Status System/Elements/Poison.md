@@ -683,7 +683,7 @@ Poison participates in combinations with compatible completed elemental and phys
 |[[Ice]]|[[Venomous Stasis]]|
 |[[Lightning]]|[[Synaptic Overload]]|
 |[[Slash]]|[[Viral Wounds]]|
-|[[Impact]]|[[x Corrosion]]|
+|[[Impact]]|[[Corrosion]]|
 |[[Puncture]]|[[x Toxic Infiltration]]|
 ### Toxic Combustion
 
@@ -890,5 +890,5 @@ Remaining development primarily concerns numerical balancing, specific applicati
 - [[Venomous Stasis]]
 - [[Synaptic Overload]]
 - [[Viral Wounds]]
-- [[x Corrosion]]
+- [[Corrosion]]
 - [[x Toxic Infiltration]]

@@ -408,4 +408,4 @@
 - [[Shattering Voltage]]
 - [[Thermal Fracture]]
 - [[Disruption]]
-- [[x Corrosion]]
+- [[Corrosion]]

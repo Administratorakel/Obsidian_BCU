@@ -1357,9 +1357,9 @@ See [[Poison]].
 |Element|Combination|Proposed Effect|
 |---|---|---|
 |Fire|[[Thermal Fracture]]|Heat weakens damaged defensive structures, amplifying flat DEF reduction.|
-|Ice|[[x Shatter]]|Brittle defensive structures break upon receiving powerful hits, increasing percentage-based DEF reduction.|
+|Ice|[[Shatter]]|Brittle defensive structures break upon receiving powerful hits, increasing percentage-based DEF reduction.|
 |Lightning|[[Disruption]]|Interferes with stabilization, slowing defensive restoration and status decay.|
-|Poison|[[x Corrosion]]|Gradually increases physical and magical DEF reduction throughout its duration.|
+|Poison|[[Corrosion]]|Gradually increases physical and magical DEF reduction throughout its duration.|
 
 ### Proposed Puncture Combinations
 
@@ -1388,7 +1388,7 @@ The following combinations require review following the redesign of Poison:
 - [[Venomous Stasis]]
 - [[Synaptic Overload]]
 - [[Viral Wounds]]
-- [[x Corrosion]]
+- [[Corrosion]]
 - [[x Toxic Infiltration]]
 
 Previous mechanics relying on conventional Poison DoT are no longer automatically valid.
@@ -1828,9 +1828,9 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Conductive Wounds]]
 - [[Viral Wounds]]
 - [[Thermal Fracture]]
-- [[x Shatter]]
+- [[Shatter]]
 - [[Disruption]]
-- [[x Corrosion]]
+- [[Corrosion]]
 - [[x Internal Combustion]]
 - [[x Frost Penetration]]
 - [[x Short Circuit]]

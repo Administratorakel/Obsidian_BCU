@@ -709,7 +709,7 @@ When six Lightning stacks are reached during Disruption:
 - [[Ice]]
 - [[Shatter]]
 - [[Thermal Fracture]]
-- [[x Corrosion]]
+- [[Corrosion]]
 - [[Conductive Wounds]]
 - [[Shattering Voltage]]
 - [[Damage Calculation]]

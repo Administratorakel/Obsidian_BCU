@@ -801,7 +801,7 @@ Different groups maintain independent:
 
 |Partner|Required State|Combination[[Shatter]]-|
 |[[Slash]]|Laceration|[[Frozen Wounds]]|
-|[[Impact]]|Fracture|[[x Shatter]] (proposed)|
+|[[Impact]]|Fracture|[[Shatter]] (proposed)|
 |[[Puncture]]|Breach|[[x Frost Penetration]] (proposed)|
 
 ### Cool Combustion

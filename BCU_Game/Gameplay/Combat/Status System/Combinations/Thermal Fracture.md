@@ -678,4 +678,4 @@ Enemy B:
 - [[Puncture]]
 - [[Damage Calculation]]
 - [[Disruption]]
-- [[x Corrosion]]
+- [[Corrosion]]
