@@ -959,7 +959,7 @@ The primary target's immunity does not affect the surrounding enemies' incoming 
 |Partner|Required State|Combination|
 |---|---|---|
 |[[Slash]]|Laceration|[[Cauterization]]|
-|[[Impact]]|Fracture|[[x Thermal Fracture]] (proposed)|
+|[[Impact]]|Fracture|[[Thermal Fracture]] (proposed)|
 |[[Puncture]]|Breach|[[x Internal Combustion]] (proposed)|
 
 ### Individual Combination Rules

@@ -1349,16 +1349,16 @@ See [[Poison]].
 |---|---|
 |Fire|[[Cauterization]]|
 |Ice|[[Frozen Wounds]]|
-|Lightning|[[Conductive Wounds]]|
+[[Shatter]]Conductive Wounds]]|
 |Poison|[[Viral Wounds]]|
 
 ### Proposed Impact Combinations
 
 |Element|Combination|Proposed Effect|
 |---|---|---|
-|Fire|[[x Thermal Fracture]]|Heat weakens damaged defensive structures, amplifying flat DEF reduction.|
+|Fire|[[Thermal Fracture]]|Heat weakens damaged defensive structures, amplifying flat DEF reduction.|
 |Ice|[[x Shatter]]|Brittle defensive structures break upon receiving powerful hits, increasing percentage-based DEF reduction.|
-|Lightning|[[x Disruption]]|Interferes with stabilization, slowing defensive restoration and status decay.|
+|Lightning|[[Disruption]]|Interferes with stabilization, slowing defensive restoration and status decay.|
 |Poison|[[x Corrosion]]|Gradually increases physical and magical DEF reduction throughout its duration.|
 
 ### Proposed Puncture Combinations
@@ -1817,9 +1817,7 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Participation and Loot]]
 - [[Companions]]
 
-### Status Combinations
-
-- [[Cool Combustion]]
+### Status Combina[[Shatter]]ol Combustion]]
 - [[Arc Combustion]]
 - [[Toxic Combustion]]
 - [[Shattering Voltage]]
@@ -1829,9 +1827,9 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Frozen Wounds]]
 - [[Conductive Wounds]]
 - [[Viral Wounds]]
-- [[x Thermal Fracture]]
+- [[Thermal Fracture]]
 - [[x Shatter]]
-- [[x Disruption]]
+- [[Disruption]]
 - [[x Corrosion]]
 - [[x Internal Combustion]]
 - [[x Frost Penetration]]
