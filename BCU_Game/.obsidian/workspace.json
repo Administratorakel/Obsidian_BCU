@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Resistance.md",
+                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Combinations.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Status Resistance"
+              "title": "Status Combinations"
             }
           }
         ]
@@ -190,11 +190,13 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Core Mechanics/Status Application.md",
+    "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
+    "Gameplay/Combat/Status System/Core Mechanics/Status Resistance.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Ownership.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Damage.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Duration.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Stacking.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Status Application.md",
     "Gameplay/Combat/Status System/Development/Status Consolidation.md",
     "Gameplay/Combat/Status System/Development/Status Visuals.md",
     "Gameplay/Combat/Status System/Development/Status Balancing.md",
@@ -202,9 +204,7 @@
     "Gameplay/Combat/Status System/Development",
     "Gameplay/Combat/Status System/Core Mechanics/Development.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Combinations.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Status Resistance.md",
     "Gameplay/Combat/Combat Philosophies/Weapons/Shield (Weapon).md",
     "Gameplay/Combat/Status System/Core Mechanics",
     "Gameplay/Combat/Combat Philosophies/Skirmisher/Dual Guns.md",

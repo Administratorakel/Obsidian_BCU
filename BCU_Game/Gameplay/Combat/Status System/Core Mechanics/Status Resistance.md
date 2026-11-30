@@ -171,9 +171,6 @@ Assuming 50% Final Status Chance:
 
 ### Remaining Development
 
-- Minimum Effective Status Chance.
-- Maximum Status Chance Resistance.
-- Aggregation of multiple Status Chance Vulnerability sources.
 - Implementation of innate negative resistance.
 - Player access to Status Chance Resistance.
 
