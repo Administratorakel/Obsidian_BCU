@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Core Mechanics/Development/Status Consolidation.md",
+                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Application.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Status Consolidation"
+              "title": "Status Application"
             }
           }
         ]
@@ -190,11 +190,11 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
-    "Gameplay/Combat/Status System/Core Mechanics/Development/Status Visuals.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Development/Status Consolidation.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Development/Status Balancing.md",
+    "Gameplay/Combat/Status System/Development/Status Consolidation.md",
+    "Gameplay/Combat/Status System/Development/Status Visuals.md",
+    "Gameplay/Combat/Status System/Development/Status Balancing.md",
     "Gameplay/Combat/Status System/Core Mechanics/World Stabilization.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Development",
+    "Gameplay/Combat/Status System/Development",
     "Gameplay/Combat/Status System/Core Mechanics/Development.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
