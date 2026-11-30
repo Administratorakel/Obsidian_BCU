@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
+                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Status Cleansing"
+              "title": "Status Spreading"
             }
           }
         ]
@@ -190,8 +190,8 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
-    "Gameplay/Combat/Status System/Combinations/Cauterization.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
+    "Gameplay/Combat/Status System/Combinations/Cauterization.md",
     "Gameplay/Combat/Status System/Core Mechanics/World Stabilization.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Stacking.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
