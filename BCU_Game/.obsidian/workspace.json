@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Elements/Ice.md",
+                "file": "Gameplay/Combat/Status System/Combinations/Frost Penetration.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Ice"
+              "title": "Frost Penetration"
             }
           }
         ]
@@ -190,6 +190,9 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Combinations/Shattering Voltage.md",
+    "Gameplay/Combat/Status System/Combinations/Conductive Wounds.md",
+    "Gameplay/Combat/Status System/Elements/Ice.md",
     "Gameplay/Combat/Status System/Physical/Puncture.md",
     "Gameplay/Combat/Status System/Combinations/Corrosion.md",
     "Gameplay/Combat/Status System/Combinations/Impact & Poison.md",
@@ -198,7 +201,6 @@
     "Gameplay/Combat/Status System/Combinations/Thermal Fracture.md",
     "Gameplay/Combat/Status System/Combinations/Thermal Fracture.md",
     "Gameplay/Combat/Status System/Combinations/Shatter.md",
-    "Gameplay/Combat/Status System/Elements/Ice.md",
     "Gameplay/Combat/Status System/Elements/Lightning.md",
     "Gameplay/Combat/Status System/Combinations/Synaptic Overload.md",
     "Gameplay/Combat/Status System/Status.md",
@@ -206,11 +208,9 @@
     "Gameplay/Combat/Status System/Combinations/x Cryotoxicity.md",
     "Gameplay/Combat/Status System/Combinations/Viral Wounds.md",
     "Gameplay/Combat/Status System/Combinations/x Viral Wounds.md",
-    "Gameplay/Combat/Status System/Combinations/Conductive Wounds.md",
     "Gameplay/Combat/Status System/Combinations/x Conductive Wounds.md",
     "Gameplay/Combat/Status System/Combinations/x Frozen Wounds.md",
     "Gameplay/Combat/Status System/Combinations/x Neurotoxin.md",
-    "Gameplay/Combat/Status System/Combinations/Shattering Voltage.md",
     "Gameplay/Combat/Status System/Combinations/x Shattering Voltage.md",
     "Gameplay/Combat/Status System/Combinations/Cauterization.md",
     "Gameplay/Combat/Status System/Combinations/x Cauterization.md",

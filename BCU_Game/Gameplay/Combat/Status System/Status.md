@@ -1366,7 +1366,7 @@ See [[Poison]].
 |Element|Combination|Proposed Effect|
 |---|---|---|
 |Fire|[[x Internal Combustion]]|Fire penetrates existing openings, causing additional bursts of internal DMG when attacked.|
-|Ice|[[x Frost Penetration]]|Cold penetrates the entity, reducing attack and movement speed.|
+|Ice|[[Frost Penetration]]|Cold penetrates the entity, reducing attack and movement speed.|
 |Lightning|[[x Short Circuit]]|Enhances Stability Barrier destruction through additional electrical DMG.|
 |Poison|[[x Toxic Infiltration]]|Poison penetrates defensive layers, progressively increasing incoming DMG vulnerability.|
 
@@ -1832,6 +1832,6 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Disruption]]
 - [[Corrosion]]
 - [[x Internal Combustion]]
-- [[x Frost Penetration]]
+- [[Frost Penetration]]
 - [[x Short Circuit]]
 - [[x Toxic Infiltration]]
