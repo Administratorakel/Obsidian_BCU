@@ -1,602 +1,757 @@
-# Status Stacking
+# Status Duration
 
 ## Overview
 
-The Status Stacking system determines how individual status stacks accumulate, interact, reach completion thresholds and compete for retention within a status pool.
+The Status Duration system determines how statuses accumulate, remain active, refresh, extend, decay and expire.
 
 ### Core Principles
 
-- Status stacks accumulate within their corresponding status pools.
-- Physical and magical stacks share the same underlying status pool.
-- Stronger stacks receive retention priority.
-- Equally strong stacks prioritize newer contributions.
-- Individual contributor attribution is preserved.
-- FIFO governs ordinary stack removal rather than stack replacement.
-- Individual status mechanics may override universal stacking rules.
+- Ordinary status pools generally possess shared durations.
+- Independent status pools possess independent durations.
+- Successful applications refresh eligible status durations.
+- Failed applications do not refresh durations.
+- Fixed-duration effects follow their individual duration restrictions.
+- Duration refreshing and stored-value replacement are separate mechanics.
+- Duration refreshing does not restart scheduled DMG ticks.
+- Individual status and combination mechanics can override universal duration rules.
 
-See [[Status Application]] and [[Status Ownership]].
-
----
-
-## 1. Status Stack Properties
-
-Each individual stack stores its applicable properties.
-
-These may include:
-
-- Status Type.
-- Damage Category.
-- Status strength.
-- Stored offensive DMG.
-- Stored critical properties.
-- Original contributor.
-- Originating damage source.
-- Application timestamp.
-- Status-specific properties.
-
-Not every status requires every property.
-
-Stored properties are determined when the stack is created unless an individual mechanic explicitly allows subsequent modification.
-
-See [[Status Damage]].
+See [[Status Application]] and [[Status Stacking]].
 
 ---
 
-## 2. Maximum Stack Counts
+## 1. Duration Classifications
 
-The fundamental physical and elemental statuses generally possess a six-stack completion threshold.
+### Shared Duration
 
-### Physical Statuses
+Multiple stacks within the same status pool share one expiration timer.
 
-| Status | Completion Threshold | Enhanced Status |
-|---|---:|---|
-| [[Slash]] | 6 | Laceration |
-| [[Impact]] | 6 | Fracture |
-| [[Puncture]] | 6 | Breach |
+Successful applications can refresh this timer without replacing existing stacks.
 
-### Elemental Statuses
+### Independent Duration
 
-| Status | Completion Threshold | Sixth-Stack Payoff |
-|---|---:|---|
-| [[Fire]] | 6 | Combustion |
-| [[Ice]] | 6 | Freeze |
-| [[Lightning]] | 6 | Lightning Discharge |
-| [[Poison]] | 6 | Poisonous Strikes |
-
-### Individual Exceptions
-
-The six-stack threshold does not universally determine:
-
-- Maximum enhanced stack counts.
-- Maximum combination stack counts.
-- Maximum stored DMG.
-- Maximum status strength.
-- Maximum number of completed sets.
-- Additional status progression mechanics.
-
-These properties are defined individually.
-
-Otherworldly statuses are reviewed separately.
-
-See [[Instability]] and [[Coptering]].
-
----
-
-## 3. Physical & Magical Stacks
-
-Physical and magical stacks of the same status belong to the same status pool.
-
-### Universal Rules
-
-- Both Damage Categories contribute equally toward completion thresholds.
-- Both Damage Categories compete equally during stack replacement.
-- Neither Damage Category receives preferential retention.
-- Each stack preserves its original Damage Category.
-- The distribution of physical and magical stacks can change dynamically through subsequent applications.
-
-### Example
-
-An enemy possesses:
-
-- Five Physical Puncture stacks.
-- One Magical Puncture stack.
-
-The Magical Puncture stack possesses the lowest retention priority.
-
-A stronger Physical Puncture application replaces the Magical Puncture stack.
-
-The resulting pool contains:
-
-- Six Physical Puncture stacks.
-- Zero Magical Puncture stacks.
-
-The corresponding DMG Vulnerability distribution adjusts accordingly.
-
-See [[Puncture]] and [[Status Damage]].
-
----
-
-## 4. Weakest-Value Replacement
-
-When a status pool reaches its maximum stack count, subsequent successful applications compete against the existing stacks.
-
-The weakest existing stack is evaluated for replacement.
-
-### Replacement Priority
-
-Stack strength is evaluated using the following criteria, in order:
-
-1. Effective stored status strength.
-2. Stored offensive DMG.
-3. Application timestamp.
-
-### Primary Criterion — Status Strength
-
-The stack possessing the lowest intrinsic status strength receives the lowest retention priority.
-
-This criterion applies when the strength of the status varies between individual stacks.
-
-### Secondary Criterion — Stored DMG
-
-If the compared stacks possess equal status strength, their stored offensive DMG determines replacement priority.
-
-The stack possessing the lower stored DMG receives the lower retention priority.
-
-Stored Critical DMG is included where applicable.
-
-### Tertiary Criterion — Application Timestamp
-
-If both status strength and stored offensive DMG are identical, the oldest stack receives the lowest retention priority.
-
-This ensures FIFO replacement between otherwise identical stacks.
-
----
-
-## 5. Incoming Stack Evaluation
-
-An incoming stack is compared against the weakest existing stack.
-
-| Incoming Stack | Result |
-|---|---|
-| Stronger | Replaces the weakest stack |
-| Equally strong | Replaces the oldest equally valued weakest stack |
-| Weaker | Is rejected |
-
-### Replacement
-
-A replacement stack:
-
-- Retains its own stored properties.
-- Retains its own contributor attribution.
-- Receives its own application timestamp.
-- Becomes the newest stack in the FIFO order.
-
-It does not inherit the removed stack's age or contributor.
-
-### Rejected Applications
-
-An incoming stack rejected through weakest-value replacement can still represent a successful status application.
-
-Consequently:
-
-- Eligible shared durations are refreshed.
-- Applicable successful-hit mechanics may activate.
-- The stronger existing stack remains unchanged.
-- The rejected stack does not become part of the stored pool.
-
-Fixed-duration effects and individual status exceptions may prevent duration refreshing.
-
-See [[Status Application]] and [[Status Duration]].
-
----
-
-## 6. Weakest-Value Replacement Example
-
-Assuming all stacks possess identical intrinsic status strength:
-
-| FIFO Position | Stored DMG |
-|---|---:|
-| 1 — Oldest | 200 |
-| 2 | 100 |
-| 3 | 400 |
-| 4 | 300 |
-| 5 | 600 |
-| 6 — Newest | 500 |
-
-An incoming stack possesses 350 stored DMG.
-
-The weakest existing stack possesses 100 stored DMG and is therefore replaced.
-
-### Resulting Pool
-
-| FIFO Position | Stored DMG |
-|---|---:|
-| 1 — Oldest | 200 |
-| 2 | 400 |
-| 3 | 300 |
-| 4 | 600 |
-| 5 | 500 |
-| 6 — Newest | 350 |
-
-The oldest stack was not removed because it was not the weakest stack.
-
-The newly applied stack becomes the newest contribution.
-
----
-
-## 7. Critical DMG & Replacement
-
-Stored Critical DMG contributes toward replacement priority wherever applicable.
-
-### Example
-
-| Stack | Base DMG | Critical Multiplier | Stored DMG |
-|---|---:|---:|---:|
-| A | 100 | 1.2 | 120 |
-| B | 110 | 1.0 | 110 |
-| Incoming | 115 | 1.0 | 115 |
-
-Assuming equal intrinsic status strength, the incoming stack replaces Stack B.
-
-Stack A remains because its stored Critical DMG is higher.
-
-### Excluded Properties
-
-Replacement priority does not account for dynamic target-side modifiers.
+Separate status pools or effects possess independent expiration timers.
 
 Examples:
 
-- Physical DEF.
-- Magical DEF.
-- DMG Vulnerability.
-- Status DMG Resistance.
-- Temporary target-side damage mitigation.
+- Status pools belonging to independent parties.
+- Independently accumulating and completed elemental sets.
+- Personal buffs originating from status effects.
+- Independently active elemental combinations.
 
-Changes to these properties do not dynamically reorder stack retention priority.
+### Fixed Duration
 
-See [[Critical Hits]] and [[Status Damage]].
+An effect possesses an individually defined duration that ordinary status applications cannot refresh.
+
+Explicitly established refreshing, replacement or extension mechanics can override this restriction.
+
+### Extended Duration
+
+An effect possesses mechanics that increase its remaining duration beyond its ordinary default duration.
+
+Extensions may be subject to:
+
+- Diminishing returns.
+- Maximum extension counts.
+- Individual extension opportunities.
+- Resistance interactions.
+- Other individually defined restrictions.
 
 ---
 
-## 8. Maintaining Powerful Stacks
+## 2. Shared Status Duration
 
-Powerful existing stacks can remain active through subsequent weaker successful applications.
-
-### Example
-
-A player temporarily receives a significant offensive buff and applies six powerful Slash stacks.
-
-After the buff expires:
-
-- The original stacks retain their stored offensive values.
-- Weaker successful Slash applications refresh the eligible shared duration.
-- The weaker incoming stacks are rejected.
-- The original powerful stacks remain active.
+Ordinary fundamental status pools generally use a shared expiration timer.
 
 ### General Rules
 
-- Offensive buff expiration does not reduce existing stored stack values.
-- Existing powerful stacks can theoretically be maintained indefinitely through successful applications.
-- There is currently no independent maximum lifetime for individual stacks solely because of their age.
+- Individual stacks do not possess independent expiration timers unless explicitly established.
+- All retained stacks benefit from the shared duration.
+- Replacing an individual stack does not create an independent expiration timer.
+- Rejected weaker applications can still refresh the shared duration.
+- Independent parties cannot refresh each other's ordinary status pools.
+- Successful applications refresh the shared duration only if the incoming duration exceeds the current remaining duration.
+- Duration refreshing never shortens an existing duration.
+**Resulting Duration = max(Current Remaining Duration, Incoming Duration)**
+
+### Example
+
+A Slash pool contains six stacks with two seconds remaining.
+
+A successful Slash application is too weak to replace any existing stack.
+
+The existing six stacks remain unchanged, but their shared duration is refreshed.
+
+See [[Status Stacking]] and [[Status Ownership]].
+
+---
+
+## 3. Successful & Failed Duration Refreshing
+
+### Successful Applications
+
+Successful applications refresh eligible ordinary durations even when:
+
+- The status pool is already full.
+- The incoming stack is weaker than every existing stack.
+- No existing stored stack is replaced.
+- Effect Immunity suppresses the corresponding status effect.
+- DMG Immunity prevents the resulting status DMG.
+
+### Failed Applications
+
+Failed applications do not refresh ordinary durations.
+
+Examples:
+
+- Failed Status Chance rolls.
+- Applications prevented by Application Immunity.
+- Applications prevented by explicit status restrictions.
+
+### Individual Restrictions
+
+Some effects prohibit ordinary duration refreshing.
+
+Successful applications do not override these restrictions unless the individual mechanic explicitly permits it.
+
+See [[Status Application]] and [[Status Resistance]].
+
+---
+
+## 4. Maintaining Existing Stacks
+
+Successful duration refreshing can preserve existing powerful stacks indefinitely where ordinary refreshing is permitted.
+
+### General Rules
+
+- Existing stored offensive values remain unchanged.
+- Expiration of originating offensive buffs does not reduce existing stored values.
+- Weaker successful applications can maintain stronger stored stacks.
+- Individual stack age does not inherently impose a maximum lifetime.
+- Natural decay and cleansing can still remove retained stacks.
 
 ### Balancing
 
-Indefinite retention is intentional for now.
+Indefinite retention is accepted for now.
 
-Potential abuse through temporary offensive buffs should be evaluated during balancing rather than prevented through additional universal restrictions.
+Potential issues involving temporary offensive buffs and exceptionally powerful stored stacks should be evaluated during balancing.
+
+See [[Status Stacking]] and [[Status Balancing]].
+
+---
+
+## 5. Natural Physical Status Decay
+
+Physical statuses generally use gradual stack decay rather than immediately removing their entire pool when the shared duration expires.
+
+### General Rules
+
+- Natural individual stack decay follows FIFO.
+- The oldest applicable stack is removed first.
+- Stored DMG does not determine natural decay priority.
+- Remaining stacks retain their original stored properties and attribution.
+- Enhanced physical states follow their individually established decay and transition mechanics.
+
+### Physical Status Lifecycles
+
+- [[Slash]] / Laceration.
+- [[Impact]] / Fracture.
+- [[Puncture]] / Breach.
+
+Each physical status individually determines:
+
+- Its default duration.
+- Its decay interval.
+- Enhanced-state decay behavior.
+- Transition back into ordinary stacks.
+- Whether individual mechanics temporarily prevent decay.
+
+The universal duration system does not replace these individual lifecycles.
+
+---
+
+## 6. Elemental Status Durations
+
+Elemental statuses can possess multiple independently functioning duration mechanics.
+
+Examples:
+
+- Ordinary accumulating stacks.
+- Completed elemental sets.
+- Sixth-stack payoffs.
+- Personal buffs.
+- Specialized damage effects.
+- Combination-specific effects.
+
+### General Rules
+
+- Accumulating and completed sets do not inherently share their durations.
+- Individual mechanics determine whether their durations interact.
+- Ordinary elemental applications do not universally refresh completed elemental effects.
+- Completed sets may use fixed or refreshable durations.
+- Elemental expiration does not universally follow physical FIFO decay.
+
+### Individual Elemental Mechanics
+
+See:
+
+- [[Fire]]
+- [[Ice]]
+- [[Lightning]]
+- [[Poison]]
+
+---
+
+## 7. Completed-Set Duration Refreshing
+
+Completed sets follow their individual duration classifications.
+
+### Refreshable Completed Sets
+
+A newly completed set can refresh an existing completed set even when its stored values are weaker.
+
+### Fixed-Duration Completed Sets
+
+A weaker completed set does not ordinarily refresh an existing fixed-duration set.
+
+Stronger or equally strong completed sets can replace the existing set where replacement is permitted.
+
+### General Replacement Overview
+
+| Incoming Set | Stored Values | Refreshable Duration | Fixed Duration |
+|---|---|---|---|
+| Stronger | Replaced | Refreshed | New default duration |
+| Equal | Replaced | Refreshed | New default duration |
+| Weaker | Preserved | Refreshed | Unchanged |
+
+### Individual Exceptions
+
+Completed-set mechanics may:
+
+- Prohibit replacement.
+- Prohibit refreshing.
+- Preserve extended durations.
+- Use specialized duration inheritance.
+- Allow refreshing only through specific events.
+
+See [[Status Stacking]].
+
+---
+
+## 8. Fixed-Duration Effects
+
+Fixed-duration effects cannot ordinarily be maintained through repeated fundamental status applications.
+
+### General Rules
+
+- Ordinary successful applications do not refresh fixed-duration effects.
+- Ordinary Duration Resistance does not shorten fixed-duration effects.
+- Stronger or equally strong replacement can begin a new duration where permitted.
+- Explicit duration-extension mechanics remain possible.
+- Individual mechanics may define additional exceptions.
+
+### Examples
+
+- Poisonous Strikes possesses a fixed five-second duration.
+- Short Circuit possesses an individually defined fixed duration.
+
+See [[Poison]] and [[Short Circuit]].
+
+### Physical Combination Exception
+
+Enemy-wide physical combinations may receive duration refreshing through eligible independent party contributions despite otherwise possessing a fixed duration.
+
+This exception is accepted for now and remains subject to balancing.
+
+See [[Status Combinations]].
+
+---
+
+## 9. Combination Duration Refreshing
+
+Combination duration refreshing distinguishes between:
+
+- The retained stored combination values.
+- The remaining duration.
+- Duration-extension progression.
+- Combination participation.
+
+### Weaker Activations
+
+When an eligible weaker activation contributes to an existing combination:
+
+- Existing stored values are preserved.
+- Existing DMG attribution is preserved.
+- Existing diminishing returns progression is preserved.
+- The remaining duration is refreshed only if the incoming default duration is longer.
+- The contributing party receives its applicable participation registration and credit.
+
+### Stronger or Equal Activations
+
+When an eligible stronger or equally strong activation replaces an existing combination:
+
+- Stored combination values are replaced.
+- Future DMG attribution is updated.
+- Diminishing returns progression resets.
+- The longer duration between the current remaining duration and incoming default duration is retained.
+
+### Universal Combination Refresh Formula
+
+**Resulting Duration = max(Current Remaining Duration, Incoming Default Duration)**
+
+This formula applies where combination refreshing or replacement is permitted.
+
+### Example
+
+Assuming a default combination duration of five seconds:
+
+| Incoming Activation | Current Remaining Duration | Resulting Duration | Diminishing Returns |
+|---|---:|---:|---|
+| Weaker | 3s | 5s | Preserved |
+| Weaker | 7s | 7s | Preserved |
+| Equal | 3s | 5s | Reset |
+| Equal | 7s | 7s | Reset |
+| Stronger | 3s | 5s | Reset |
+| Stronger | 7s | 7s | Reset |
+
+### Important Distinction
+
+Replacing a combination does not necessarily remove its previously accumulated duration extensions.
+
+The remaining duration can be inherited while its extension progression resets.
+
+See [[Status Combinations]] and [[Status Ownership]].
+
+---
+
+## 10. Cross-Party Duration Refreshing
+
+### Ordinary Status Pools
+
+Ordinary status pools belonging to independent parties possess independent durations.
+
+- One party's successful applications cannot refresh another party's ordinary status pool.
+- Each party must maintain its own status applications.
+- Ordinary status DMG and stored values remain independently attributed.
+
+### Elemental Combinations
+
+Elemental combinations remain party-specific.
+
+Independent parties do not ordinarily refresh each other's elemental combinations.
+
+### Physical Combinations
+
+Physical combinations are enemy-wide effects.
+
+An eligible independent party can contribute to an existing physical combination.
+
+Depending on its contribution:
+
+- The existing combination can be refreshed.
+- The existing combination can be replaced.
+- Existing extended duration can be retained.
+- Diminishing returns progression can be reset through replacement.
+
+Each participating party can contribute to the same active physical combination only once.
+
+Further activation becomes possible after the combination ends and the applicable World Stabilization restriction expires.
+
+See [[Status Ownership]], [[Status Combinations]] and [[World Stabilization]].
+
+---
+
+## 11. Duration Extensions
+
+Duration extensions increase an effect's remaining duration through explicitly established mechanics.
+
+### General Rules
+
+- Duration extensions are distinct from ordinary duration refreshing.
+- Each combination individually determines its extension mechanics.
+- No mandatory universal extension formula exists.
+- Extension values may be fixed, proportional or calculated through diminishing returns.
+- Extension opportunities may be limited or unlimited.
+- Extensions do not inherently replace stored DMG or other stored properties.
+
+### Possible Extension Triggers
+
+Depending on the individual mechanic:
+
+- Successful status applications.
+- Successful normal attacks.
+- Specific ability hits.
+- Completed status sets.
+- Contributions from eligible players.
+- Other explicitly established events.
+
+The number of incoming stacks does not inherently determine the number of extension events.
+
+See [[Status Application]].
+
+---
+
+## 12. Diminishing Returns
+
+Individual duration-extension mechanics can use diminishing returns.
+
+### Formula Configuration
+
+Each combination individually determines:
+
+- Its initial extension value.
+- Its diminishing returns formula.
+- Its progression rate.
+- Its maximum extension count, if applicable.
+- Its maximum additional duration, if applicable.
+
+Multiple combinations may use identical formulas, but this is not mandatory.
+
+### Independent Progression
+
+If a combination possesses multiple independent extension mechanics using diminishing returns, each mechanic possesses its own progression counter.
+
+Using one extension mechanic does not inherently advance another mechanic's diminishing returns progression.
+
+### Progression Reset
+
+Diminishing returns progression resets when:
+
+- The corresponding effect ends.
+- The corresponding effect is successfully replaced.
+
+Diminishing returns progression does not reset through ordinary duration refreshing.
+
+Weaker cross-party contributions also preserve existing progression.
+
+---
+
+## 13. Limited & Unlimited Extensions
+
+Individual combinations can support limited or unlimited extension opportunities.
+
+### Limited Extensions
+
+An extension mechanic possesses a maximum number of successful extension events.
+
+After reaching this limit, further qualifying events cannot extend the duration.
+
+### Unlimited Extensions
+
+An extension mechanic does not possess a maximum extension count.
+
+Further qualifying events can continue extending the duration.
+
+Diminishing returns may limit the total attainable additional duration despite an unlimited number of extension opportunities.
+
+### Illustrative Example
+
+| Extension | Limited Extensions | Unlimited Extensions |
+|---|---:|---:|
+| 1st | +1.000s | +1.000s |
+| 2nd | +0.500s | +0.500s |
+| 3rd | +0.250s | +0.250s |
+| 4th | +0.125s | +0.125s |
+| 5th | None | +0.0625s |
+| Further | None | Progressively smaller |
+
+In this illustrative example:
+
+- Limited extensions provide a maximum additional duration of 1.875 seconds.
+- Unlimited extensions approach two seconds of total additional duration.
+
+These values are illustrative and do not establish a universal formula.
 
 See [[Status Balancing]].
 
 ---
 
-## 9. Multiple Stacks From One Hit
+## 14. Duration & Resistance
 
-When one damage instance successfully applies multiple stacks, each incoming stack is processed sequentially.
+### Physical Statuses
 
-Every incoming stack evaluates the current state of the corresponding pool.
-
-### Example
-
-Existing stored DMG values:
-
-100, 200, 300, 400, 500, 600.
-
-Incoming stored DMG values:
-
-350, 450, 250.
-
-### Resolution
-
-1. The 350 stack replaces the 100 stack.
-2. The 450 stack replaces the 200 stack.
-3. The 250 stack is rejected because the weakest remaining stack possesses 300 stored DMG.
-
-### Resulting Pool
-
-300, 400, 500, 600, 350, 450.
-
-### Additional Rules
-
-- Each successful application is evaluated independently.
-- Earlier applications can influence subsequent replacement eligibility.
-- Multiple successful applications do not inherently represent multiple direct attack hits.
-- Individual threshold-triggered mechanics are resolved according to their respective status rules.
-- Combination eligibility is evaluated after all successful status applications belonging to the originating hit have been processed.
-
-See [[Status Application]] and [[Status Combinations]].
-
----
-
-## 10. FIFO — First In, First Out
-
-FIFO determines ordinary chronological stack removal.
-
-### FIFO Applications
-
-Unless individually specified differently, FIFO governs:
-
-- Natural individual stack decay.
-- Limited stack cleansing.
-- Removal priority between equally valued weakest stacks.
-
-### Important Distinction
-
-FIFO does not determine ordinary replacement priority between stacks of different strength.
-
-| Mechanic | Priority |
-|---|---|
-| Ordinary replacement | Weakest value |
-| Equal-value replacement | Oldest stack |
-| Natural individual stack decay | Oldest stack |
-| Limited stack cleansing | Oldest stack |
-
-A powerful stack can therefore be preserved through repeated weaker applications but still be removed first when natural FIFO decay or cleansing occurs.
-
-See [[Status Duration]] and [[Status Cleansing]].
-
----
-
-## 11. Enhanced Physical Statuses
-
-Physical statuses reach their enhanced state upon fulfilling their completion requirements.
-
-- Slash becomes Laceration.
-- Impact becomes Fracture.
-- Puncture becomes Breach.
-
-### General Rules
-
-- Enhanced states become eligible for physical status combinations.
-- The underlying stored stack properties remain relevant where required.
-- Continued applications follow the respective enhanced status mechanics.
-- Individual enhanced statuses may possess additional progression systems.
-- Cleansing below the required stack threshold removes the corresponding enhanced state where applicable.
-
-### Individual Mechanics
-
-Enhanced physical statuses are not required to use identical:
-
-- Additional stack counts.
-- Damage formulas.
-- Duration behavior.
-- Stack decay.
-- Stored-value retention.
-- Combination consumption rules.
-
-See [[Slash]], [[Impact]] and [[Puncture]].
-
----
-
-## 12. Completed Elemental Sets
-
-Elemental statuses can produce completed sets or sixth-stack payoffs upon reaching their completion thresholds.
-
-Their exact behavior is determined individually.
-
-### Completed Set Properties
-
-Where applicable, completed sets retain:
-
-- Their contributing stacks.
-- Total stored offensive DMG.
-- Damage Category distribution.
-- Contributor attribution.
-- Completion timestamp.
-- Remaining duration.
-- Status-specific stored properties.
-
-### Building Additional Sets
-
-Individual elemental mechanics determine whether new stacks can accumulate while a completed set remains active.
-
-The accumulating pool and completed set may possess:
-
-- Independent stored properties.
-- Independent or shared durations.
-- Independent contribution tracking.
-- Separate replacement rules.
-
-See [[Fire]], [[Ice]], [[Lightning]] and [[Poison]].
-
----
-
-## 13. Completed-Set Replacement
-
-When a new completed set competes with an existing completed set, strongest-value retention applies by default.
-
-### Replacement Rules
-
-| Incoming Completed Set | Result |
-|---|---|
-| Stronger | Replaces the existing set |
-| Equally strong | Replaces the existing set |
-| Weaker | Existing set is retained |
-
-Completed sets are compared through their applicable total stored values.
-
-The exact strength calculation is determined by the corresponding status or combination.
-
-### Stronger or Equal Completed Sets
-
-A successful replacement:
-
-- Replaces the existing stored set values.
-- Updates contributor attribution.
-- Updates applicable contributor eligibility.
-- Represents a new completion event where permitted.
-
-### Weaker Completed Sets
-
-A rejected weaker completed set:
-
-- Does not replace the stronger stored values.
-- Can refresh eligible durations.
-- Does not inherently transfer the existing set's DMG attribution.
-
-Duration refreshing, extension retention and fixed-duration restrictions are documented separately.
-
-See [[Status Duration]].
-
----
-
-## 14. Combination Replacement
-
-Universal completed-set replacement principles also apply to combinations unless their individual mechanics override them.
-
-### General Rules
-
-- Stronger activations receive retention priority.
-- Equally strong activations qualify for replacement.
-- Weaker activations preserve the stronger existing stored values.
-- Individual combinations may prohibit or restrict replacement.
-- Combination participation restrictions must be fulfilled.
-- World Stabilization must permit activation.
+Physical statuses currently ignore duration adjustments originating from resistance.
 
 ### Physical Combinations
 
-Enemy-wide physical combinations distinguish between:
+Physical combinations currently ignore duration adjustments originating from resistance.
 
-- Ownership of the retained combination instance.
-- DMG attribution.
-- Combination participation.
+This includes applicable duration extensions.
 
-A weaker contribution from an eligible independent party can refresh the existing combination without replacing its stored values.
+### Elemental Statuses & Combinations
 
-The contributing party may still receive participation credit and eligible personal buffs.
+Elemental statuses and elemental combinations follow their individually established resistance and duration mechanics.
 
-See [[Status Combinations]], [[Status Ownership]] and [[World Stabilization]].
+Examples:
 
----
+- Freeze duration.
+- Freeze extensions.
+- Dynamic resistance interactions.
+- Resistance-dependent effect suppression.
 
-## 15. Merging Status Pools
+### World Stabilization
 
-When independently owned status pools merge through party formation or party membership changes, their existing stack counts are not added together.
+World Stabilization durations cannot be modified through:
 
-### Merged Stack Count
+- Status Resistance.
+- Duration modifiers.
+- Cleansing.
+- Immunity.
 
-**Merged Stack Count = Largest Original Stack Count**
+See [[Status Resistance]], [[Ice]] and [[World Stabilization]].
 
-The strongest available stacks from all merging pools are retained until the resulting stack count is reached.
+### Balancing
 
-### Selection Priority
-
-Retained stacks are selected using:
-
-1. Highest intrinsic status strength.
-2. Highest stored offensive DMG.
-3. Newest application timestamp.
-
-### Example
-
-| Player A | Player B |
-|---:|---:|
-| 100 | 150 |
-| 200 | 180 |
-| 300 | 350 |
-| 400 | — |
-
-The largest original pool contains four stacks.
-
-The merged pool retains the four strongest available values:
-
-200, 300, 350, 400.
-
-### Additional Rules
-
-- Original contributor attribution is preserved.
-- Original application timestamps are preserved.
-- Retained stacks preserve their chronological FIFO order.
-- Original stored properties are preserved.
-- Merging cannot artificially reach a completion threshold merely by adding existing stack counts together.
-- The merged ordinary pool inherits the longest remaining duration without receiving a free duration reset.
-
-See [[Status Ownership]] and [[Status Duration]].
+Physical duration immunity to resistance is accepted for now and may be reconsidered after gameplay testing.
 
 ---
 
-## 16. Merging Completed Sets
+## 15. Duration & DMG Tick Timing
 
-Active completed sets are not reconstructed by merging their individual contributing stacks.
+Status expiration timers and scheduled DMG ticks are independent mechanics.
 
-Instead, the strongest existing completed set survives intact.
+### Duration Refreshing
 
-### Selection Rules
+Refreshing a status duration does not restart its existing DMG tick schedule.
 
-- Stronger completed sets receive priority.
-- Equally strong completed sets prioritize the newer completed set.
-- The retained set preserves its remaining duration.
-- Original contributor attribution is preserved.
-- Original stored properties are preserved.
-- Merging does not reactivate the retained set.
-- Merging does not refresh its duration.
+### Duration Extensions
 
-Individual completed-set mechanics may require specialized handling.
+Extending a status duration does not restart its existing DMG tick schedule.
+
+### Individual Stack Replacement
+
+Replacing an individual damaging stack preserves the shared DMG tick schedule.
+
+The updated stored values are used during the next scheduled tick.
+
+### Completed-Set Replacement
+
+Replacing an entire completed DoT set restarts its applicable DMG tick schedule.
+
+### Individual Exceptions
+
+Specialized status effects may define alternative tick behavior.
+
+See [[Status Damage]].
+
+---
+
+## 16. Simultaneous Application & Expiration
+
+If a successful status application occurs on the same simulation tick that the corresponding status would expire, the application receives priority over expiration.
+
+### General Rules
+
+- Eligible refreshing occurs before natural expiration.
+- Eligible replacement occurs before natural expiration.
+- Failed applications cannot prevent expiration.
+- Individual fixed-duration restrictions continue to apply.
+
+This allows players to maintain an eligible status until its expiration boundary.
+
+### Final Scheduled DMG Tick
+
+If a scheduled DoT tick occurs at the exact moment the corresponding status expires:
+
+- The final scheduled tick deals its applicable DMG.
+- Natural expiration is resolved afterward.
+
+See [[Status Application]] and [[Status Damage]].
+
+---
+
+## 17. Duration During Cleansing
+
+### Partial Cleansing
+
+When cleansing removes some but not all stacks from an ordinary status pool:
+
+- Remaining stacks retain their current shared duration.
+- Cleansing does not refresh the remaining duration.
+- Cleansing does not inherently shorten the remaining duration.
+
+### Complete Cleansing
+
+When an entire status effect is removed, its associated duration ends.
+
+### Combination Cleansing
+
+Cleansing can remove active combinations unless explicitly prevented.
+
+Removing a combination through cleansing does not trigger World Stabilization.
+
+The world has not reached the point where natural stabilization is required.
+
+Existing World Stabilization durations cannot be cleansed.
+
+See [[Status Cleansing]] and [[World Stabilization]].
+
+---
+
+## 18. Duration During Immunity
+
+Temporary immunity does not inherently suspend an existing status duration.
+
+### Effect Immunity
+
+An existing status may remain active while its corresponding effects are suppressed.
+
+### DMG Immunity
+
+An existing damaging status may remain active while its DMG is prevented.
+
+### Application Immunity
+
+Application Immunity prevents new applications.
+
+Existing statuses remain unless the immunity explicitly includes their removal.
+
+### Immunity Expiration
+
+When temporary immunity expires, remaining active statuses can become effective again according to their respective mechanics.
+
+Immunity does not inherently grant a new duration or refresh an existing timer.
+
+See [[Status Resistance]].
+
+---
+
+## 19. Duration During Party Changes
+
+### Merging Ordinary Status Pools
+
+When ordinary status pools merge:
+
+- The strongest eligible stacks are retained.
+- The merged pool inherits the longest remaining duration.
+- Merging does not reset the shared duration.
+
+### Merging Completed Sets
+
+When completed sets merge:
+
+- The strongest completed set is retained intact.
+- Equally strong sets prioritize the newer completed set.
+- The retained set keeps its own remaining duration.
+- Merging does not refresh or reactivate the completed set.
+
+### Leaving a Party
+
+Previously contributed stacks remain within their original party pool.
+
+Leaving does not inherently alter their duration.
+
+### Party Disbanding
+
+Existing shared pools remain until expiration.
+
+Disbanded pools cannot receive further ordinary applications or duration refreshing.
+
+Existing enemy-wide physical combinations remain active according to their respective mechanics.
 
 See [[Status Ownership]].
 
 ---
 
-## 17. Replacement & Contributor Attribution
+## 20. Duration During Contributor Absence
 
-Individual stack ownership remains attributable to its original contributor even within a party-shared pool.
+Existing status effects persist when their originating contributor:
 
-### Replacement
+- Dies.
+- Disconnects.
+- Leaves the map.
+- Leaves the corresponding party.
 
-When a new stack replaces an existing stack:
+Existing stored values, attribution and remaining durations are preserved.
 
-- Future DMG originating from the replaced stack is attributed to the new contributor.
-- Previously dealt DMG remains attributed to the original contributor.
-- Previously generated aggro remains unchanged.
-- Previously earned participation credit remains unchanged.
+Personal buffs and specialized contributor-dependent effects follow their individual mechanics.
 
-### Rejected Applications
-
-A rejected weaker application does not acquire attribution over the retained stack.
-
-Combination participation is a separate mechanic and may award credit for weaker contributions without transferring ownership or DMG attribution.
-
-See [[Status Ownership]] and [[Participation and Loot]].
+See [[Status Ownership]].
 
 ---
 
-## 18. Special Rules & Exceptions
+## 21. Duration During Enemy Transformation
 
-Individual status and combination mechanics take priority over universal stacking rules where explicitly established.
+When an enemy transforms without dying, its existing statuses remain active by default.
+
+This includes:
+
+- Ordinary status stacks.
+- Enhanced physical statuses.
+- Completed elemental sets.
+- Active combinations.
+- World Stabilization restrictions.
+
+Existing remaining durations are preserved.
+
+Individual transformations may explicitly remove or modify existing effects.
+
+---
+
+## 22. Duration During Enemy Disengagement
+
+Enemy disengagement does not immediately reset existing status effects.
+
+### General Rules
+
+- Existing statuses continue their normal duration and expiration behavior.
+- Existing combinations remain active until their applicable expiration or removal.
+- World Stabilization continues normally.
+- The enemy gradually regenerates HP.
+- Existing effects are not automatically removed solely because combat has ended.
+
+### Lore
+
+Enemy recovery represents the world gradually stabilizing the enemy after combat.
+
+The world does not immediately erase the consequences of combat.
+
+### Remaining Development
+
+- Enemy HP regeneration rate.
+- Recovery initiation conditions.
+- Participation credit reset conditions.
+- Interactions between recovery and ongoing status DMG.
+- Enemy-specific disengagement exceptions.
+
+See [[Targeting and Aggro]] and [[Participation and Loot]].
+
+---
+
+## 23. Duration Inheritance Through Spreading
+
+Statuses transferred through spreading receive their ordinary default duration unless explicitly established differently.
+
+### General Rules
+
+- Original remaining duration is not automatically inherited.
+- Original contributor attribution is preserved.
+- Applicable stored offensive values are preserved.
+- Receiving status pools follow ordinary refreshing and replacement rules.
+- Individual spreading mechanics can define alternative duration behavior.
+
+See [[Status Spreading]].
+
+---
+
+## 24. Special Rules & Exceptions
+
+Individual status and combination mechanics take priority over universal duration rules when explicitly established.
 
 Potential exceptions include:
 
-- Locked stored values.
-- Additional enhanced stacks.
-- Specialized progression systems.
-- Prohibited replacement.
-- Individually configured stack limits.
-- Specialized completed-set retention.
-- Alternative stack removal priorities.
-- Combination-specific vulnerability progression.
+- Locked durations.
+- Prohibited refreshing.
+- Prohibited extensions.
+- Independent extension counters.
+- Specialized decay intervals.
+- Duration inheritance.
+- Resistance-dependent durations.
+- Suspended decay.
+- Alternative expiration conditions.
 
 Exceptions must be documented within their respective individual notes.
 
-Where relevant, players should be informed through status descriptions, tooltips or appropriate combat feedback.
+Where applicable, relevant exceptions should also be communicated to players through status descriptions, tooltips or combat feedback.
 
 See [[Status Visuals]].
 
@@ -604,15 +759,18 @@ See [[Status Visuals]].
 
 ## Remaining Development
 
-- Review individual enhanced status progression.
-- Review elemental completed-set behavior.
-- Reconcile older FIFO replacement rules with weakest-value replacement.
-- Review individually established strict-strength replacement requirements.
-- Review threshold resolution when multiple stacks are applied through one hit.
-- Evaluate indefinite retention of powerful stacks during balancing.
-- Review Otherworldly stacking mechanics individually.
+- Review individual physical decay intervals.
+- Review elemental accumulating and completed-set timers.
+- Reconcile existing combination duration restrictions with cross-party refreshing.
+- Finalize individual extension formulas and progression limits.
+- Evaluate powerful stack retention during balancing.
+- Evaluate cross-party refreshing of fixed-duration combinations.
+- Review potential Duration modifiers.
+- Review potential DMG tick-frequency modifiers.
+- Establish enemy disengagement and recovery mechanics.
+- Review Otherworldly duration mechanics individually.
 
-See [[Status Consolidation]] and [[Status Balancing]].
+See [[Status Balancing]] and [[Status Consolidation]].
 
 ---
 
@@ -620,7 +778,7 @@ See [[Status Consolidation]] and [[Status Balancing]].
 
 - [[Status]]
 - [[Status Application]]
-- [[Status Duration]]
+- [[Status Stacking]]
 - [[Status Damage]]
 - [[Status Ownership]]
 - [[Status Resistance]]
@@ -630,12 +788,5 @@ See [[Status Consolidation]] and [[Status Balancing]].
 - [[World Stabilization]]
 - [[Status Balancing]]
 - [[Status Visuals]]
-- [[Slash]]
-- [[Impact]]
-- [[Puncture]]
-- [[Fire]]
-- [[Ice]]
-- [[Lightning]]
-- [[Poison]]
-- [[Critical Hits]]
+- [[Targeting and Aggro]]
 - [[Participation and Loot]]
