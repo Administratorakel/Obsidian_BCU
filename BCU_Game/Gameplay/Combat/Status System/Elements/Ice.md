@@ -25,15 +25,10 @@
 - Ice does not store individual offensive DMG values.
     
 - Ice does not need to remember the physical and magical distribution of its applications for ordinary utility effects.
-    
 - Slow, Freeze and Final Critical Chance bonuses have predefined strengths.
-    
 - The DMG of the triggering attack does not influence the strength of Ice's utility effects.
-    
 - Ice stacks do not provide additional DMG per hit.
-    
-- Players belonging to the same group contribute toward one shared Ice pool per enemy.
-    
+- Players belonging to the same group contribute toward one shared Ice pool per enemy
 
 ### Stack Progression
 

@@ -2088,27 +2088,14 @@ If Enemy B dies during direct Corrosion:
 ## Related
 
 - [[Status]]
-    
 - [[Impact]]
-    
 - [[Poison]]
-    
-- [[Fracture]]
-    
 - [[Shatter]]
-    
 - [[Thermal Fracture]]
-    
 - [[Disruption]]
-    
 - [[Viral Wounds]]
-    
 - [[Venomous Stasis]]
-    
 - [[Toxic Combustion]]
-    
 - [[x Toxic Infiltration]]
-    
 - [[Damage Calculation]]
-    
 - [[Stability Barrier System]]
