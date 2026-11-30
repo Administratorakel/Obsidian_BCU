@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Damage.md",
+                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Ownership.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Status Damage"
+              "title": "Status Ownership"
             }
           }
         ]
@@ -190,8 +190,8 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
-    "Gameplay/Combat/Status System/Core Mechanics/Status Duration.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Damage.md",
+    "Gameplay/Combat/Status System/Core Mechanics/Status Duration.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Stacking.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Application.md",
     "Gameplay/Combat/Status System/Development/Status Consolidation.md",
