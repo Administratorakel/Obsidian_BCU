@@ -2096,6 +2096,6 @@ If Enemy B dies during direct Corrosion:
 - [[Viral Wounds]]
 - [[Venomous Stasis]]
 - [[Toxic Combustion]]
-- [[x Toxic Infiltration]]
+- [[Toxic Infiltration]]
 - [[Damage Calculation]]
 - [[Stability Barrier System]]

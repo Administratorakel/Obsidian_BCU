@@ -1365,10 +1365,10 @@ See [[Poison]].
 
 |Element|Combination|Proposed Effect|
 |---|---|---|
-|Fire|[[x Internal Combustion]]|Fire penetrates existing openings, causing additional bursts of internal DMG when attacked.|
+|Fire|[[Internal Combustion]]|Fire penetrates existing openings, causing additional bursts of internal DMG when attacked.|
 |Ice|[[Frost Penetration]]|Cold penetrates the entity, reducing attack and movement speed.|
-|Lightning|[[x Short Circuit]]|Enhances Stability Barrier destruction through additional electrical DMG.|
-|Poison|[[x Toxic Infiltration]]|Poison penetrates defensive layers, progressively increasing incoming DMG vulnerability.|
+|Lightning|[[Short Circuit]]|Enhances Stability Barrier destruction through additional electrical DMG.|
+|Poison|[[Toxic Infiltration]]|Poison penetrates defensive layers, progressively increasing incoming DMG vulnerability.|
 
 All proposed Impact and Puncture combinations require individual development.
 
@@ -1389,7 +1389,7 @@ The following combinations require review following the redesign of Poison:
 - [[Synaptic Overload]]
 - [[Viral Wounds]]
 - [[Corrosion]]
-- [[x Toxic Infiltration]]
+- [[Toxic Infiltration]]
 
 Previous mechanics relying on conventional Poison DoT are no longer automatically valid.
 
@@ -1831,7 +1831,7 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Shatter]]
 - [[Disruption]]
 - [[Corrosion]]
-- [[x Internal Combustion]]
+- [[Internal Combustion]]
 - [[Frost Penetration]]
-- [[x Short Circuit]]
-- [[x Toxic Infiltration]]
+- [[Short Circuit]]
+- [[Toxic Infiltration]]

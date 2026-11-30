@@ -684,7 +684,7 @@ Poison participates in combinations with compatible completed elemental and phys
 |[[Lightning]]|[[Synaptic Overload]]|
 |[[Slash]]|[[Viral Wounds]]|
 |[[Impact]]|[[Corrosion]]|
-|[[Puncture]]|[[x Toxic Infiltration]]|
+|[[Puncture]]|[[Toxic Infiltration]]|
 ### Toxic Combustion
 
 - Preserves Poisonous Strikes without consuming or refreshing its completed set.
@@ -891,4 +891,4 @@ Remaining development primarily concerns numerical balancing, specific applicati
 - [[Synaptic Overload]]
 - [[Viral Wounds]]
 - [[Corrosion]]
-- [[x Toxic Infiltration]]
+- [[Toxic Infiltration]]

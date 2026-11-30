@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Combinations/Shatter.md",
+                "file": "Gameplay/Combat/Status System/Combinations/Toxic Infiltration.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Shatter"
+              "title": "Toxic Infiltration"
             }
           }
         ]
@@ -175,8 +175,12 @@
   },
   "active": "fadb0d63f1d24642",
   "lastOpenFiles": [
-    "Gameplay/Combat/Status System/Combinations/Disruption.md",
+    "Gameplay/Combat/Status System/Combinations/Short Circuit.md",
     "Gameplay/Combat/Status System/Combinations/Shatter.md",
+    "Gameplay/Combat/Status System/Combinations/Internal Combustion.md",
+    "Gameplay/Combat/Status System/Combinations/Frost Penetration.md",
+    "Gameplay/Combat/Status System/Combinations/Corrosion.md",
+    "Gameplay/Combat/Status System/Combinations/Disruption.md",
     "Gameplay/Combat/Status System/Physical/Impact.md",
     "Gameplay/Combat/Status System/Combinations/Thermal Fracture.md",
     "Gameplay/Combat/Status System/Combinations/Cauterization.md",
@@ -191,15 +195,12 @@
     "Gameplay/Combat/Status System/Combinations/Shattering Voltage (1).md",
     "Gameplay/Combat/Status System/Combinations/Shattering Voltage.md",
     "Gameplay/Combat/Status System/Elements/Lightning.md",
-    "Gameplay/Combat/Status System/Combinations/x Toxic Infiltration.md",
-    "Gameplay/Combat/Status System/Combinations/x Short Circuit.md",
-    "Gameplay/Combat/Status System/Combinations/x Internal Combustion.md",
+    "Gameplay/Combat/Status System/Combinations/Toxic Infiltration.md",
     "Gameplay/Combat/Status System/Combinations/x Frost Penetration.md",
     "Gameplay/Combat/Status System/Combinations/x Corrosion.md",
     "World & Lore/Always Has Been.md",
     "Gameplay/Combat/Status System/Status.md",
     "Gameplay/Combat/Combat Philosophies/Skirmisher/Dual Guns.md",
-    "Gameplay/Combat/Combat Philosophies/Weapons/Dual Guns.md",
     "Gameplay/Combat/Status System/Otherworldly",
     "Gameplay/Combat/Combat Philosophies/Weapons",
     "Experimental/Music_Responsive",

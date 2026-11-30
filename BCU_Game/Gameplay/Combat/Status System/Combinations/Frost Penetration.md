@@ -166,7 +166,7 @@
         
     - Additional Stability Barrier DMG.
         
-- [[x Short Circuit]] is intended to specialize further in Stability Barrier destruction beyond the ordinary preserved Breach bonus.
+- [[Short Circuit]] is intended to specialize further in Stability Barrier destruction beyond the ordinary preserved Breach bonus.
     
 - Frost Penetration instead specializes in internal freezing and execution.
     
@@ -2577,7 +2577,7 @@ If the responsible group fails to execute Enemy A before the lingering duration 
     
 - Suppression of Slow upon Barrier restoration.
     
-- Interaction with [[x Short Circuit]].
+- Interaction with [[Short Circuit]].
     
 - Final Stability Barrier DMG and protection calculations.
     
@@ -2668,11 +2668,11 @@ If the responsible group fails to execute Enemy A before the lingering duration 
     
 - [[Toxic Combustion]]
     
-- [[x Internal Combustion]]
+- [[Internal Combustion]]
     
-- [[x Short Circuit]]
+- [[Short Circuit]]
     
-- [[x Toxic Infiltration]]
+- [[Toxic Infiltration]]
     
 - [[Damage Calculation]]
     
