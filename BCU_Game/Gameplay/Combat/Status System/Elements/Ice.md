@@ -1737,7 +1737,7 @@ Ice can participate in compatible elemental and physical-elemental combinations.
 
 | Elemental Partner | Combination |
 |---|---|
-| [[Fire]] | [[Cool Combustion]] |
+| [[Fire]] | [[Cold Ignition]] |
 | [[Lightning]] | [[Shattering Voltage]] |
 | [[Poison]] | [[Venomous Stasis]] |
 
@@ -1802,7 +1802,7 @@ See [[Status Combinations]].
 
 ### Cool Combustion
 
-[[Cool Combustion]] establishes specialized interactions between completed Ice and Fire's accumulated Heat.
+[[Cold Ignition]] establishes specialized interactions between completed Ice and Fire's accumulated Heat.
 
 Its mechanics must remain compatible with Fire's updated pre-mitigation Heat storage and propagation framework.
 
@@ -2288,7 +2288,7 @@ See [[Status Visuals]].
 
 ### Elemental Ice Combinations
 
-- [[Cool Combustion]]
+- [[Cold Ignition]]
 - [[Shattering Voltage]]
 - [[Venomous Stasis]]
 

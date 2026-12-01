@@ -596,7 +596,7 @@ See [[Poison]].
 - [ ] Multiplayer availability.
 - [ ] Independent party instances.
 
-### [[Cool Combustion]]
+### [[Cold Ignition]]
 
 - [ ] Heat and Cold conversion scaling.
 - [ ] Burst and sustained DMG distribution.

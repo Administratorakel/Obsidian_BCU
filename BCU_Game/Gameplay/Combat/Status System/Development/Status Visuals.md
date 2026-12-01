@@ -562,7 +562,7 @@ Every elemental combination requires an individually recognizable visual identit
 
 ### Cool Combustion
 
-See [[Cool Combustion]].
+See [[Cold Ignition]].
 
 #### Visual Requirements
 
@@ -1730,7 +1730,7 @@ When individual mechanics change, their associated visual requirements must also
 
 ### Elemental Combinations
 
-- [[Cool Combustion]]
+- [[Cold Ignition]]
 - [[Arc Combustion]]
 - [[Toxic Combustion]]
 - [[Shattering Voltage]]

@@ -26,7 +26,7 @@
 
 Arc Combustion combines Fire's accumulated Heat with Lightning's accumulated electrical Charge.
 
-Unlike [[Cool Combustion]], which consumes accumulated Fire potential throughout its surrounding area, Arc Combustion selectively interacts with enemies through electrical arcs.
+Unlike [[Cold Ignition]], which consumes accumulated Fire potential throughout its surrounding area, Arc Combustion selectively interacts with enemies through electrical arcs.
 
 ### Core Identity
 
@@ -2140,7 +2140,7 @@ Charge consumption and ordinary Fire consumption reduce the remaining resources 
 
 ## 54. Comparison with Cool Combustion
 
-|Property|[[Cool Combustion]]|Arc Combustion|
+|Property|[[Cold Ignition]]|Arc Combustion|
 |---|---|---|
 |Secondary element|Ice|Lightning|
 |Main identity|Immediate thermal conversion|Cascading electrical explosions|
@@ -2777,7 +2777,7 @@ Further development primarily concerns numerical balancing, implementation detai
 - [[Ice]]
 - [[Poison]]
 
-- [[Cool Combustion]]
+- [[Cold Ignition]]
 - [[Toxic Combustion]]
 - [[Shattering Voltage]]
 - [[Neurotoxin]]

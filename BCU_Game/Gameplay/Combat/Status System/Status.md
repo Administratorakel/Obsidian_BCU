@@ -1336,7 +1336,7 @@ See [[Poison]].
 
 | Statuses           | Combination            |
 | ------------------ | ---------------------- |
-| Fire + Ice         | [[Cool Combustion]]    |
+| Fire + Ice         | [[Cold Ignition]]    |
 | Fire + Lightning   | [[Arc Combustion]]     |
 | Fire + Poison      | [[Toxic Combustion]]   |
 | Ice + Lightning    | [[Shattering Voltage]] |

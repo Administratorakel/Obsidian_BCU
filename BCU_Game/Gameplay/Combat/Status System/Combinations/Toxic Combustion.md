@@ -1493,7 +1493,7 @@ Further development primarily concerns numerical balancing, visual representatio
 - [[Status]]
 - [[Fire]]
 - [[Poison]]
-- [[Cool Combustion]]
+- [[Cold Ignition]]
 - [[Arc Combustion]]
 - [[Damage Calculation]]
 - [[Critical Hits]]

@@ -51,7 +51,7 @@ _Boracle thinks for a moment. His facial expression changes as he considers the 
 
 ### Example – Renaming Cool Combustion
 
-- A player suggests a better name for [[Cool Combustion]].
+- A player suggests a better name for [[Cold Ignition]].
 - The developer considers and accepts the suggestion.
 - Boracle replaces the existing name with the new one.
 - The change is presented to the players with the phrase "Always has been."
