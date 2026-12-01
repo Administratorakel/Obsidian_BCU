@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Physical/Puncture.md",
+                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Stacking.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Puncture"
+              "title": "Status Stacking"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Physical/Puncture.md",
     "Gameplay/Combat/Status System/Physical/Impact.md",
     "Gameplay/Combat/Status System/Physical/Slash.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Resistance.md",
@@ -217,7 +218,6 @@
     "Gameplay/Combat/Status System/Combinations/x Short Circuit.md",
     "Gameplay/Combat/Status System/Combinations/Shattering Voltage.md",
     "Gameplay/Combat/Status System/Combinations/Internal Combustion.md",
-    "Gameplay/Combat/Status System/Combinations/x Internal Combustion.md",
     "Experimental/Music_Responsive",
     "Gameplay/Combat/Status System/Otherworldly",
     "Gameplay/Combat/Status System/Combinations",
