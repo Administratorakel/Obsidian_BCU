@@ -49,7 +49,7 @@ There are currently twelve physical combinations.
 
 | First Element | Second Element | Combination |
 |---|---|---|
-| Fire | Ice | [[Cold Ignition]] |
+| Fire | Ice | [[Cold Combustion]] |
 | Fire | Lightning | [[Arc Combustion]] |
 | Fire | Poison | [[Toxic Combustion]] |
 | Ice | Lightning | [[Shattering Voltage]] |
@@ -1161,7 +1161,7 @@ See [[Status Consolidation]] and [[Status Balancing]].
 
 ### Elemental Combinations
 
-- [[Cold Ignition]]
+- [[Cold Combustion]]
 - [[Arc Combustion]]
 - [[Toxic Combustion]]
 - [[Shattering Voltage]]

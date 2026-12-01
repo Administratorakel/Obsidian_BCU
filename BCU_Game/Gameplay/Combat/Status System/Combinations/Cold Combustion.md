@@ -1,4 +1,4 @@
-# Cold Ignition
+# Cold Combustion
 
 **Combination:** [[Fire]] + [[Ice]]  
 **Status Family:** Elemental + Elemental  
@@ -16,13 +16,13 @@
 
 ## Overview
 
-Cold Ignition converts accumulated Fire potential into immediate widespread burst DMG.
+Cold Combustion converts accumulated Fire potential into immediate widespread burst DMG.
 
-Unlike ordinary Combustion, which propagates Heat and generates Burn to maintain offensive pressure, Cold Ignition consumes applicable accumulated Fire properties throughout its explosion radius.
+Unlike ordinary Combustion, which propagates Heat and generates Burn to maintain offensive pressure, Cold Combustion consumes applicable accumulated Fire properties throughout its explosion radius.
 
 The primary target's completed Ice set is sacrificed to enable this conversion.
 
-Cold Ignition specializes in:
+Cold Combustion specializes in:
 
 - Immediate AoE burst DMG.
 - Increased explosion radius.
@@ -37,7 +37,7 @@ Cold Ignition specializes in:
 
 ## 1. Design Philosophy
 
-Cold Ignition should encourage deliberate preparation rather than simply functioning as an improved version of ordinary Combustion.
+Cold Combustion should encourage deliberate preparation rather than simply functioning as an improved version of ordinary Combustion.
 
 ### Benefits
 
@@ -61,7 +61,7 @@ Cold Ignition should encourage deliberate preparation rather than simply functio
 
 Ordinary Combustion maintains and spreads offensive pressure.
 
-Cold Ignition sacrifices that sustained pressure for immediate burst DMG.
+Cold Combustion sacrifices that sustained pressure for immediate burst DMG.
 
 Both mechanics should remain strategically valuable.
 
@@ -71,7 +71,7 @@ See [[Fire]], [[Ice]] and [[Status Balancing]].
 
 ## 2. Activation Requirements
 
-Cold Ignition requires:
+Cold Combustion requires:
 
 - Six ordinary Fire stacks.
 - An eligible completed six-stack Ice set.
@@ -89,7 +89,7 @@ The primary target does not necessarily need to be physically frozen.
 
 ### Accumulated Freeze
 
-Accumulated Freeze alone does not fulfill Cold Ignition's Ice constituent requirement.
+Accumulated Freeze alone does not fulfill Cold Combustion's Ice constituent requirement.
 
 The responsible ownership context must possess its own eligible completed Ice set.
 
@@ -103,13 +103,13 @@ See [[Status Combinations]], [[Status Ownership]] and [[Ice]].
 
 ## 3. Combination Priority
 
-Cold Ignition activates automatically when its requirements and applicable combination restrictions are fulfilled.
+Cold Combustion activates automatically when its requirements and applicable combination restrictions are fulfilled.
 
 ### Ordinary Combustion
 
 Eligible combination resolution takes priority over ordinary sixth-stack Combustion.
 
-Ordinary Combustion does not activate separately when its Fire completion is consumed by Cold Ignition.
+Ordinary Combustion does not activate separately when its Fire completion is consumed by Cold Combustion.
 
 ### Ordinary Freeze
 
@@ -142,9 +142,9 @@ If both constituent sets become eligible simultaneously:
 1. Complete both constituent sets.
 2. Evaluate applicable combination eligibility.
 3. Resolve the completed Ice set's applicable Final Critical Chance Vulnerability.
-4. Calculate Cold Ignition using the applicable offensive properties.
+4. Calculate Cold Combustion using the applicable offensive properties.
 5. Consume the relevant constituent properties.
-6. Deliver the calculated Cold Ignition DMG.
+6. Deliver the calculated Cold Combustion DMG.
 
 ### Ordinary Payoff Prevention
 
@@ -152,7 +152,7 @@ Neither ordinary Combustion nor ordinary Freeze needs to resolve independently.
 
 ### Critical Vulnerability
 
-The newly completed Ice set provides its applicable Final Critical Chance Vulnerability for Cold Ignition's shared critical roll.
+The newly completed Ice set provides its applicable Final Critical Chance Vulnerability for Cold Combustion's shared critical roll.
 
 This remains possible even when ordinary Freeze never formally activates.
 
@@ -166,22 +166,22 @@ See [[Status Application]], [[Status Combinations]] and [[Ice]].
 
 ## 5. Explosion Radius
 
-Cold Ignition possesses an increased explosion radius relative to ordinary Combustion.
+Cold Combustion possesses an increased explosion radius relative to ordinary Combustion.
 
 ### Formula
 
-**Cold Ignition Radius = Ordinary Combustion Radius × 1.5**
+**Cold Combustion Radius = Ordinary Combustion Radius × 1.5**
 
 ### Properties
 
 - The radius multiplier is provisionally 1.5.
 - Accumulated Heat does not independently increase the radius.
-- Changes to ordinary Combustion's radius automatically affect Cold Ignition's radius.
-- Cold Ignition does not establish a separate Heat-dependent radius scaling formula.
+- Changes to ordinary Combustion's radius automatically affect Cold Combustion's radius.
+- Cold Combustion does not establish a separate Heat-dependent radius scaling formula.
 
 ### Remaining Development
 
-The final ordinary Combustion radius and Cold Ignition radius multiplier remain subject to numerical balancing.
+The final ordinary Combustion radius and Cold Combustion radius multiplier remain subject to numerical balancing.
 
 See [[Fire]] and [[Status Balancing]].
 
@@ -199,7 +199,7 @@ Subsequent movement or death of the primary target does not relocate the already
 
 ### Affected Enemies
 
-Eligible enemies within the applicable explosion radius receive Cold Ignition's damage effects.
+Eligible enemies within the applicable explosion radius receive Cold Combustion's damage effects.
 
 Ordinary Combustion's applicable targeting rules remain relevant.
 
@@ -207,7 +207,7 @@ Ordinary Combustion's applicable targeting rules remain relevant.
 
 Terrain and obstruction interactions follow ordinary Combustion.
 
-Cold Ignition does not inherently establish additional targeting exceptions.
+Cold Combustion does not inherently establish additional targeting exceptions.
 
 ### Target Snapshot
 
@@ -217,7 +217,7 @@ Determining all affected enemies before delivering the explosion remains the int
 
 ## 7. Removal of DMG Falloff
 
-Cold Ignition completely removes ordinary Combustion's distance-based DMG falloff.
+Cold Combustion completely removes ordinary Combustion's distance-based DMG falloff.
 
 ### Primary Target
 
@@ -229,7 +229,7 @@ Every affected surrounding enemy receives 100% of the applicable calculated prim
 
 ### Distance Independence
 
-Distance from the established explosion center does not reduce applicable Cold Ignition DMG.
+Distance from the established explosion center does not reduce applicable Cold Combustion DMG.
 
 ### Relative Strength
 
@@ -258,7 +258,7 @@ Removing falloff does not remove target-side mitigation.
 
 ## 8. Damage Components
 
-Cold Ignition consists of up to four applicable pre-mitigation DMG components against each affected enemy.
+Cold Combustion consists of up to four applicable pre-mitigation DMG components against each affected enemy.
 
 ### Primary Combustion DMG
 
@@ -294,7 +294,7 @@ Each component preserves its applicable offensive properties and contributor att
 
 ## 9. General Damage Formula
 
-**Total Cold Ignition DMG = Primary Combustion DMG + Individual Heat Conversion DMG + Existing Burn Conversion DMG + Hypothetical Combustion Burn Conversion DMG**
+**Total Cold Combustion DMG = Primary Combustion DMG + Individual Heat Conversion DMG + Existing Burn Conversion DMG + Hypothetical Combustion Burn Conversion DMG**
 
 Each component is included only when applicable.
 
@@ -335,7 +335,7 @@ The primary target contributes:
 
 - Reference applicable ordinary Combustion scaling.
 - Include previously resolved critical Heat contributions.
-- Resolve the shared Cold Ignition critical roll.
+- Resolve the shared Cold Combustion critical roll.
 - Calculate the resulting primary explosion strength.
 
 ### Full-Strength Distribution
@@ -356,7 +356,7 @@ See [[Fire]].
 
 ## 11. Individual Heat Conversion
 
-Cold Ignition converts applicable accumulated Heat on surrounding enemies into additional immediate DMG.
+Cold Combustion converts applicable accumulated Heat on surrounding enemies into additional immediate DMG.
 
 ### Contributing Properties
 
@@ -378,7 +378,7 @@ Propagated Heat can contribute independently of ordinary Fire stacks.
 
 **Individual Heat Conversion DMG = Total Eligible Stored Heat × Ordinary Combustion DMG Coefficient**
 
-The applicable shared Cold Ignition critical result is incorporated according to the combination's critical rules.
+The applicable shared Cold Combustion critical result is incorporated according to the combination's critical rules.
 
 ### Local Damage
 
@@ -435,7 +435,7 @@ All values are illustrative.
 
 ## 13. Existing Burn Conversion
 
-Cold Ignition converts applicable existing ordinary Burn into immediate DMG.
+Cold Combustion converts applicable existing ordinary Burn into immediate DMG.
 
 ### Conversion Requirements
 
@@ -479,7 +479,7 @@ Its tick schedule ends when consumed.
 
 Existing Burn conversion does not independently roll for another critical strike.
 
-The shared Cold Ignition critical result does not retroactively multiply its stored strength.
+The shared Cold Combustion critical result does not retroactively multiply its stored strength.
 
 See [[Fire]] and [[Status Duration]].
 
@@ -500,7 +500,7 @@ The three remaining scheduled damage events are converted into 300 immediate pre
 
 ### Previously Delivered Ticks
 
-Any Burn damage events that already resolved before Cold Ignition are excluded.
+Any Burn damage events that already resolved before Cold Combustion are excluded.
 
 ### Resulting State
 
@@ -517,7 +517,7 @@ The values are illustrative.
 
 Ordinary Combustion normally generates an incoming Combustion Burn.
 
-Cold Ignition calculates this incoming Burn hypothetically and converts its applicable scheduled DMG into immediate DMG.
+Cold Combustion calculates this incoming Burn hypothetically and converts its applicable scheduled DMG into immediate DMG.
 
 ### Calculation Basis
 
@@ -526,7 +526,7 @@ The hypothetical Burn references:
 - The applicable primary Combustion calculation.
 - Ordinary Combustion Burn scaling.
 - Full non-falloff outgoing strength.
-- The shared Cold Ignition critical result.
+- The shared Cold Combustion critical result.
 - Applicable physical and magical distribution.
 - Original contributing Heat records.
 
@@ -606,7 +606,7 @@ The hypothetical tick count depends on:
 
 ### No Fixed Tick Count Assumption
 
-Cold Ignition does not inherently assume that every hypothetical Combustion Burn possesses a fixed predetermined number of ticks.
+Cold Combustion does not inherently assume that every hypothetical Combustion Burn possesses a fixed predetermined number of ticks.
 
 The count must be determined from the applicable ordinary Burn scheduling mechanics.
 
@@ -614,7 +614,7 @@ The count must be determined from the applicable ordinary Burn scheduling mechan
 
 The exact ordinary Burn tick interval remains undecided.
 
-Cold Ignition automatically references the finalized ordinary Burn scheduling implementation.
+Cold Combustion automatically references the finalized ordinary Burn scheduling implementation.
 
 ---
 
@@ -693,14 +693,14 @@ References:
 References:
 
 - The newly calculated incoming Combustion Burn strength.
-- The shared Cold Ignition critical result.
+- The shared Cold Combustion critical result.
 - Its corresponding contributor attribution.
 - The inherited or fresh tick schedule.
 - Its applicable hypothetical refreshed duration.
 
 ### Ordinary Strongest-Burn Exception
 
-Cold Ignition does not use ordinary strongest-Burn retention to discard either conversion component.
+Cold Combustion does not use ordinary strongest-Burn retention to discard either conversion component.
 
 Both applicable damage components contribute independently.
 
@@ -718,7 +718,7 @@ The hypothetical Burn does not receive an additional independent critical multip
 
 ## 20. Burn Conversion Multipliers
 
-Cold Ignition does not inherently grant an additional multiplier to converted Burn DMG.
+Cold Combustion does not inherently grant an additional multiplier to converted Burn DMG.
 
 ### Established Conversion Strengths
 
@@ -743,7 +743,7 @@ See [[Status Balancing]].
 
 ## 21. Combined Damage Example
 
-Assume Cold Ignition generates:
+Assume Cold Combustion generates:
 
 - 600 primary Combustion DMG.
 - 400 hypothetical Combustion Burn conversion DMG per affected enemy.
@@ -777,7 +777,7 @@ All values represent illustrative pre-mitigation DMG.
 
 ## 22. Damage Type
 
-Cold Ignition remains entirely Fire-based.
+Cold Combustion remains entirely Fire-based.
 
 ### Damage Components
 
@@ -792,11 +792,11 @@ Cold Ignition remains entirely Fire-based.
 
 Ice changes the behavior of accumulated Fire.
 
-Stored offensive Ice DMG does not independently contribute an additional direct Ice DMG component to Cold Ignition.
+Stored offensive Ice DMG does not independently contribute an additional direct Ice DMG component to Cold Combustion.
 
 ### Resistance
 
-All ordinary Cold Ignition damage components remain subject to applicable Fire DMG Resistance.
+All ordinary Cold Combustion damage components remain subject to applicable Fire DMG Resistance.
 
 See [[Fire]], [[Ice]] and [[Status Damage]].
 
@@ -804,7 +804,7 @@ See [[Fire]], [[Ice]] and [[Status Damage]].
 
 ## 23. Damage Categories
 
-Cold Ignition preserves the applicable original physical and magical distributions of its contributing components.
+Cold Combustion preserves the applicable original physical and magical distributions of its contributing components.
 
 ### Physical Components
 
@@ -816,7 +816,7 @@ Magical Heat and applicable magical Burn contributions generate magical Fire DMG
 
 ### Category Preservation
 
-No new Damage Category roll occurs solely because Cold Ignition activates.
+No new Damage Category roll occurs solely because Cold Combustion activates.
 
 ### Component Distribution
 
@@ -828,7 +828,7 @@ These distributions remain available for aggregated damage resolution and propor
 
 ## 24. Aggregated Damage Resolution
 
-Cold Ignition aggregates its applicable damage components by Damage Category before applying corresponding DEF.
+Cold Combustion aggregates its applicable damage components by Damage Category before applying corresponding DEF.
 
 This follows the universal aggregated damage framework.
 
@@ -895,7 +895,7 @@ Applying 100 Physical DEF independently to every originating component would ins
 
 **500 + 200 + 100 + 300 = 1,100 DMG**
 
-This is not the current Cold Ignition design.
+This is not the current Cold Combustion design.
 
 ### Additional Modifiers
 
@@ -914,7 +914,7 @@ The numerical DEF example illustrates the current aggregation principle rather t
 
 ## 26. Shared Critical Strike
 
-Cold Ignition performs one shared independent Combustion critical strike roll.
+Cold Combustion performs one shared independent Combustion critical strike roll.
 
 ### Applicable Components
 
@@ -926,7 +926,7 @@ The shared critical result affects:
 
 ### Existing Burn Exception
 
-Existing Burn conversion does not receive the shared Cold Ignition critical multiplier.
+Existing Burn conversion does not receive the shared Cold Combustion critical multiplier.
 
 It retains its previously resolved offensive and critical properties.
 
@@ -944,7 +944,7 @@ Previously resolved critical multipliers are not reapplied separately.
 
 ### Shared Explosion Result
 
-The same shared Cold Ignition critical result applies across all affected enemies.
+The same shared Cold Combustion critical result applies across all affected enemies.
 
 See [[Fire]], [[Critical Hits]] and [[Status Damage]].
 
@@ -952,7 +952,7 @@ See [[Fire]], [[Critical Hits]] and [[Status Damage]].
 
 ## 27. Ice Critical Vulnerability
 
-The primary target's applicable ordinary Ice Final Critical Chance Vulnerability can improve Cold Ignition's shared critical strike chance.
+The primary target's applicable ordinary Ice Final Critical Chance Vulnerability can improve Cold Combustion's shared critical strike chance.
 
 ### Ownership Restriction
 
@@ -988,7 +988,7 @@ See [[Ice]] and [[Status Balancing]].
 
 ### Primary Combustion
 
-Preserves previously stored critical Heat and incorporates the shared Cold Ignition critical result.
+Preserves previously stored critical Heat and incorporates the shared Cold Combustion critical result.
 
 ### Individual Heat Conversion
 
@@ -1016,7 +1016,7 @@ The calculation preserves applicable critical layers without duplicating them.
 
 ## 29. Primary Target Status Consumption
 
-Cold Ignition consumes the responsible ownership context's applicable:
+Cold Combustion consumes the responsible ownership context's applicable:
 
 - Six ordinary Fire stacks.
 - Heat stored within those stacks.
@@ -1053,7 +1053,7 @@ See [[Fire]], [[Ice]] and [[Status Ownership]].
 
 ## 30. Surrounding Enemy Fire Consumption
 
-Cold Ignition consumes all applicable ordinary Fire properties belonging to the responsible ownership context on every affected surrounding enemy.
+Cold Combustion consumes all applicable ordinary Fire properties belonging to the responsible ownership context on every affected surrounding enemy.
 
 ### Consumed Properties
 
@@ -1089,7 +1089,7 @@ Ordinary Fire consumption does not automatically consume every Fire-related comb
 
 ## 31. Surrounding Ice Preservation
 
-Cold Ignition does not consume surrounding enemies' ordinary Ice properties.
+Cold Combustion does not consume surrounding enemies' ordinary Ice properties.
 
 ### Preserved Properties
 
@@ -1125,7 +1125,7 @@ Preserving surrounding Ice does not generate additional Ice applications.
 
 ## 32. Unrelated Status Preservation
 
-Cold Ignition does not inherently consume unrelated statuses.
+Cold Combustion does not inherently consume unrelated statuses.
 
 ### Preserved Effects
 
@@ -1155,7 +1155,7 @@ See [[Status Combinations]] and [[Status Damage]].
 
 ## 33. Consumption & Damage Resolution Order
 
-Cold Ignition determines its applicable offensive properties before consuming its required status effects.
+Cold Combustion determines its applicable offensive properties before consuming its required status effects.
 
 ### Provisional Resolution Framework
 
@@ -1164,7 +1164,7 @@ Cold Ignition determines its applicable offensive properties before consuming it
 3. Identify the responsible ownership context.
 4. Read the primary target's applicable accumulated Heat.
 5. Determine the primary target's applicable Ice critical vulnerability.
-6. Resolve the shared Cold Ignition critical roll.
+6. Resolve the shared Cold Combustion critical roll.
 7. Calculate primary Combustion DMG.
 8. Read each surrounding enemy's applicable accumulated Heat.
 9. Calculate individual surrounding Heat conversion.
@@ -1176,7 +1176,7 @@ Cold Ignition determines its applicable offensive properties before consuming it
 15. Aggregate offensive components by Damage Category.
 16. Consume applicable ordinary Fire properties and the primary completed Ice set.
 17. Resolve actual incoming DMG using applicable target-side properties.
-18. Deliver the resulting Cold Ignition DMG.
+18. Deliver the resulting Cold Combustion DMG.
 19. Resolve applicable enemy death and other resulting effects.
 
 ### Implementation
@@ -1198,17 +1198,17 @@ See [[Status Application]], [[Status Damage]] and [[Status Combinations]].
 
 ## 34. Heat Propagation Restrictions
 
-Cold Ignition does not propagate Heat.
+Cold Combustion does not propagate Heat.
 
 ### Prevented Ordinary Effects
 
-Cold Ignition does not:
+Cold Combustion does not:
 
 - Apply new ordinary Fire stacks.
 - Generate new remembered propagated Heat.
 - Apply a new ordinary Burn.
 - Generate secondary Combustions.
-- Generate secondary Cold Ignitions.
+- Generate secondary Cold Combustions.
 - Recursively spread its explosion.
 
 ### Surrounding Heat Conversion
@@ -1233,7 +1233,7 @@ See [[Status Spreading]].
 
 ## 35. Ice Propagation Restrictions
 
-Cold Ignition does not:
+Cold Combustion does not:
 
 - Apply new Ice stacks.
 - Generate ordinary Cold Slow.
@@ -1243,7 +1243,7 @@ Cold Ignition does not:
 
 ### Existing Ice Effects
 
-Existing surrounding Ice effects remain unaffected by ordinary Cold Ignition consumption.
+Existing surrounding Ice effects remain unaffected by ordinary Cold Combustion consumption.
 
 ### Primary Ice Consumption
 
@@ -1253,7 +1253,7 @@ The primary completed Ice set is sacrificed rather than transferred to surroundi
 
 ## 36. Defense & Dynamic Mitigation
 
-Cold Ignition follows applicable ordinary Fire damage mitigation rules.
+Cold Combustion follows applicable ordinary Fire damage mitigation rules.
 
 ### Corresponding DEF
 
@@ -1267,7 +1267,7 @@ Converting Heat or Burn into immediate DMG does not inherently grant additional 
 
 ### Current Defensive Properties
 
-Actual incoming Cold Ignition DMG references applicable defensive properties at the time of resolution.
+Actual incoming Cold Combustion DMG references applicable defensive properties at the time of resolution.
 
 ### Converted Burn
 
@@ -1279,7 +1279,7 @@ Existing and hypothetical Burn conversion do not simulate hypothetical future:
 - Stability Barrier changes.
 - Invulnerability changes.
 
-All applicable converted damage is resolved using the target-side properties relevant to the immediate Cold Ignition event.
+All applicable converted damage is resolved using the target-side properties relevant to the immediate Cold Combustion event.
 
 ### Provisional Framework
 
@@ -1291,7 +1291,7 @@ See [[Status Damage]], [[Damage Calculation]] and [[Status Balancing]].
 
 ## 37. Fire DMG Resistance
 
-Fire DMG Resistance affects all ordinary Cold Ignition damage components.
+Fire DMG Resistance affects all ordinary Cold Combustion damage components.
 
 ### Affected Components
 
@@ -1317,7 +1317,7 @@ One enemy's resistance does not reduce the outgoing primary explosion strength r
 
 ### Resistance Above 100%
 
-Fire DMG Resistance exceeding 100% does not convert Cold Ignition DMG into healing.
+Fire DMG Resistance exceeding 100% does not convert Cold Combustion DMG into healing.
 
 See [[Fire]], [[Status Resistance]] and [[Status Damage]].
 
@@ -1325,7 +1325,7 @@ See [[Fire]], [[Status Resistance]] and [[Status Damage]].
 
 ## 38. Ice DMG Resistance
 
-Ice DMG Resistance affects the preceding Ice mechanics rather than directly mitigating Cold Ignition's Fire DMG.
+Ice DMG Resistance affects the preceding Ice mechanics rather than directly mitigating Cold Combustion's Fire DMG.
 
 ### Applicable Ice Properties
 
@@ -1359,7 +1359,7 @@ See [[Ice]] and [[Status Resistance]].
 
 ## 39. Freeze Immunity
 
-Freeze-immune enemies can still enable Cold Ignition through their responsible completed Ice set.
+Freeze-immune enemies can still enable Cold Combustion through their responsible completed Ice set.
 
 ### Enhanced Slow Alternative
 
@@ -1367,11 +1367,11 @@ Ordinary enhanced Slow remains an eligible completed Ice state.
 
 ### Activation
 
-Cold Ignition does not require the primary target to be physically frozen.
+Cold Combustion does not require the primary target to be physically frozen.
 
 ### Damage Strength
 
-Freeze Immunity does not inherently reduce Cold Ignition's Fire DMG.
+Freeze Immunity does not inherently reduce Cold Combustion's Fire DMG.
 
 ### Consumption
 
@@ -1387,19 +1387,19 @@ See [[Ice]].
 
 ## 40. Complete Ice DMG Resistance
 
-Enemies possessing complete Ice DMG Resistance can still enable Cold Ignition during applicable immediate completed-set combination checks.
+Enemies possessing complete Ice DMG Resistance can still enable Cold Combustion during applicable immediate completed-set combination checks.
 
 ### Newly Completed Ice
 
 When an eligible Ice set reaches six stacks:
 
 - Perform the applicable immediate combination eligibility check.
-- Resolve Cold Ignition if its requirements and applicable priority are fulfilled.
+- Resolve Cold Combustion if its requirements and applicable priority are fulfilled.
 - Otherwise, follow ordinary complete Ice resistance breakout behavior.
 
 ### Simultaneous Completion
 
-Completing Fire and Ice through the same originating damage instance can enable Cold Ignition even against a completely Ice-resistant enemy.
+Completing Fire and Ice through the same originating damage instance can enable Cold Combustion even against a completely Ice-resistant enemy.
 
 ### Resistance Gained During Completion
 
@@ -1411,7 +1411,7 @@ Applicable immediate critical vulnerability interactions follow the established 
 
 ### No Sustained Freeze Requirement
 
-Cold Ignition does not require a sustained ordinary Freeze duration.
+Cold Combustion does not require a sustained ordinary Freeze duration.
 
 See [[Ice]] and [[Status Resistance]].
 
@@ -1419,13 +1419,13 @@ See [[Ice]] and [[Status Resistance]].
 
 ## 41. Complete Fire DMG Resistance
 
-A completely Fire-resistant enemy can serve as a Cold Ignition center.
+A completely Fire-resistant enemy can serve as a Cold Combustion center.
 
 ### Activation
 
 Eligible Fire stacks and stored Heat can exist despite complete Fire DMG Resistance.
 
-Cold Ignition can activate when its required constituent properties are available.
+Cold Combustion can activate when its required constituent properties are available.
 
 ### Primary Target
 
@@ -1435,7 +1435,7 @@ Its eligible Fire and completed Ice properties are nevertheless consumed.
 
 ### Surrounding Enemies
 
-Surrounding enemies receive Cold Ignition DMG according to their respective defensive properties.
+Surrounding enemies receive Cold Combustion DMG according to their respective defensive properties.
 
 The primary target's Fire resistance does not reduce the outgoing explosion strength.
 
@@ -1457,11 +1457,11 @@ Applicable restrictions can prevent the required constituent statuses from accum
 
 ### Damage Immunity
 
-Applicable DMG Immunity can prevent actual incoming Cold Ignition DMG without inherently preventing its status consumption.
+Applicable DMG Immunity can prevent actual incoming Cold Combustion DMG without inherently preventing its status consumption.
 
 ### Combination-Specific Immunity
 
-An explicitly established immunity to Cold Ignition itself follows universal combination immunity rules.
+An explicitly established immunity to Cold Combustion itself follows universal combination immunity rules.
 
 Such immunity must not automatically be inferred from ordinary Freeze Immunity or Fire DMG Resistance.
 
@@ -1475,7 +1475,7 @@ See [[Status Resistance]] and [[Status Combinations]].
 
 ## 43. Invulnerability
 
-Invulnerability does not inherently preserve ordinary Fire properties that would otherwise be consumed by Cold Ignition.
+Invulnerability does not inherently preserve ordinary Fire properties that would otherwise be consumed by Cold Combustion.
 
 ### Invulnerable Primary Target
 
@@ -1500,7 +1500,7 @@ Consumed despite receiving no applicable actual DMG.
 
 ### Independent Targets
 
-Invulnerability affecting one enemy does not inherently prevent other affected enemies from receiving Cold Ignition DMG.
+Invulnerability affecting one enemy does not inherently prevent other affected enemies from receiving Cold Combustion DMG.
 
 See [[Status Resistance]].
 
@@ -1508,11 +1508,11 @@ See [[Status Resistance]].
 
 ## 44. Stability Barrier Interactions
 
-Cold Ignition follows applicable ordinary Fire damage and Stability Barrier interactions.
+Cold Combustion follows applicable ordinary Fire damage and Stability Barrier interactions.
 
 ### General Properties
 
-Cold Ignition does not inherently:
+Cold Combustion does not inherently:
 
 - Bypass Stability Barriers.
 - Grant additional Barrier penetration.
@@ -1549,7 +1549,7 @@ See [[Stability Barrier System]], [[Status Damage]] and [[Participation and Loot
 
 ## 45. Multiplayer Ownership
 
-Cold Ignition follows the universal elemental combination ownership framework.
+Cold Combustion follows the universal elemental combination ownership framework.
 
 ### Shared Party Pools
 
@@ -1561,7 +1561,7 @@ Independent solo players maintain their own applicable Fire and Ice pools.
 
 ### Responsible Ownership Context
 
-Cold Ignition references only the eligible constituent properties belonging to its responsible ownership context.
+Cold Combustion references only the eligible constituent properties belonging to its responsible ownership context.
 
 ### Fire Consumption
 
@@ -1573,7 +1573,7 @@ Only the responsible context's completed Ice set on the primary target is consum
 
 ### Independent Activations
 
-Different independent ownership contexts can activate their own eligible Cold Ignition events against the same enemy.
+Different independent ownership contexts can activate their own eligible Cold Combustion events against the same enemy.
 
 They cannot consume or convert each other's ordinary Fire properties.
 
@@ -1583,7 +1583,7 @@ See [[Status Ownership]] and [[Status Combinations]].
 
 ## 46. Solo & Cooperative Activation
 
-Cold Ignition does not require two distinct contributing players.
+Cold Combustion does not require two distinct contributing players.
 
 ### Solo Players
 
@@ -1633,7 +1633,7 @@ Existing contributions are not automatically removed or recalculated when their 
 
 ### Responsible Context
 
-Cold Ignition uses the applicable ownership context containing its eligible constituent properties at resolution.
+Cold Combustion uses the applicable ownership context containing its eligible constituent properties at resolution.
 
 ### Original Attribution
 
@@ -1641,7 +1641,7 @@ Original contributor attribution remains preserved through conversion.
 
 ### Simultaneous Ownership Changes
 
-The exact handling of ownership transitions occurring during the same simulation event as Cold Ignition remains subject to implementation.
+The exact handling of ownership transitions occurring during the same simulation event as Cold Combustion remains subject to implementation.
 
 See [[Status Ownership]].
 
@@ -1662,11 +1662,11 @@ Applicable records include:
 
 ### Shared Critical Result
 
-The shared Cold Ignition critical result affects the calculated offensive component without transferring ownership to the player responsible for the critical roll.
+The shared Cold Combustion critical result affects the calculated offensive component without transferring ownership to the player responsible for the critical roll.
 
 ### Triggering Player
 
-The player triggering Cold Ignition does not automatically receive all resulting explosion DMG attribution.
+The player triggering Cold Combustion does not automatically receive all resulting explosion DMG attribution.
 
 ---
 
@@ -1718,7 +1718,7 @@ Each actual damage component is attributed once according to its corresponding r
 
 ## 51. Aggregated Actual DMG Attribution
 
-Cold Ignition preserves individual contribution records through damage aggregation.
+Cold Combustion preserves individual contribution records through damage aggregation.
 
 ### Resolution
 

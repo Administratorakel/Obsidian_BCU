@@ -308,7 +308,7 @@ Exact numerical formulas remain subject to future balancing.
 |Combination|Required review|
 |---|---|
 |[[Arc Combustion]]|FIFO and strongest completed Charge interaction.|
-|[[Cold Ignition]]|Stored Heat and Burn conversion.|
+|[[Cold Combustion]]|Stored Heat and Burn conversion.|
 |[[Toxic Combustion]]|Specialized Toxic Blight DoT as an intentional Poison exception.|
 |[[Shattering Voltage]]|Intentional prevention of stored stack replacement.|
 |[[Venomous Stasis]]|Duration extensions and repeated activation.|

@@ -307,7 +307,7 @@ All ten Core Mechanics notes have been created and uploaded.
 - [ ] Cleansing behavior.
 - [ ] Individual contributor attribution.
 
-### [[Cold Ignition]]
+### [[Cold Combustion]]
 
 - [ ] Complete review and consolidation.
 

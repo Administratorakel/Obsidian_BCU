@@ -2660,7 +2660,7 @@ If the responsible group fails to execute Enemy A before the lingering duration 
     
 - [[Venomous Stasis]]
     
-- [[Cold Ignition]]
+- [[Cold Combustion]]
     
 - [[Disruption]]
     

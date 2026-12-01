@@ -1768,7 +1768,7 @@ Fire can participate in compatible elemental and physical-elemental combinations
 
 | Elemental Partner | Combination |
 |---|---|
-| [[Ice]] | [[Cold Ignition]] |
+| [[Ice]] | [[Cold Combustion]] |
 | [[Lightning]] | [[Arc Combustion]] |
 | [[Poison]] | [[Toxic Combustion]] |
 
@@ -2223,7 +2223,7 @@ See [[Status Visuals]].
 
 ### Elemental Fire Combinations
 
-- [[Cold Ignition]]
+- [[Cold Combustion]]
 - [[Arc Combustion]]
 - [[Toxic Combustion]]
 
