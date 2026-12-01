@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
+                "file": "Gameplay/Combat/Status System/Core Mechanics/Status Resistance.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Status Spreading"
+              "title": "Status Resistance"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Combinations.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Resistance.md",
@@ -202,7 +203,6 @@
     "Gameplay/Combat/Status System/Development/Status Balancing.md",
     "Gameplay/Combat/Status System/Development/Status Consolidation.md",
     "Gameplay/Combat/Status System/Core Mechanics/World Stabilization.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Status Spreading.md",
     "Gameplay/Combat/Status System/Combinations/Cauterization.md",
     "Gameplay/Combat/Status System/Development",
     "Gameplay/Combat/Status System/Core Mechanics/Development.md",
