@@ -282,6 +282,14 @@ Some combinations intentionally preserve particular effects of their constituent
 
 These preserved effects remain governed by their individual combination mechanics.
 
+### Remembered Constituent Stacks
+
+Physical combinations must retain sufficient individual constituent stack records to resolve potential cleansing.
+
+This requirement remains applicable when constituent effects are converted into specialized combination effects or immediate burst DMG.
+
+See [[Status Cleansing]].
+
 ---
 
 ## 12. Combination Damage Classification
@@ -529,7 +537,8 @@ When an eligible incoming contribution is stronger than or equal to the currentl
 - Retained stored combination values are replaced.
 - Future DMG attribution follows the incoming stored values.
 - Applicable contributor eligibility is updated.
-- Applicable diminishing returns progression resets.
+- Applicable duration-extension diminishing returns progression resets.
+- Other specialized progression follows the individual combination's inheritance rules.
 - The longer remaining duration is retained.
 - Existing participating-party registrations remain preserved.
 - Previously earned actual DMG attribution remains preserved.
@@ -897,6 +906,12 @@ Every registered participating party receives the corresponding stabilization du
 
 Elemental combinations do not ordinarily trigger physical World Stabilization restrictions.
 
+### Multi-Phase Combinations
+
+Individual physical combinations determine when World Stabilization begins relative to their active and lingering phases.
+
+World Stabilization does not necessarily begin only when the complete combination lifecycle ends.
+
 See [[Status Duration]] and [[World Stabilization]].
 
 ---
@@ -921,6 +936,19 @@ Existing World Stabilization durations cannot be cleansed.
 ### Lore
 
 A cleansed combination has been removed before the world reaches the point where natural stabilization becomes necessary.
+
+### Physical Combination Constituent Restoration
+
+Cleansing a physical combination reduces both constituent statuses to three ordinary stacks.
+
+- Remembered constituent stacks are initially reduced through FIFO.
+- Surviving stacks are compared against independently accumulated stacks through strongest-value retention.
+- Exactly three ordinary stacks of each constituent status remain.
+- Both resulting pools receive their respective ordinary default durations.
+- Only the current owning context receives the restored statuses, provisionally.
+- Complete entity cleansing removes the restored statuses.
+
+The complete cleansing event resolves before combination eligibility is reevaluated.
 
 See [[Status Cleansing]] and [[World Stabilization]].
 

@@ -480,6 +480,12 @@ Receiving an inherited combination effect does not inherently trigger World Stab
 
 If spreading results in a complete physical combination activation, its subsequent stabilization follows the ordinary physical combination rules.
 
+### Personal World Stabilization
+
+Personal World Stabilization can prevent corresponding physical status applications when a restricted player joins an otherwise unrestricted party.
+
+Interactions involving autonomous spreading and previously stored contributions remain subject to individual mechanic review.
+
 See [[World Stabilization]].
 
 ---

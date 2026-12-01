@@ -352,6 +352,19 @@ FIFO does not determine ordinary replacement priority between stacks of differen
 
 A powerful stack can therefore be preserved through repeated weaker applications but still be removed first when natural FIFO decay or cleansing occurs.
 
+### Physical Combination Cleansing
+
+Physical combination cleansing uses two consecutive stack selection procedures.
+
+1. Reduce both remembered constituent sets from six to three stacks through FIFO.
+2. Compare the surviving stacks with independently accumulated stacks through strongest-value retention.
+
+Exactly three ordinary stacks of each constituent status remain.
+
+Physical combinations must preserve sufficient individual constituent stack records to resolve this procedure.
+
+See [[Status Cleansing]].
+
 See [[Status Duration]] and [[Status Cleansing]].
 
 ---

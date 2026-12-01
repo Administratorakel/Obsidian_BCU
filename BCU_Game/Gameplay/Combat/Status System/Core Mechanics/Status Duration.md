@@ -319,6 +319,12 @@ Replacing a combination does not necessarily remove its previously accumulated d
 
 The remaining duration can be inherited while its extension progression resets.
 
+### Specialized Progression
+
+Duration-extension diminishing returns progression is distinct from other specialized combination progression.
+
+Individual combinations determine whether their specialized progression is reset, inherited or recalculated upon replacement.
+
 See [[Status Combinations]] and [[Status Ownership]].
 
 ---
@@ -582,6 +588,22 @@ Removing a combination through cleansing does not trigger World Stabilization.
 The world has not reached the point where natural stabilization is required.
 
 Existing World Stabilization durations cannot be cleansed.
+
+### Partial Cleansing Progression
+
+Partial cleansing preserves existing DMG tick schedules, duration-extension counters and diminishing returns progression.
+
+### Physical Combination Constituent Restoration
+
+When a physical combination is cleansed:
+
+- Both resulting ordinary constituent status pools receive their respective default durations.
+- The previous combination duration is not transferred.
+- Combination-specific duration-extension progression is removed.
+
+Complete entity cleansing removes the restored constituent statuses.
+
+See [[Status Cleansing]].
 
 See [[Status Cleansing]] and [[World Stabilization]].
 

@@ -156,6 +156,16 @@ They can:
 - Contribute toward completion thresholds.
 - Participate in eligible combinations.
 
+### Personal World Stabilization
+
+New party members carrying personal World Stabilization cannot apply the corresponding fundamental physical status against the affected enemy when joining an otherwise unrestricted party.
+
+This restriction does not automatically transfer to their new party.
+
+Unrestricted members can continue applying the corresponding status and activating eligible combinations.
+
+See [[World Stabilization]].
+
 See [[Status Stacking]].
 
 ---
@@ -568,6 +578,16 @@ If party ownership changes result in a party owning multiple active combinations
 
 This rule primarily handles exceptional ownership transitions rather than establishing a dedicated party-merging feature.
 
+### Participation Without Ownership
+
+A party already owning a physical combination can submit a weaker contribution to another active physical combination originating from the same fundamental physical status.
+
+The contribution must not transfer ownership.
+
+All applicable participation restrictions, World Stabilization restrictions and individual requirements remain applicable.
+
+Stronger or equally strong contributions that would exceed the ownership limit remain prohibited.
+
 See [[Status Combinations]].
 
 ---
@@ -842,6 +862,16 @@ Players retain their applicable remaining restrictions when leaving a party.
 
 Party changes must not provide a means of bypassing World Stabilization.
 
+### Individual Stabilization Timing
+
+Each physical combination determines its applicable stabilization timing relative to any active or lingering phases.
+
+### Personal Application Restrictions
+
+Personal World Stabilization can prevent corresponding physical status applications when a restricted player joins an otherwise unrestricted party.
+
+This does not prevent unrestricted party members from applying the corresponding status or activating eligible combinations.
+
 See [[World Stabilization]].
 
 ---
@@ -953,6 +983,18 @@ Potential exceptions include:
 Exceptions must be documented within their respective individual notes.
 
 Where applicable, relevant exceptions should also be communicated to players through status descriptions, tooltips or combat feedback.
+
+### Physical Combination Cleansing Ownership
+
+Only the current owning context receives the ordinary constituent statuses restored through physical combination cleansing.
+
+Original individual contributor attribution remains preserved.
+
+Previously participating parties do not receive restored stacks.
+
+This ownership rule remains provisional.
+
+See [[Status Cleansing]].
 
 See [[Status Visuals]].
 

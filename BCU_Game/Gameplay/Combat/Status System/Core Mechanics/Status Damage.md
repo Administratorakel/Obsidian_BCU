@@ -580,6 +580,16 @@ Its stored values can remain eligible for combination calculations.
 
 Individual combinations determine how constituent resistance and immunity interactions are inherited.
 
+### Resistance Above 100%
+
+Status DMG Resistance can exceed 100%.
+
+Applicable actual DMG cannot become negative through resistance.
+
+Resistance exceeding 100% does not convert incoming DMG into healing.
+
+Any mechanic that converts incoming DMG into healing must be explicitly established as a separate effect.
+
 See [[Status Resistance]].
 
 ---

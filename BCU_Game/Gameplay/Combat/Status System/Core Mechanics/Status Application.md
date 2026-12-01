@@ -395,6 +395,21 @@ Failed applications do not:
 
 Effect Immunity and DMG Immunity do not inherently constitute failed applications.
 
+### Personal World Stabilization
+
+Players carrying personal World Stabilization into otherwise unrestricted parties cannot apply the corresponding fundamental physical status against the affected enemy.
+
+- Prevented applications count as failed applications.
+- Ordinary Status Chance cannot bypass the restriction.
+- Explicitly guaranteed player applications cannot bypass the restriction.
+- Prevented applications cannot replace stacks or refresh durations.
+- Corresponding direct DMG remains unaffected.
+- Other unrestricted status applications remain possible.
+
+Party-wide World Stabilization does not ordinarily prevent fundamental status applications.
+
+See [[World Stabilization]].
+
 See [[Status Resistance]] and [[Status Stacking]].
 
 ---

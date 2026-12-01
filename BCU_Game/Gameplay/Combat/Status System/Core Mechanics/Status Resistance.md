@@ -356,6 +356,14 @@ Application Immunity remains available for individually established exceptional 
 
 An entity can possess multiple immunity classifications simultaneously.
 
+### Personal World Stabilization
+
+Explicitly guaranteed player applications cannot bypass applicable personal World Stabilization application restrictions.
+
+These restrictions operate independently of Status Chance Resistance and Application Immunity.
+
+See [[World Stabilization]].
+
 ---
 
 ## 12. Application Immunity
