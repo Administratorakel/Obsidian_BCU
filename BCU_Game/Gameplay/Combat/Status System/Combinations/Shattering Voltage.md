@@ -926,18 +926,50 @@ Additional rules:
 
 ### Stability Barrier Interaction
 
-- Complete absorption of the combined damage instance prevents Frost Penetration execution.
+- Shattering Voltage follows the established execution rules of [[Frost Penetration]].
     
-- The applicable requirement for qualifying damage to reach HP follows [[Frost Penetration]].
+- Execution eligibility depends on whether Frost Penetration is in its active or lingering phase.
     
-- If the target has complete Ice DMG Resistance and only receives Magical Lightning HP DMG, Frost Penetration execution is prevented.
+- At least 1 resolved qualifying Ice DMG must be dealt.
+    
+
+#### Active Phase
+
+- Qualifying Ice DMG can trigger execution through an active Stability Barrier.
+    
+- Ice DMG dealt exclusively to the Stability Barrier can satisfy the minimum DMG requirement.
+    
+- Complete Barrier absorption of the combined damage instance does not inherently prevent execution.
+    
+- HP DMG is not required.
+    
+- Execution can directly defeat the enemy despite its remaining Stability Barrier.
+    
+- All other established Frost Penetration execution requirements must still be fulfilled.
+    
+
+#### Lingering Phase
+
+- Shattering Voltage loses its special Barrier execution eligibility.
+    
+- Qualifying Ice DMG must reach the enemy's HP.
+    
+- Complete Barrier absorption prevents execution.
+    
+- Destroying the Stability Barrier without dealing qualifying HP DMG does not trigger execution.
+    
+
+#### Mixed-DMG Considerations
+
+- If the target has complete Ice DMG Resistance and only receives Magical Lightning DMG, Frost Penetration execution through Shattering Voltage is prevented.
     
 - Magical Lightning DMG cannot substitute for the qualifying Ice DMG requirement.
+    
+- Both damage components remain identifiable despite being resolved as a single damage instance.
     
 - Retain the component-specific damage information necessary to determine execution eligibility.
     
 - Exact mixed-component Barrier allocation remains a technical damage-system consideration.
-    
 
 ### Attribution
 
@@ -1358,7 +1390,7 @@ The exact internal processing order between different surrounding enemies must n
     
 - Technical allocation of Barrier absorption between damage components where required by Damage Type-specific interactions.
     
-- Frost Penetration execution eligibility following mixed-DMG resolution.
+- Frost Penetration execution eligibility following mixed-DMG resolution, including component-specific Barrier and HP DMG tracking and the distinction between active and lingering execution requirements.
     
 - Consistent death, damage-received and boss phase-transition handling.
     
