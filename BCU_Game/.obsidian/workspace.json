@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Combinations/Cold Combustion.md",
+                "file": "Gameplay/Combat/Status System/Combinations/Shattering Voltage.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Cold Combustion"
+              "title": "Shattering Voltage"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Combinations/Cold Combustion.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Stacking.md",
     "Gameplay/Combat/Status System/Physical/Puncture.md",
     "Gameplay/Combat/Status System/Physical/Impact.md",
@@ -217,7 +218,6 @@
     "Gameplay/Combat/Status System/Combinations/Short Circuit.md",
     "Gameplay/Combat/Status System/Combinations/x Short Circuit.md",
     "Gameplay/Combat/Status System/Combinations/Shattering Voltage.md",
-    "Gameplay/Combat/Status System/Combinations/Internal Combustion.md",
     "Experimental/Music_Responsive",
     "Gameplay/Combat/Status System/Otherworldly",
     "Gameplay/Combat/Status System/Combinations",
