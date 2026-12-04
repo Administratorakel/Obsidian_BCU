@@ -9,10 +9,10 @@ Core philosophy concept:
 [[Swordmaster]] (Precision Duelist)
 [[Sword]]
 [[Two-handed Blade]]
-[[Gameplay/Combat/Combat Philosophies/Swordmaster/Odachi]]
+[[Odachi]]
 
 [[Juggernaut]] (AoE brusier / Tank)
-[[Gameplay/Combat/Combat Philosophies/Juggernaut/Hammer]]
+[[Hammer]]
 [[Shooting Morningstar]]
 
 [[Hunter]] (Precision / Crit / Target control)
@@ -22,7 +22,7 @@ Core philosophy concept:
 [[Adept]] (Mystic / Elemental control)
 [[Adept Scythe]]
 [[Magic Gauntlets]]
-[[Gameplay/Combat/Combat Philosophies/Adept/Warfans]]
+[[Warfans]]
 
 [[Skirmisher]] (Mobility / Flow combat)
 [[Chakrams]]

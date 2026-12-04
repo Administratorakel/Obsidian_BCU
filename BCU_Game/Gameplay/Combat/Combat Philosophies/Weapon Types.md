@@ -1,10 +1,10 @@
 **Swordmaster**
 [[Sword]]
 [[Two-handed Blade]]
-[[Gameplay/Combat/Combat Philosophies/Swordmaster/Odachi]]
+[[Odachi]]
 
 **Juggernaut**
-[[Gameplay/Combat/Combat Philosophies/Juggernaut/Hammer]]
+[[Hammer]]
 [[Shooting Morningstar]]
 
 **Hunter**
@@ -14,7 +14,7 @@
 **Adept**
 [[Adept Scythe]]
 [[Magic Gauntlets]]
-[[Gameplay/Combat/Combat Philosophies/Adept/Warfans]]
+[[Warfans]]
 
 **Tank**
 [[Shield (Weapon)]]

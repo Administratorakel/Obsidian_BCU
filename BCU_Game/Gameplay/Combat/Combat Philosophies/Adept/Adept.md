@@ -1,5 +1,5 @@
 Use:
 
 [[Magic Gauntlets]]
-[[Gameplay/Combat/Combat Philosophies/Adept/Warfans]]
+[[Warfans]]
 [[Adept Scythe]]

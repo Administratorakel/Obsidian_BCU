@@ -293,3 +293,8 @@ The initial Stability Barrier protection framework is established through Lightn
 The general Barrier creation, capacity, mitigation, regeneration and damage-overflow systems remain under development.
 
 All currently established numerical formulas are provisional and intended for early testing.
+
+
+
+___
+casting a barrier creates the max barrier by default. if a player already has a barrier and another one is added, they do not stack. the strongest value replaces and the weaker one just replenish up to the strongest max barrier amount.

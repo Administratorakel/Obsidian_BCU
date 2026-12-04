@@ -1,6 +1,6 @@
 - [[Sword]]
 - [[Two-handed Blade]]
-- [[Gameplay/Combat/Combat Philosophies/Swordmaster/Odachi]]
+- [[Odachi]]
 
 
 - Combat philosophy

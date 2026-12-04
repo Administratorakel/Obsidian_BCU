@@ -40,16 +40,16 @@ Weapons define:
 
 [[Sword]]
 [[Two-handed Blade]]
-[[Gameplay/Combat/Combat Philosophies/Juggernaut/Hammer]]
+[[Hammer]]
 [[Twin Daggers]]
 [[Shooting Morningstar]]
 [[Magic Gauntlets]]
-[[Gameplay/Combat/Combat Philosophies/Swordmaster/Odachi]]
+[[Odachi]]
 [[Adept Scythe]]
 [[Fighting Slab]]
 
 [[Bow]]
-[[Gameplay/Combat/Combat Philosophies/Adept/Warfans]]
+[[Warfans]]
 [[Dual Guns]]
 [[Whip]]
 [[Chakrams]] (explosive Heavy Attack) |
