@@ -19,7 +19,9 @@ See [[Status Combinations]], [[Status Damage]] and [[Status Ownership]].
 
 ## 2. Design Philosophy
 
-Toxic Combustion combines accumulated Fire Heat with Poison's maximum HP-based offensive potential. Instead of propagating ordinary Burn and remembered Heat, the explosion establishes an independent infection called **Toxic Blight**.
+Toxic Combustion combines accumulated Fire Heat with Poison's percentage-based offensive potential. Instead of propagating ordinary Burn and remembered Heat, the explosion establishes an independent infection called **Toxic Blight**.
+
+Ordinary Poisonous Strikes retains its current HP-based damage, while Toxic Blight converts the applicable stored Poison percentage into maximum HP-based damage.
 
 - Rewards distributing Poison stacks across enemies and planning their deaths.
 - Preserves Poisonous Strikes and permits repeated use of its retained completed set.
@@ -124,7 +126,7 @@ No dedicated reuse limit or cooldown is established for initial testing.
 
 ## 10. Ordinary Poison DMG on the Triggering Hit
 
-An eligible attack completing Toxic Combustion may still generate ordinary application-triggered maximum HP Poison DMG independently of the combination. Poisonous Strikes retains its ordinary functionality.
+An eligible attack completing Toxic Combustion may still generate ordinary application-triggered current HP-based Poison DMG independently of the combination. Poisonous Strikes retains its ordinary functionality and current HP reference.
 
 - Ordinary successful Poison application and contributor eligibility requirements remain applicable.
 - The ordinary once-per-hit restriction remains applicable.
@@ -194,7 +196,16 @@ The HP-based component derives from the eligible retained completed Poisonous St
 
 The calculated ordinary per-eligible-hit percentage becomes the Toxic Blight HP-based DPS percentage. No ordinary application-triggered HP DMG event is required for conversion.
 
-Example: a completed set provides 2% maximum HP DMG per eligible hit. Toxic Blight provisionally converts it into 2% maximum HP DPS, or 1% per 0.5-second tick. Any separate conversion coefficient remains a future balancing matter.
+### HP Reference Conversion
+
+- Ordinary Poisonous Strikes references current HP.
+- Toxic Blight references maximum HP.
+- The applicable calculated offensive percentage is transferred without inheriting the ordinary current HP reference.
+- The independently preserved ordinary Poisonous Strikes remains unchanged.
+
+Example: a completed set provides 2% current HP DMG per eligible hit. Toxic Blight provisionally converts it into 2% maximum HP DPS, or 1% maximum HP per 0.5-second tick.
+
+Any separate conversion coefficient remains a future balancing matter.
 
 The receiving enemy's current maximum HP determines the actual pre-mitigation HP-based component at each tick. The stored percentage remains unchanged.
 
@@ -464,7 +475,7 @@ One dying source produces at most one transfer per ownership context; death tran
 
 An enemy dying with both eligible Poisonous Strikes and Toxic Blight can trigger both spreading mechanics.
 
-Ordinary Poison spreading follows [[Poison]]: up to three eligible nearby enemies, three guaranteed ordinary Poison applications per receiver, proximity priority, applicable stored-value and attribution transfer, and threshold resolution. It does not itself deal ordinary maximum HP DMG.
+Ordinary Poison spreading follows [[Poison]]: up to three eligible nearby enemies, three guaranteed ordinary Poison applications per receiver, proximity priority, applicable stored-value and attribution transfer, and threshold resolution. It does not itself deal ordinary current HP DMG.
 
 Toxic Blight transfer instead applies one independent infection, prioritizes relevant Poison stack count then proximity, and preserves its complete stored offensive package without applying ordinary Poison stacks.
 
@@ -625,7 +636,7 @@ Direct reapplication uses strongest complete offensive package retention, longes
 
 ## 60. Comprehensive Example
 
-Enemy A has six Fire stacks, eligible remembered Heat and a retained Poisonous Strikes set providing 1% maximum HP DMG per eligible hit.
+Enemy A has six Fire stacks, eligible remembered Heat and a retained Poisonous Strikes set providing 1% current HP DMG per eligible hit.
 
 Assume the calculated ordinary outgoing Combustion Burn would provide 300 DPS.
 

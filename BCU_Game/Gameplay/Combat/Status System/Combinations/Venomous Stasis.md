@@ -371,13 +371,18 @@ Where:
 
 These expressions establish the intended scaling structure rather than finalized numerical formulas.
 
-### Maximum HP-Based DMG
+### Percentage-Based HP DMG
 
-Venomous Stasis does not introduce an additional maximum HP-based damage component.
+Venomous Stasis does not introduce an additional current HP-based or maximum HP-based damage component.
 
 Its additional offensive effect scales exclusively with the applicable stored Ice and Poison offensive values.
 
-This distinguishes its offensive identity from ordinary Poisonous Strikes and other Poison combinations specializing in maximum HP-based DMG.
+This distinguishes its offensive identity from:
+
+- Ordinary Poisonous Strikes, which references current HP.
+- Percentage-based Poison combination effects, which reference maximum HP.
+
+The current HP versus maximum HP distinction does not modify Venomous Stasis's retained flat offensive scaling.
 
 ### Immediate Damage
 
