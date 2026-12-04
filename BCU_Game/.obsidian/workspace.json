@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Combinations/Synaptic Overload.md",
+                "file": "Gameplay/Combat/Status System/Elements/Poison.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Synaptic Overload"
+              "title": "Poison"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Combinations/Synaptic Overload.md",
     "Gameplay/Combat/Stability Barrier System.md",
     "World & Lore/Boracle & Uncertainties/Uncategorized Uncertainties/M0VI0.md",
     "Gameplay/Combat/Combat Philosophies/Weapon Types.md",
@@ -199,7 +200,6 @@
     "Gameplay/Combat/Attacks/Weapon Mastery/Weapon Mastery.md",
     "Gameplay/Combat/Combat Philosophies/Swordmaster/Sword.md",
     "Gameplay/Combat/Status System/Combinations/Arc Combustion.md",
-    "Gameplay/Combat/Status System/Combinations/Synaptic Overload.md",
     "BCU Game/Technical/Animation and Simulation Timing.md",
     "Gameplay/Combat/Status System/Combinations/Venomous Stasis.md",
     "BCU Game/Technical",

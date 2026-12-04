@@ -2973,3 +2973,238 @@ See [[Status Visuals]].
 - [[Status Consolidation]]
 - [[Status Balancing]]
 - [[Status Visuals]]
+
+
+## Ordinary Poison and Combination HP Scaling
+
+### Ordinary Poison
+
+All ordinary percentage-based Poison DMG references the affected entity's current HP.
+
+This includes:
+
+- Ordinary third-stack HP DMG.
+    
+- Ordinary fourth-stack HP DMG.
+    
+- Ordinary fifth-stack HP DMG.
+    
+- Ordinary completed Poisonous Strikes.
+    
+- Independently preserved ordinary Poison effects during status combinations.
+    
+
+### Ordinary Poison Formula
+
+**Poison HP DMG Percentage = Base Milestone Percentage + Stored DMG Scaling Bonus**
+
+**Potential Ordinary Poison DMG = Current Target HP × Poison HP DMG Percentage**
+
+Stored offensive Poison DMG increases the applicable percentage through the established diminishing-return scaling.
+
+Stored offensive Poison DMG does not independently establish an additional flat DMG component.
+
+### Ordinary Poison Progression
+
+|Ordinary Stacks|Base Current HP DMG|
+|---|---|
+|1|None|
+|2|None|
+|3|0.125%|
+|4|0.250%|
+|5|0.375%|
+|6 — Poisonous Strikes|0.500%|
+
+All numerical percentages remain provisional.
+
+### Poison Combination Scaling
+
+Percentage-based Poison effects incorporated into status combinations reference the affected entity's maximum HP.
+
+**Potential Combination HP DMG = Current Target Maximum HP × Applicable Combination HP DMG Percentage**
+
+Individual combinations retain their established offensive scaling formulas, damage classifications and additional mechanics.
+
+### Preserved Versus Incorporated Effects
+
+An ordinary Poison effect does not become maximum HP-based merely because a combination is active against the same enemy.
+
+Distinguish between:
+
+- Independently preserved ordinary Poison effects.
+    
+- Poison effects functionally incorporated into a combination.
+    
+- Newly generated combination-specific Poison effects.
+    
+
+Independently preserved ordinary Poison effects retain current HP-based scaling.
+
+Incorporated and newly generated percentage-based Poison combination effects reference maximum HP.
+
+### Individual Combination References
+
+|Effect|HP Reference|
+|---|---|
+|Ordinary Poison|Current HP|
+|Ordinary Poisonous Strikes|Current HP|
+|Ordinary Poisonous Strikes preserved by Toxic Combustion|Current HP|
+|Toxic Blight|Maximum HP|
+|Synaptic Overload's incorporated Poisonous Strikes|Maximum HP|
+|Synaptic Overload retaliation|Maximum HP|
+|Corrosion's incorporated percentage-based Poison DMG|Maximum HP|
+|Toxic Infiltration's combination-specific percentage-based Poison DMG|Maximum HP|
+|Venomous Stasis additional Poison DMG|Stored flat offensive values|
+
+Other individual Poison combinations must follow this distinction where applicable.
+
+### Dynamic HP Evaluation
+
+Evaluate the applicable HP reference dynamically for each individual damage instance.
+
+- Ordinary Poison uses the receiving enemy's current HP when its damage is calculated.
+    
+- Percentage-based combination effects use the receiving enemy's current maximum HP when their damage is calculated.
+    
+- Do not permanently snapshot either HP reference upon status application or combination activation.
+    
+
+Previously stored offensive values and calculated percentages remain independent of changes to the receiving enemy's HP.
+
+### Healing Interaction
+
+Ordinary healing does not inherently remove Poison.
+
+Healing may increase the actual damage of subsequent ordinary percentage-based Poison damage instances because those instances reference current HP.
+
+Changes to current HP do not independently increase or reduce stored offensive Poison DMG.
+
+### Spreading Interaction
+
+Ordinary Poison spreading transfers applicable stored offensive values and original contributor information rather than absolute HP-based damage.
+
+The receiving enemy does not inherit the originating enemy's:
+
+- Current HP.
+    
+- Maximum HP.
+    
+- Previously resolved absolute HP-based damage.
+    
+- Target-side mitigation.
+    
+
+Subsequent ordinary Poison damage uses the receiving enemy's own current HP.
+
+Specialized percentage-based combination effects use the receiving enemy's own maximum HP.
+
+### Critical Strike Interaction
+
+Existing ordinary Poison critical mechanics remain unchanged.
+
+**Critical Ordinary Poison DMG = Potential Current HP-Based Poison DMG × Applicable Critical DMG Multiplier**
+
+Individual Poison combinations retain their separately established critical mechanics.
+
+Synaptic Overload's retaliation does not perform an additional independent critical roll.
+
+### Defensive Interactions
+
+Neither current HP-based nor maximum HP-based Poison damage inherently bypasses:
+
+- Physical or Magical DEF.
+    
+- Poison DMG Resistance.
+    
+- Applicable defensive modifiers.
+    
+- Stability Barriers.
+    
+
+The applicable damage classification and individual effect rules determine actual mitigation.
+
+### Completed Set Replacement
+
+Ordinary completed Poisonous Strikes replacement continues to compare applicable stored offensive Poison values.
+
+Current HP and maximum HP do not independently determine ordinary completed-set replacement strength.
+
+The HP reference change does not modify:
+
+- Equal-or-stronger replacement eligibility.
+    
+- Weaker completed-set rejection.
+    
+- Completed duration.
+    
+- Contributor eligibility.
+    
+- Original contribution records.
+    
+
+### Design Philosophy
+
+Ordinary Poison specializes in weakening healthy enemies.
+
+Its actual percentage-based damage naturally decreases as the affected enemy loses HP.
+
+Percentage-based Poison combination effects overcome this natural limitation by referencing maximum HP.
+
+This creates a meaningful distinction between ordinary Poison accumulation and successful Poison combination activation.
+
+### Unchanged Mechanics
+
+The HP reference distinction does not independently modify:
+
+- Stored offensive scaling.
+    
+- Diminishing returns.
+    
+- Stack requirements.
+    
+- Status application eligibility.
+    
+- Critical calculations.
+    
+- Damage Categories.
+    
+- Damage Types.
+    
+- Duration.
+    
+- Ownership.
+    
+- Attribution.
+    
+- Cleansing.
+    
+- Spreading.
+    
+- Replacement requirements.
+    
+- Existing flat DMG components.
+    
+
+### Superseded Mechanic
+
+The previous universal maximum HP reference for ordinary Poison is superseded.
+
+Ordinary Poison now references current HP.
+
+Percentage-based Poison combination effects reference maximum HP.
+
+### Remaining Balancing Considerations
+
+- Ordinary Poison effectiveness against healthy enemies.
+    
+- Ordinary Poison effectiveness against severely injured enemies.
+    
+- Minimum damage and rounding behavior.
+    
+- Relative strength of ordinary and incorporated Poisonous Strikes.
+    
+- Maximum HP-based combination effectiveness against bosses.
+    
+- Interaction with high attack frequency.
+    
+- Existing percentage scaling and diminishing-return coefficients.
