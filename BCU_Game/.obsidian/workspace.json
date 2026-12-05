@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Elements/Poison.md",
+                "file": "Gameplay/Combat/Status System/Combinations/Frozen Wounds.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Poison"
+              "title": "Frozen Wounds"
             }
           }
         ]
@@ -190,9 +190,10 @@
   },
   "active": "728ce5a841163efa",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Combinations/Cauterization.md",
+    "Gameplay/Combat/Status System/Elements/Poison.md",
     "Gameplay/Combat/Status System/Combinations/Venomous Stasis.md",
     "Gameplay/Combat/Status System/Combinations/Toxic Combustion.md",
-    "Gameplay/Combat/Status System/Elements/Poison.md",
     "Gameplay/Combat/Status System/Combinations/Synaptic Overload.md",
     "Gameplay/Combat/Stability Barrier System.md",
     "World & Lore/Boracle & Uncertainties/Uncategorized Uncertainties/M0VI0.md",
@@ -217,7 +218,6 @@
     "Gameplay/Combat/Status System/Core Mechanics/Status Cleansing.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Combinations.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Ownership.md",
-    "Gameplay/Combat/Status System/Core Mechanics/Status Damage.md",
     "Gameplay/Combat/Status System/Development",
     "Gameplay/Combat/Status System/Core Mechanics",
     "Experimental/Music_Responsive",

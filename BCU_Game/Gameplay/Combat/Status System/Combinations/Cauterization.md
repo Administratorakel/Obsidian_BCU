@@ -1,124 +1,514 @@
 # Cauterization
 
-**Combination:** [[Fire]] + [[Slash]] **Category:** Elemental + Physical **Identity:** Single-target burst damage and increased Status Chance. **Duration:** 5 seconds **Combination Cooldown:** None
+**Combination:** [[Fire]] + [[Slash]]  
+**Status Family:** Elemental + Physical  
+**Identity:** Single-target burst DMG followed by increased Base Status Chance against the affected enemy  
+**Activation:** Six ordinary Fire stacks + Laceration within the same eligible ownership context  
+**Duration:** 5 seconds (provisional)  
+**Ownership:** Enemy-wide; one active Cauterization per enemy  
+**World Stabilization:** Slash Stabilization, 5 seconds (provisional), upon natural expiration  
+**Combination-specific cooldown:** None beyond applicable universal restrictions  
+**Design Status:** Individual mechanical review complete; numerical balancing and implementation pending
 
-## Activation
+---
 
-- Requires a completed Fire set and [[Slash|Laceration]], representing six stacks of each status.
-- Combination eligibility is checked before the ordinary sixth-stack payoff.
-- Both completed sets are immediately consumed.
-- Their stored damage values determine the strength of Cauterization.
-- Cauterization appears as an independent combination status.
+## 1. Design Philosophy
 
-## Burst Damage
+Cauterization combines accumulated Fire Heat and Slash wounds into a concentrated burst against one enemy, then improves further fundamental status applications against that enemy.
 
-- Cauterization immediately releases the stored Fire and remaining Laceration damage.
-- Both damage components retain their respective damage types and properties.
-- Cauterization exclusively damages the primary target.
-- No AoE damage or status propagation occurs.
+Unlike elemental Combustion combinations, Cauterization does not spread damage or statuses to surrounding enemies. Its supportive effect benefits coordinated combat, including cooperation between independent parties.
 
-## Laceration Damage
+## 2. Activation Requirements
 
-- All remaining potential Laceration DMG is released immediately.
-- The calculation accounts for the natural expiration and gradual decay of individual Slash stacks.
-- Each consumed Slash stack retains its:
-    - Original damage category.
-    - Stored damage per tick.
-    - Critical strike result.
-    - Critical DMG multiplier.
-    - Original damage attribution.
-    - Corresponding DEF penetration.
-- Physical and magical Slash DMG remain independently calculated.
-- Slash DMG is not converted into Fire DMG.
-- The consumed Laceration no longer deals its original DoT.
+- Six ordinary Fire stacks and an eligible completed Laceration, representing six Slash stacks, within the same eligible ownership context.
+- Both constituents may originate from one player or different members of the same party.
+- Activation is automatic and follows [[Status Combinations]], including applicable priority, ownership, participation, immunity and World Stabilization restrictions.
+- Eligible combinations are evaluated before ordinary sixth-stack payoffs.
+- Rejected candidates do not consume their constituents merely because they were evaluated.
 
-## Fire Damage
+## 3. Constituent Consumption
 
-- The consumed Fire set releases its stored Heat as immediate Fire DMG.
-- Fire DMG retains its corresponding damage properties.
-- Fire and Slash DMG are independently calculated but belong to the same combination burst.
+Every successful initial activation or eligible cross-party contribution consumes its contributing completed Fire and Laceration sets, including applicable remembered propagated Heat.
 
-## Increased Status Chance
+- Capture the applicable stored Fire and Slash offensive values, Damage Category distributions, critical properties and original contributor records before consumption.
+- The consumed Laceration no longer deals its ordinary DoT.
+- Existing ordinary Burn remains active and is neither consumed nor converted.
+- Cauterization does not generate an ordinary Combustion explosion, new ordinary Burn or propagated Heat.
+- Unrelated status pools and independently established effects remain unaffected.
+- Retain the current owning instance's constituent storage records for potential cleansing. A weaker contribution does not replace these records.
 
-- The affected enemy becomes more vulnerable to further status applications for five seconds.
-- Increased Status Chance applies to all physical and elemental statuses.
-- All eligible allied players attacking the affected enemy benefit from the bonus.
-- The bonus applies additively to the attacking player's existing Status Chance.
-- The bonus is calculated from the combined pre-mitigation Fire and Laceration burst DMG.
-- Enemy DEF, DMG resistance and Stability Barrier absorption do not reduce the calculated Status Chance bonus.
+Ordinary Fire duration interactions continue to follow [[Fire]].
 
-## Status Chance Scaling
+---
 
-- Initial scaling coefficient: **0.00005 percentage points per point of combined pre-mitigation burst DMG.**
-- Formula:
+## 4. Immediate Cauterization Burst
 
-Additional Status Chance (percentage points) = Total Pre-Mitigation Burst DMG × 0.00005
+Cauterization's burst consists of two offensive components:
 
-|Combined Burst DMG|Additional Status Chance|
-|--:|--:|
-|10,000|+0.5 pp|
-|20,000|+1 pp|
-|50,000|+2.5 pp|
-|100,000|+5 pp|
-|200,000|+10 pp|
-|500,000|+25 pp|
-|1,000,000|+50 pp|
+- Fire DMG derived from the consumed stored Fire Heat, including applicable remembered propagated Heat.
+- Slash DMG derived from all remaining potential Laceration DoT.
 
-- A player with 20% Status Chance attacking an enemy affected by a five-percentage-point Cauterization bonus possesses 25% Status Chance before other applicable modifiers.
-- The scaling coefficient is provisional and subject to testing.
+The Fire component scales with its applicable stored offensive values. Its final scaling coefficient remains undetermined; this note does not mandate the ordinary Combustion burst formula.
 
-## Status Accumulation
+The burst exclusively damages the primary enemy. No AoE damage, ordinary status application or propagation is generated by the burst itself.
 
-- Ordinary Fire and Slash stacks can accumulate independently while Cauterization is active.
-- Newly accumulated stacks follow their ordinary status rules.
-- Cauterization supports the activation of subsequent combinations through its increased Status Chance.
+The burst occurs upon initial activation and successful equal or stronger replacement only. Successful weaker cross-party contributions do not release an additional burst.
 
-## Reactivation
+## 5. Laceration Conversion
 
-- Only one instance of Cauterization may exist on a target at a time.
-- A subsequent activation immediately releases another Fire and Laceration damage burst.
-- The newly calculated Status Chance bonus replaces the previous bonus.
-- Multiple Cauterization bonuses do not stack.
-- The duration resets to five seconds.
-- No combination-specific cooldown is applied.
+The Slash component converts all remaining potential Laceration DMG into immediate burst DMG.
 
-## PvP Interaction
+The calculation accounts for the natural expiration and gradual decay of individual Slash stacks, rather than assuming all six stacks remain active throughout the entire remaining decay sequence.
 
-- Cauterization is available in both PvE and PvP.
-- The same fundamental mechanics apply.
-- PvP-specific balancing adjustments may be introduced following testing.
+Preserve the applicable:
 
-## Visual Representation
+- Physical and Magical Damage Category distribution.
+- Slash Damage Type.
+- Stored damage per tick.
+- Original critical calculations.
+- Original contributor attribution.
+- DEF penetration established by [[Slash]].
 
-- Cauterization possesses a distinct status icon and visual identity.
-- Its remaining duration is displayed.
-- The activation visually represents the burning of existing wounds.
-- The burst should communicate the combination of Fire and Slash damage.
+The Slash component retains complete DEF penetration. The Fire component does not inherit Slash's penetration.
 
-## Numerical Balancing — TBD
+The exact calculation of remaining ticks, including expiration-boundary ordering and rounding, remains an implementation consideration.
 
-- Final Status Chance scaling coefficient.
-- Potential diminishing returns for Status Chance scaling.
-- Potential maximum Status Chance bonus.
-- Final Fire burst damage scaling.
-- Potential boss-specific and PvP-specific adjustments.
+## 6. Fire Conversion
 
-## Remaining Implementation Details
+The Fire component references the consumed ordinary Fire Heat and eligible remembered propagated Heat.
 
-- Exact calculation of remaining Laceration ticks, including simultaneous expiration and tick events.
-- Target-side damage modifiers evaluated at the moment of activation.
-- Critical strike calculation for the Fire damage component.
-- Interaction between increased Status Chance and Status Chance Resistance.
-- Whether additional Status Chance can exceed 100% and how excess chance is handled.
-- Exact multiplayer attribution for the combined burst.
-- Stability Barrier damage resolution order.
+Preserve the applicable Physical and Magical Damage Category distributions, Fire Damage Type, stored critical properties and original contributor attribution.
 
-## Design Philosophy
+The Fire component follows its applicable ordinary defensive interactions rather than gaining DEF penetration from the Slash constituent.
 
-Cauterization combines the accumulated damage of Fire and Slash into a powerful single-target burst while preparing the affected enemy for further status applications.
+Existing Burn does not contribute its remaining DoT to the burst and remains independently active.
 
-Unlike the Combustion combinations, Cauterization does not focus on AoE damage or propagation. Its distinctive strength lies in concentrating accumulated damage onto one target and increasing the effectiveness of subsequent status-focused attacks.
+## 7. Critical Strike Mechanics
 
-The combination rewards stronger contributing elemental and physical sets through both its immediate damage and its scaling supportive effect.
+For now, the entire Cauterization Burst uses one shared independent critical roll.
 
-Cauterization is particularly suited to coordinated group combat, enabling players to build towards further status combinations more efficiently.
+- The shared result applies to both Fire and Slash components.
+- Previously resolved critical calculations incorporated into stored Fire and Slash offensive values remain preserved.
+- Do not independently roll separate new critical results for Fire and Slash.
+- The new shared critical result can multiply the already stored critical contributions; this additional critical layer is accepted for initial testing.
+- Applicable critical eligibility and attributes follow [[Critical Hits]] and [[Status Damage]]. Exact universal eligibility and critical attribute selection remain subject to the Core Mechanics audit.
+
+The shared critical result is included when determining the pre-mitigation burst strength and corresponding Status Chance bonus.
+
+## 8. Independent Component Calculation
+
+Calculate Fire and Slash damage independently using their respective damage properties. Preserve Physical and Magical Damage Categories within each component.
+
+- Fire DMG uses applicable Fire resistance and corresponding DEF.
+- Slash DMG uses applicable Slash resistance and its established DEF penetration.
+- Applicable Vulnerability and other target-side modifiers follow their respective damage rules.
+- Use the target's current defensive properties at the time of resolution.
+- Stability Barrier absorption and overflow follow [[Stability Barrier System]].
+
+Do not derive a weighted DEF penetration percentage for the combined burst. Do not convert Slash DMG into Fire DMG or grant Fire the penetration properties of Slash.
+
+The exact internal allocation of shared Barrier capacity and simultaneous component resolution follows the eventual universal damage-resolution framework.
+
+## 9. Composite DMG Representation
+
+**Composite DMG Representation** is the preferred presentation method when independently calculated damage components belong to one coherent damage event.
+
+For Cauterization, independently calculate its Fire and Slash components, then combine their resulting damage values into one displayed burst damage number.
+
+Example (before resistance, Vulnerability and Barrier interactions):
+
+| Property | Physical Slash | Physical Fire |
+|---|---:|---:|
+| Pre-mitigation DMG | 7,000 | 3,000 |
+| Target Physical DEF | 1,000 | 1,000 |
+| DEF penetration | 100% | 0% |
+| Resulting DMG | 7,000 | 2,000 |
+
+**Displayed Cauterization Burst: 9,000 DMG.**
+
+Composite DMG Representation does not change underlying damage calculations, Damage Categories, Damage Types, critical properties, defensive interactions or contributor attribution.
+
+Distinguish it from DMG Aggregation, which combines compatible offensive components before applicable mitigation. Composite DMG Representation combines results for presentation only. Unrelated damage events are not automatically combined merely because they occur simultaneously.
+
+See [[Status Damage]], [[Damage Calculation]] and [[Status Visuals]]. The new general presentation principle must be synchronized into those notes during the final audit.
+
+---
+
+## 10. Status Chance Bonus
+
+Cauterization grants an enemy-specific additive **Base Status Chance** bonus to players attacking the affected enemy.
+
+- Applies to all eligible attacking players, regardless of ownership or original contribution.
+- Applies equally to Slash, Impact, Puncture, Fire, Ice, Lightning and Poison.
+- Does not apply to Otherworldly statuses for now.
+- Only affects eligible status applications against the enemy carrying Cauterization.
+- Does not increase the player's global Status Chance against other enemies.
+- Does not retroactively affect the hit that establishes or replaces the effect. The newly established bonus is available to subsequent eligible hits.
+- Does not bypass ordinary Status Chance Resistance, Status Chance Vulnerability, application immunity, ownership or World Stabilization restrictions.
+
+This bonus is not an enemy-side Status Chance Vulnerability modifier and is not directly added to Final Status Chance.
+
+## 11. Base Status Chance Above 100%
+
+For initial testing, add the entire Cauterization bonus to each applicable Base Status Chance without a 100% cap.
+
+**Modified Base Status Chance = Ordinary Base Status Chance + Cauterization Bonus**
+
+The resulting Base Status Chance remains subject to ordinary applicable player-side Status Chance modifiers. The entire bonus benefits from applicable multipliers; no excess is redirected to Final Status Chance.
+
+| Ordinary Base Status Chance | Bonus | Modified Base Status Chance |
+|---:|---:|---:|
+| 20% | +15 pp | 35% |
+| 90% | +15 pp | 105% |
+| 100% | +30 pp | 130% |
+
+After calculating Final Status Chance, apply ordinary enemy resistance and Vulnerability:
+
+**Effective Status Chance = max(0, Final Status Chance × (1 − Resistance + Vulnerability))**
+
+Applicable ordinary rules for effective Status Chance exceeding 100% remain unchanged.
+
+See [[Status Application]] and [[Status Resistance]].
+
+## 12. Bonus Strength
+
+Calculate the Status Chance bonus from the combined pre-mitigation Fire and Slash burst DMG, including applicable stored and shared burst critical calculations.
+
+**Additional Base Status Chance (percentage points) = Total Pre-Mitigation Burst DMG × Scaling Coefficient**
+
+Retain the existing provisional starting coefficient of **0.00005 percentage points per point of combined pre-mitigation burst DMG**.
+
+| Combined pre-mitigation burst DMG | Additional Base Status Chance |
+|---:|---:|
+| 10,000 | +0.5 pp |
+| 20,000 | +1 pp |
+| 50,000 | +2.5 pp |
+| 100,000 | +5 pp |
+| 200,000 | +10 pp |
+| 500,000 | +25 pp |
+| 1,000,000 | +50 pp |
+
+The bonus is independent of actual burst DMG after mitigation. DEF, resistance, Vulnerability and Stability Barrier absorption do not alter its retained strength.
+
+Even if complete Fire and Slash DMG Resistance prevents all actual burst damage, the Status Chance bonus remains functional, provided the combination and its supportive effect are otherwise eligible.
+
+The coefficient, potential diminishing returns and any future maximum bonus remain balancing considerations. No new cap is established for initial testing.
+
+---
+
+## 13. Ownership and Participation
+
+Cauterization follows the universal enemy-wide physical combination framework in [[Status Combinations]] and [[Status Ownership]].
+
+- Only one active Cauterization instance exists against an enemy.
+- Each eligible ownership context independently prepares its own constituents.
+- A party can ordinarily own only one active Slash combination against the same enemy.
+- Eligible weaker contributions can participate without acquiring ownership, even if the party already owns a different Slash combination.
+- Equal or stronger contributions that would acquire ownership must satisfy the ownership limit.
+- Each participating party may contribute only once to the same active Cauterization.
+- Replacement preserves all existing participation registrations and historical attribution.
+- Personal and party-wide World Stabilization restrictions remain applicable.
+
+The enemy-specific Base Status Chance bonus is available to eligible attackers independently of combination participation registration.
+
+## 14. Strength Comparison
+
+The calculated Base Status Chance bonus is the exclusive retained-effect strength metric for Cauterization replacement.
+
+Calculate the incoming candidate's potential burst strength and corresponding bonus, including applicable critical calculations, before determining its comparison outcome. An evaluated candidate does not deal its potential burst merely because its strength has been calculated.
+
+Compare pre-mitigation values. Do not compare actual damage dealt, target defensive properties or remaining duration.
+
+| Incoming eligible contribution | Retained bonus | Burst | Ownership |
+|---|---|---|---|
+| Initial activation | Establish | Yes | Establish |
+| Weaker | Preserve existing | No | Unchanged |
+| Equal | Replace | Yes | Transfer |
+| Stronger | Replace | Yes | Transfer |
+
+Successful contributions consume their constituents according to Section 3, register participation and grant applicable participation credit. Rejected contributions do not consume constituents or refresh the existing effect.
+
+## 15. Weaker Cross-Party Contributions
+
+A successful weaker contribution:
+
+- Consumes the incoming contributing Fire and Laceration sets.
+- Does not release Fire or Slash burst damage.
+- Preserves the existing Base Status Chance bonus.
+- Preserves the current owning context and its retained constituent storage records.
+- Refreshes duration according to the universal longest-duration rule.
+- Registers the incoming context as a participant and grants applicable proportional participation credit.
+- Does not create another Cauterization instance or another stacking bonus.
+
+The incoming context cannot contribute to the same active combination again, even if it did not acquire ownership.
+
+This burst restriction is an individual Cauterization rule. It reflects the world's resistance to repeated physical disruption and prevents every weaker contribution from generating another immediate burst.
+
+## 16. Equal or Stronger Replacement
+
+An eligible equal or stronger contribution:
+
+- Consumes its contributing constituents.
+- Releases its own immediate Fire and Slash burst.
+- Replaces the retained Base Status Chance bonus.
+- Transfers ownership to the incoming context.
+- Replaces retained constituent storage and associated future records with the incoming values.
+- Refreshes duration under the universal longest-duration rule.
+- Preserves previous participation registrations and historical damage attribution.
+
+Bonuses never stack with previous Cauterization bonuses. The previous owner remains a registered participant and cannot contribute again to that active instance.
+
+## 17. Duration and Independent Accumulation
+
+Cauterization has a provisional five-second initial duration.
+
+For eligible weaker contributions and successful replacements:
+
+**Resulting Duration = max(Current Remaining Duration, Incoming Default Duration)**
+
+Ordinary Fire and Slash stacks can accumulate independently during Cauterization. Their new stored offensive values do not automatically change the retained Base Status Chance bonus.
+
+No dedicated duration-extension progression or lingering phase is established. Ordinary attacks and ordinary status applications do not refresh Cauterization merely by benefiting from its bonus.
+
+Other eligible combinations may activate subject to their own requirements and universal ownership, participation and World Stabilization rules.
+
+## 18. Damage Attribution and Participation Credit
+
+Every actual burst attributes its Fire and Slash components to their respective original constituent contributors, regardless of the identity of the triggering player or previous owning context.
+
+Preserve applicable remembered Heat attribution, stored contributor distributions and category-specific actual damage attribution.
+
+Composite DMG Representation does not merge attribution records or duplicate damage credit.
+
+Successful weaker contributions receive applicable participation credit based on their submitted stored offensive values but receive no burst damage attribution, because they do not generate a burst.
+
+Previously earned actual damage and participation credit remain preserved after replacement. Exact participation weighting and reward eligibility follow [[Participation and Loot]]. Post-death contribution behavior remains a deferred advanced gameplay testing topic.
+
+---
+
+## 19. Cleansing — Universal Constituent Reconstruction
+
+Cauterization follows the newly established universal physical combination cleansing framework. This replaces the previous FIFO-based physical combination constituent restoration rule.
+
+When a physical combination is cleansed, reconstruct each constituent from its retained original stored values rather than removing the three oldest of six remembered individual stacks.
+
+For Cauterization:
+
+1. Remove the active Cauterization and its Base Status Chance bonus.
+2. Reference the current owning instance's original stored Fire and Slash constituent totals, not its actual mitigated burst damage or calculated Status Chance bonus.
+3. Retain 50% of each constituent's original stored offensive value.
+4. Evenly distribute that retained value across three reconstructed ordinary stacks of each constituent.
+5. Proportionally preserve original Damage Category distributions, applicable stored critical properties and original contributor attribution.
+6. Compare the reconstructed stacks against independently accumulated ordinary stacks belonging to the current owning context through strongest-value retention.
+7. Retain exactly three ordinary Fire stacks and three ordinary Slash stacks.
+8. Establish their respective ordinary default durations.
+
+**Stored value per reconstructed stack = Original Constituent Stored Value × 0.5 ÷ 3 = Original Constituent Stored Value ÷ 6**
+
+| Property | Fire | Slash |
+|---|---:|---:|
+| Original stored value | 6,000 | 9,000 |
+| Reconstructed total before comparison | 3,000 | 4,500 |
+| Reconstructed stacks | 3 | 3 |
+| Stored value per reconstructed stack | 1,000 | 1,500 |
+
+These examples illustrate stored-value reconstruction, not the burst formula. The retained Slash storage is distinct from the total remaining Laceration DoT converted into burst damage. The new shared burst critical multiplier is not reapplied to reconstructed constituent storage.
+
+The reconstruction preserves proportional offensive origins without requiring the original six individual stack records to be restored. Implementation must retain sufficient constituent and contributor data to reconstruct those properties.
+
+## 20. Cleansing Boundaries
+
+- Only the current owning context receives the reconstructed constituent statuses, provisionally under the established universal ownership framework.
+- Weaker contributing contexts do not receive additional reconstructed sets.
+- Replacing the owning instance changes which retained constituent storage is used for future cleansing.
+- Restoration produces ordinary stacks, not a restored Laceration or a completed Fire set.
+- Cleansing does not undo previously resolved burst damage.
+- No new World Stabilization is triggered by cleansing.
+- Complete entity cleansing removes the reconstructed stacks as well.
+- Resolve the complete cleansing event before reevaluating combination eligibility.
+- Ordinary natural decay and limited ordinary stack cleansing continue to use FIFO where applicable. Only physical combination constituent restoration is superseded by the new reconstruction rule.
+
+Specialized Fire cleansing interactions, including the exact handling of remembered Heat and whether reconstructed Fire stacks generate an ordinary threshold payoff, must be reconciled in the Core Mechanics audit. Do not assume a new independent Burn or additional burst merely from reconstruction.
+
+The possibility of repeatedly releasing burst damage using reconstructed offensive values is deliberately deferred to gameplay testing.
+
+See [[Status Cleansing]], [[Status Stacking]], [[Status Ownership]], [[Fire]] and [[Slash]].
+
+## 21. Natural Expiration and World Stabilization
+
+Natural expiration removes Cauterization's Base Status Chance bonus and ends the active combination. It does not release another burst or reconstruct constituent stacks.
+
+Apply Slash Stabilization to all registered participating parties according to [[World Stabilization]].
+
+- Begins upon natural expiration of Cauterization.
+- Default duration: five seconds, provisionally.
+- Restricts applicable further Slash combination activations.
+- Party-wide stabilization does not ordinarily prevent ordinary Slash accumulation or Laceration progression.
+- Applicable personal stabilization restrictions remain in effect.
+- Cleansing and successful replacement do not trigger new stabilization.
+- Existing World Stabilization cannot be cleansed and is unaffected by ordinary resistance or duration modifiers.
+
+---
+
+## 22. Lifecycle Summary
+
+1. An eligible context prepares six Fire stacks and Laceration.
+2. Evaluate universal activation and participation requirements.
+3. Calculate potential Fire and remaining Laceration burst strength, including the applicable shared critical result, and derive the candidate's Base Status Chance bonus.
+4. If an existing Cauterization is present, compare the candidate's bonus with the retained bonus and apply the relevant ownership and participation restrictions.
+5. On successful contribution, consume the contributing constituents and register participation.
+6. On initial activation or equal/stronger replacement, establish the incoming retained effect and resolve its independent Fire and Slash damage components as one composite displayed burst.
+7. On a weaker contribution, preserve the current effect and refresh duration without dealing a burst.
+8. Subsequent eligible hits benefit from the retained enemy-specific Base Status Chance bonus.
+9. On cleansing, remove the effect and reconstruct ordinary constituent stacks; on natural expiration, remove the effect and apply Slash Stabilization to registered participants.
+
+Precise event ordering within the universal damage and death-resolution system remains subject to implementation. This summary defines mechanical dependencies rather than a finalized technical execution sequence.
+
+## 23. PvE and PvP
+
+Cauterization is intended for both PvE and PvP. The same fundamental mechanics apply where eligible.
+
+Individual enemy, boss and player restrictions follow established rules. Any additional boss-specific or PvP-specific numerical adjustments should be introduced only when testing demonstrates a need.
+
+## 24. Visual Representation
+
+- Distinct combination status icon and remaining duration display.
+- Single-target burst visually communicates Fire interacting with accumulated Slash wounds.
+- Use Composite DMG Representation for the combined Fire and Slash burst.
+- Communicate the persistent enemy-side opportunity for increased status application without implying a global player buff.
+- Do not visually imply that a weaker cross-party contribution dealt another burst.
+- Exact visual effects, colors, animations, audio and interface details remain deferred to [[Status Visuals]].
+
+## 25. Parameter Overview
+
+| Parameter | Current design |
+|---|---|
+| Fire requirement | 6 ordinary stacks |
+| Slash requirement | Laceration |
+| Constituent consumption | Both completed sets and eligible remembered Heat |
+| Existing Burn | Preserved |
+| Burst targeting | Primary enemy only |
+| Fire burst scaling | Stored Fire Heat; coefficient undetermined |
+| Slash burst scaling | All remaining potential Laceration DoT |
+| Damage calculation | Separate Fire and Slash components |
+| DEF penetration | Slash retains complete penetration; Fire uses applicable ordinary DEF |
+| Additional critical roll | One shared burst roll, for now |
+| Damage presentation | Composite DMG Representation |
+| Persistent effect | Enemy-specific Base Status Chance bonus |
+| Eligible statuses | All seven fundamental statuses |
+| Base Status Chance cap | None for this bonus, for initial testing |
+| Bonus coefficient | 0.00005 pp per pre-mitigation burst DMG, provisional |
+| Duration | 5 seconds, provisional |
+| Replacement metric | Calculated Base Status Chance bonus |
+| Weaker contribution burst | None |
+| Equal/stronger replacement burst | Yes |
+| Duration refreshing | Longest remaining/incoming duration |
+| Active instances | One per enemy |
+| Participation | Once per eligible context per active instance |
+| Cleansing reconstruction | 50% of each original stored constituent total, evenly divided over three ordinary stacks |
+| Cleansing retention | Strongest three per constituent after comparison |
+| Stabilization | Slash, 5 seconds provisional, on natural expiration |
+| Lingering phase | None established |
+| Dedicated cooldown | None |
+
+## 26. Superseded Mechanics
+
+- Unrestricted repeated activation by the same party during an active Cauterization.
+- Additional burst on successful weaker cross-party contributions.
+- Unconditional replacement of the retained Status Chance bonus by any incoming contribution.
+- Shortening an existing longer duration through refreshing.
+- Classifying the bonus as Status Chance Vulnerability or a direct Final Status Chance increase.
+- Capping the added Base Status Chance at 100% and redirecting excess to Final Status Chance.
+- Weighted combined DEF penetration instead of separate component calculations.
+- FIFO reduction of six remembered individual constituent stacks for physical combination cleansing.
+
+## 27. Deferred Balancing and Testing
+
+- Final Fire burst scaling coefficient.
+- Final Status Chance bonus coefficient, potential diminishing returns and possible cap.
+- Base Status Chance scaling above 100%, including interaction with multiplicative modifiers and repeated status applications.
+- Additional shared critical scaling on previously critical stored values.
+- Burst strength relative to ordinary Laceration and Combustion.
+- Cross-party burst frequency and weaker-contribution incentives.
+- Cleansing reconstruction and repeated burst exploitation.
+- Physical and Magical damage attribution, Barrier interactions and participation weighting.
+- Boss and PvP effectiveness.
+- Visual and audio feedback readability.
+
+See [[Status Balancing]]. These considerations do not establish additional restrictions before testing.
+
+## 28. Documentation Synchronization
+
+The individual Cauterization review establishes two new general principles requiring reconciliation elsewhere:
+
+### Composite DMG Representation
+
+- [[Status Damage]]
+- [[Damage Calculation]]
+- [[Status Visuals]]
+
+### Physical Combination Constituent Reconstruction
+
+- [[Status Cleansing]]
+- [[Status Stacking]]
+- [[Status Combinations]]
+- [[Status Ownership]]
+- [[Status Duration]]
+- Fundamental physical and elemental status notes with obsolete FIFO restoration references.
+- Previously reviewed physical combinations, including [[Frost Penetration]] and [[Corrosion]].
+- [[Status Consolidation]] and [[Status Balancing]].
+
+The reconstruction method is a universal confirmed change, not merely a Cauterization exception. Existing individual mechanics must be reconciled with it without silently inventing conversion formulas for specialized stored values.
+
+## 29. Design Status
+
+The individual mechanical review is complete through physical combination questions 1–15 and their follow-up clarifications.
+
+The confirmed design retains Cauterization's original single-target burst and supportive identity, reconciles it with enemy-wide physical combination ownership, establishes an uncapped enemy-specific Base Status Chance bonus for initial testing, and introduces Composite DMG Representation and universal constituent reconstruction.
+
+Numerical balancing, technical event ordering, universal documentation synchronization and actual gameplay testing remain pending. No further individual mechanical questions are required for now.
+
+---
+
+## Related Notes
+
+### Constituents and Combinations
+
+- [[Fire]]
+- [[Slash]]
+- [[Frozen Wounds]]
+- [[Conductive Wounds]]
+- [[Viral Wounds]]
+- [[Cold Combustion]]
+- [[Arc Combustion]]
+- [[Toxic Combustion]]
+- [[Thermal Fracture]]
+- [[Internal Combustion]]
+
+### Core Mechanics
+
+- [[Status Application]]
+- [[Status Stacking]]
+- [[Status Duration]]
+- [[Status Damage]]
+- [[Status Ownership]]
+- [[Status Resistance]]
+- [[Status Combinations]]
+- [[Status Cleansing]]
+- [[World Stabilization]]
+
+### External Gameplay Systems
+
+- [[Damage Calculation]]
+- [[Critical Hits]]
+- [[Stability Barrier System]]
+- [[Attack Principles]]
+- [[Party]]
+- [[Participation and Loot]]
+
+### Development
+
+- [[Status]]
+- [[Status Consolidation]]
+- [[Status Balancing]]
+- [[Status Visuals]]
