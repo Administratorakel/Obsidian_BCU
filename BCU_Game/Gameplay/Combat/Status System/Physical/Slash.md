@@ -68,7 +68,7 @@ See [[Status Application]] and [[Status Resistance]].
 
 ## 3. Individual Stack Strength
 
-Base Slash DoT DMG is calculated using the originating attack's non-critical offensive DMG before target-side mitigation.
+Base Slash DoT DMG is calculated using the originating attack's potential critical offensive DMG before target-side mitigation.
 
 ### General Rules
 
@@ -111,7 +111,7 @@ Slash possesses independent critical strike calculations.
 ### Critical Application
 
 - Every Slash stack independently rolls its critical strike upon application.
-- Slash does not inherit the critical strike result of the triggering attack.
+- Slash does inherit the critical strike result of the triggering attack.
 - Multiple stacks originating from the same attack roll independently.
 - Stacks applied to different enemies through AoE attacks roll independently.
 
