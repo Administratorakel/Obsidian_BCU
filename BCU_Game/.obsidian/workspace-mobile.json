@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Combinations/Physical Combinations/Frozen Wounds.md",
+                "file": "Gameplay/Combat/Status System/Combinations/Physical Combinations/Conductive Wounds.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Frozen Wounds"
+              "title": "Conductive Wounds"
             }
           }
         ]
@@ -175,10 +175,11 @@
   },
   "active": "fadb0d63f1d24642",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Combinations/Physical Combinations/Conductive Wounds.md",
+    "Gameplay/Combat/Status System/Combinations/Physical Combinations/Conductive Wounds.md",
+    "Gameplay/Combat/Status System/Combinations/Physical Combinations/Frozen Wounds.md",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Thermal Fracture.md",
-    "Gameplay/Combat/Status System/Combinations/Physical Combinations/Frozen Wounds.md",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Cauterization.md",
-    "Gameplay/Combat/Status System/Combinations/Physical Combinations/Frozen Wounds.md",
     "Gameplay/Combat/Status System/Physical/Slash.md",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Viral Wounds.md",
     "Gameplay/Combat/Status System/Combinations/Elemental Combinations/Venomous Stasis.md",
@@ -191,7 +192,6 @@
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Frost Penetration.md",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Disruption.md",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Corrosion.md",
-    "Gameplay/Combat/Status System/Combinations/Physical Combinations/Conductive Wounds.md",
     "Untitled",
     "Gameplay/Combat/Status System/Combinations/Elemental Combinations",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations",
