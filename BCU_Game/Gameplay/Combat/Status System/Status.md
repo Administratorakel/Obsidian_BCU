@@ -2,1783 +2,472 @@
 
 ## Design Philosophy
 
-- Reward deliberate status application, weapon specialization, build diversity and cooperation between players.
-- Allow individual statuses to remain useful without requiring group combinations.
-- Provide meaningful progression toward six-stack payoffs and enhanced statuses.
-- Encourage strategic preparation through group-exclusive status combinations.
-- Differentiate statuses mechanically while maintaining consistent underlying rules.
-- Allow party members to cooperate through shared status stack pools.
-- Preserve individual damage attribution despite shared status accumulation.
-- Connect gradual physical status decay to the world's attempt to stabilize affected entities.
-- Prevent excessive scaling, recursive damage generation and unintended multiplayer exploitation.
+- Reward deliberate status application, weapon specialization, build diversity and cooperation.
+- Keep individual statuses useful without combinations and make combinations available to solo players and parties.
+- Provide meaningful six-stack progression, enhanced effects and strategic preparation.
+- Preserve individual attribution within shared accumulation and enemy-wide effects.
+- Connect gradual physical decay and World Stabilization to the world's restoration of disrupted entities.
+- Prevent recursive damage generation, excessive scaling and unintended multiplayer exploitation.
+
+This note is the system-level overview. Detailed implementation follows [[Status Application]], [[Status Stacking]], [[Status Duration]], [[Status Damage]], [[Status Ownership]], [[Status Resistance]], [[Status Combinations]], [[Status Cleansing]], [[Status Spreading]], [[World Stabilization]] and the individual status notes. The finalized secondary accumulation, Fracture integration and combination priority review supersedes contradictory older descriptions.
 
 ---
 
 ## 1. Damage Categories & Damage Types
 
-Damage Category and Damage Type are independent classifications.
+Damage Category and Damage Type are independent classifications. Physical (PH) DMG ordinarily references physical DEF; magical (MA) DMG references magical DEF. Individual effects can partially or completely penetrate corresponding DEF. Either category can produce physical or elemental Damage Types. Magic is not inherently elemental.
 
-### Damage Categories
-
-- Physical Damage (PH).
-- Magical Damage (MA).
-
-The Damage Category determines the corresponding defensive attribute used to mitigate incoming DMG.
-
-- Physical DMG uses Physical DEF.
-- Magical DMG uses Magical DEF.
-- Individual mechanics may partially or completely ignore corresponding DEF.
-
-See [[Damage Calculation]].
-
-### Status Families
-
-#### Physical
-
-|Status|Enhanced Status|
+| Physical status | Enhanced state |
 |---|---|
-|[[Slash]]|Laceration|
-|[[Impact]]|Fracture|
-|[[Puncture]]|Breach|
+| [[Slash]] | Laceration |
+| [[Impact]] | Fracture |
+| [[Puncture]] | Breach |
 
-#### Elemental
-
-|Status|Sixth-Stack Payoff|
+| Elemental status | Ordinary sixth-stack payoff |
 |---|---|
-|[[Fire]]|Combustion|
-|[[Ice]]|Freeze|
-|[[Lightning]]|Lightning Discharge|
-|[[Poison]]|Poisonous Strikes|
+| [[Fire]] | Combustion |
+| [[Ice]] | Freeze |
+| [[Lightning]] | Lightning Discharge |
+| [[Poison]] | Poisonous Strikes |
 
-#### Otherworldly
+Otherworldly statuses: [[Instability]] and [[Coptering]]. They are excluded from ordinary combinations; their compatibility with universal mechanics is individually defined.
 
-- [[Instability]]
-- [[Coptering]]
-
-Otherworldly statuses are currently excluded from universal status combinations.
-
-Their compatibility with universal status mechanics must be determined individually.
-
-### Damage Classification
-
-- Physical statuses can originate from physical or magical DMG.
-- Elemental statuses can originate from physical or magical DMG.
-- Magic is not inherently elemental.
-- Physical DMG is not restricted to physical status types.
-- Every attack and ability defines its own damage composition.
-
-|Damage Component|Damage Category|Damage Type|
-|---|---|---|
-|Physical Slash|Physical|Slash|
-|Magical Slash|Magical|Slash|
-|Physical Impact|Physical|Impact|
-|Magical Impact|Magical|Impact|
-|Physical Puncture|Physical|Puncture|
-|Magical Puncture|Magical|Puncture|
-|Physical Fire|Physical|Fire|
-|Magical Fire|Magical|Fire|
-|Physical Poison|Physical|Poison|
-|Magical Poison|Magical|Poison|
-
----
+Every attack or ability defines its damage composition. For example, physical Fire and magical Slash are valid independent components. See [[Damage Calculation]].
 
 ## 2. Individual Status Chances
 
-Every applicable Damage Type within an attack or ability possesses its own Status Chance.
+- Each applicable Damage Type rolls independently per damage instance and enemy.
+- Physical and magical components of one Damage Type share its Status Chance roll.
+- Multiple different statuses can apply through one hit without a universal limit on the number of types.
+- Chance is individually configurable per attack, ability and damage instance.
 
-### Universal Rules
+| Damage Type | PH DMG | MA DMG | Total DMG | Base Status Chance |
+|---|---:|---:|---:|---:|
+| Impact | 70 | 30 | 100 | 40% |
+| Slash | 50 | 0 | 50 | 20% |
+| Fire | 10 | 40 | 50 | 10% |
+| Total | 130 | 70 | 200 | 70% |
 
-- Each Damage Type rolls independently.
-- Multiple different statuses can be applied simultaneously.
-- Physical and magical variants of the same Damage Type share its Status Chance roll.
-- There is no universal restriction on how many different statuses may be applied through one hit.
-- Status Chances can be individually adjusted for each attack, ability and damage instance.
-
-### Example
-
-|Damage Type|PH DMG|MA DMG|Total DMG|Base Status Chance|
-|---|--:|--:|--:|--:|
-|Impact|70|30|100|40%|
-|Slash|50|0|50|20%|
-|Fire|10|40|50|10%|
-|Total|130|70|200|70%|
-
-- The attack independently rolls Impact, Slash and Fire.
-- It can apply all three statuses, two statuses, one status or no status.
-- Combined Status Chance represents the sum of individual Status Chances rather than the probability of applying at least one status.
-
----
+Combined Status Chance is the sum of individual chances, not the probability of at least one successful application.
 
 ## 3. Base & Final Status Chance
 
-Status Chance modifiers are differentiated through:
-
-- Base Status Chance % (BC%).
-- Final Status Chance % (FC%).
-
-### Base Status Chance %
-
-BC% increases individual base Status Chances proportionally.
+BC% increases individual base chances proportionally.
 
 **Modified Base Chance = Original Base Chance × (1 + BC Modifier)**
 
-### Example — +50% BC
+| Type | Original | +50% BC |
+|---|---:|---:|
+| Impact | 40% | 60% |
+| Slash | 20% | 30% |
+| Fire | 10% | 15% |
+| Total | 70% | 105% |
 
-|Damage Type|Original Chance|Modified Chance|
-|---|--:|--:|
-|Impact|40%|60%|
-|Slash|20%|30%|
-|Fire|10%|15%|
-|Total|70%|105%|
-
-### Final Status Chance %
-
-The proposed implementation adds percentage points to the combined Status Chance and distributes them proportionally across individual Damage Types.
-
-### Proposed Example — +50% FC
-
-|Damage Type|Original Chance|Modified Chance|
-|---|--:|--:|
-|Impact|40%|68.57%|
-|Slash|20%|34.29%|
-|Fire|10%|17.14%|
-|Total|70%|120%|
-
-The proportional FC distribution and exact interaction between BC% and FC% remain undecided.
-
----
+The proposed FC% implementation adds percentage points to combined chance and distributes them proportionally across types. With +50 percentage points FC applied to the original example, Impact becomes 68.57%, Slash 34.29%, Fire 17.14%, total 120%. Exact FC distribution, BC/FC order, modifier stacking and zero-base interactions remain undecided. Cauterization's established bonus modifies Base Status Chance rather than Final Status Chance or Status Chance Vulnerability. See [[Cauterization]].
 
 ## 4. Status Chance Above 100%
 
-- Individual Status Chances can exceed 100%.
-- Every complete 100% guarantees one stack.
-- The remaining percentage represents the probability of applying an additional stack.
-- This calculation applies independently to each Damage Type.
+Each complete 100% of an individual effective chance guarantees one stack; the remainder is the probability of one additional stack.
 
-|Individual Status Chance|Guaranteed Stacks|Additional Stack Chance|
-|---|--:|--:|
-|70%|0|70%|
-|100%|1|0%|
-|115%|1|15%|
-|150%|1|50%|
-|200%|2|0%|
-|245%|2|45%|
+| Chance | Guaranteed stacks | Additional chance |
+|---|---:|---:|
+| 70% | 0 | 70% |
+| 100% | 1 | 0% |
+| 115% | 1 | 15% |
+| 150% | 1 | 50% |
+| 200% | 2 | 0% |
+| 245% | 2 | 45% |
 
-- A combined Status Chance exceeding 100% does not necessarily guarantee a status application.
-- Stacks guaranteed through Status Chance remain part of the ordinary Status Chance system.
-- These are distinct from explicitly guaranteed direct status applications.
-- Status Chance Resistance remains applicable to ordinary Status Chance calculations.
-
----
+Combined chance above 100% does not necessarily guarantee an application. Stacks guaranteed by ordinary chance remain subject to ordinary chance resistance, unlike explicitly guaranteed direct applications.
 
 ## 5. Physical & Magical Status Applications
 
-- Physical and magical variants apply the same underlying status.
-- Each ordinarily applied stack retains one corresponding Damage Category.
-- Hybrid physical-magical stacks do not exist under ordinary application rules.
-- Both variants contribute equally toward status thresholds.
-- Different party members can contribute different Damage Categories to the same status pool.
-
-### Damage Category Determination
-
-- Each successfully applied stack determines its Damage Category independently.
-- The probability is proportional to the originating attack's physical and magical damage distribution for that specific Damage Type.
-- Only DMG belonging to the relevant Damage Type is considered.
-- Damage distribution is calculated before enemy defenses.
-- Multiple stacks originating from the same attack may have different Damage Categories.
-
-### Example
-
-An attack deals:
-
-- 70 Physical Impact DMG.
-- 30 Magical Impact DMG.
-
-Each successfully applied Impact stack independently has:
-
-- 70% probability of becoming Physical Impact.
-- 30% probability of becoming Magical Impact.
-
-Different Damage Types determine their categories independently.
-
-### Scripted Applications
-
-Guaranteed applications and spreading effects may inherit existing Damage Categories rather than performing an ordinary category roll.
-
-The exact category assignment of newly generated stacks must be determined by the originating mechanic.
-
----
+Each ordinarily applied stack possesses one Damage Category; ordinary hybrid stacks do not exist. Both categories contribute equally toward shared thresholds. Each successful stack independently determines its category from the relevant Damage Type's pre-mitigation PH/MA distribution. For 70 physical and 30 magical Impact DMG, each Impact stack has a 70% physical and 30% magical probability. Multiple stacks from one hit can differ. Scripted and spread applications may inherit categories according to their originating mechanic. Proportionally attributed reconstructed or spread records require their own representation rules; they do not establish ordinary hybrid applications.
 
 ## 6. Party-Shared Status Stack Pools
 
-### Fundamental Rule
+All seven fundamental statuses use party-shared accumulation against each affected enemy. Independent parties and solo players maintain separate pools. Physical and magical variants share each corresponding pool's capacity. Allied players can collectively complete thresholds, refresh eligible timers and replace retained values under the strength rules. Four Slash stacks from one member and two from another complete Laceration; the same contributions from unrelated players do not.
 
-All seven fundamental statuses use party-shared stack pools.
+Stored records preserve applicable original contributor, ownership context, Damage Category, offensive DMG, critical result/multiplier, intrinsic properties, duration information and application timestamp. Later changes to offensive attributes do not recalculate existing records. Shared accumulation never duplicates DMG or grants equal attribution to uninvolved players. Poison propagation can retain proportional attribution.
 
-- [[Slash]]
-- [[Impact]]
-- [[Puncture]]
-- [[Fire]]
-- [[Ice]]
-- [[Lightning]]
-- [[Poison]]
+Physical statuses have distinct primary and secondary pools within each context (Section 7). Elemental completed sets and independent accumulating pools follow their own rules. Party joining, leaving, merging, disbanding and companion contributions follow [[Status Ownership]]; exceptional two-layer pool merging and reconstruction attribution representation remain audit items. Otherworldly ownership is individual. See [[Party]], [[Multiplayer]], [[Companions]], [[Participation and Loot]].
 
-Players belonging to the same party can contribute to each other's status stacks.
+## 7. Maximum Stacks, Strength Replacement & Secondary Accumulation
 
-This replaces the previous exclusively player-specific status pool system.
+All seven fundamental statuses build toward six-stack thresholds per ownership context. Elemental statuses retain their individual completed-set and payoff mechanics.
 
-### Pool Ownership
+### Universal individual strength comparison
 
-- Every party maintains its own status pools on every affected enemy.
-- Each fundamental status has its own party-specific pool.
-- All members of the party contribute to the same corresponding pool.
-- Physical and magical variants share the same pool.
-- The maximum stack count applies to the shared pool, not individually to each party member.
-- Different parties maintain independent pools.
-- Solo players maintain independent personal pools.
-- Non-allied players cannot contribute to another party's pools.
+- Compare stored offensive DMG only, including applicable stored critical properties as defined by each status.
+- Intrinsic effect strength (flat DEF reduction, Vulnerability, slow strength, etc.) is not a separate comparison priority.
+- Identify the weakest eligible retained record; select the oldest through FIFO among equally weak retained candidates.
+- Replace only if the incoming stored offensive DMG is strictly higher. Equal or weaker applications do not replace retained values, but successful applications can refresh eligible timers and enter available overflow storage.
+- This comparison does not change individual effect formulas or automatically define whole-combination or completed-set replacement metrics.
+- New retained records keep their own timestamp and attribution. Displaced records transferred between pools retain their original properties and timestamp.
 
-Status ownership and damage attribution are separate concepts.
+### Physical accumulation
 
-### Example — Allied Players
+| Pool | Capacity | Ordinary effects | Combination eligibility |
+|---|---:|---|---|
+| Primary | 6 | Active | At six |
+| Secondary | 6 | None | At six |
 
-- Player A applies four Slash stacks.
-- Player B applies two Slash stacks.
-- Both players belong to the same party.
+1. Fill primary first. The sixth stack completes the primary enhanced state; it does not also create a secondary stack.
+2. A further successful application to full primary compares against its weakest record.
+3. If strictly stronger, replace the weakest primary record and route the displaced record to secondary.
+4. Otherwise route the incoming record itself to secondary.
+5. Retain the routed record if secondary has space. If full, replace its weakest only when strictly stronger; otherwise discard it.
 
-The party reaches six Slash stacks and activates Laceration.
+One application introduces at most one new ordinary record across both pools. No duplication occurs during displacement. Fracture enhancement is a separate explicit progression exception. Secondary stacks provide no ordinary DoT, DEF reduction, Vulnerability or enhanced effects before incorporation.
 
-### Example — Non-Allied Players
+Example: primary values 100, 200, 300, 400, 500, 600; incoming 350 replaces 100 and transfers the original 100 to secondary. Incoming 200 then equals the primary minimum and enters secondary without replacing primary. Incoming 80 also enters secondary if space exists.
 
-- Player A applies four Slash stacks.
-- Player B applies two Slash stacks.
-- The players do not belong to the same party.
+### Fracture enhancement
 
-Neither pool reaches six stacks.
+Six primary Impact records establish Fracture (0). Every subsequent successful overflow application independently contributes to enhancement and ordinary primary/secondary routing. Enhancement retains up to six additional records, each providing 2.5% corresponding DEF reduction, not another flat reduction. Fill available enhancement slots; at capacity replace only strictly weaker retained enhancement records using the universal comparator. A category change changes the percentage reduction distribution. Secondary does not wait for Fracture (6).
 
-Laceration does not activate.
+### Completion timestamps
 
-### Allied Stack Interaction
+Primary and secondary track completion independently. Refreshing or replacing a still-complete pool does not reset completion time. Losing and regaining completion establishes a new timestamp. Fracture (0) establishes primary completion; further enhancement does not change it. Individual stack application timestamps remain distinct from completion timestamps.
 
-Party members can:
-
-- Add stacks to the shared pool.
-- Reach stack thresholds together.
-- Refresh ordinary shared pool timers.
-- Replace existing stacks through FIFO.
-- Contribute to completed and enhanced statuses.
-- Participate in status combinations.
-
-Individual status rules determine restrictions concerning completed sets, special timers, buffs and combination effects.
-
-### Stored Stack Properties
-
-Depending on the status, individual stacks retain:
-
-- Original contributor.
-- Damage Category.
-- Original offensive DMG value.
-- Critical strike result.
-- Applicable Critical DMG multiplier.
-- Status-specific effect properties.
-- Duration determined upon application.
-- Application order.
-- Applicable contribution and damage attribution information.
-
-Changes to the originating player's offensive attributes do not modify previously stored offensive properties.
-
-### Shared Attribution
-
-- Sharing a status pool does not duplicate its damage.
-- Individual contributors retain credit for their contributions.
-- Specialized effects may preserve proportional attribution across several contributors.
-- Poison spreading is an established example of multi-contributor attribution.
-
-### Otherworldly Statuses
-
-The party-shared system is not automatically applied to Otherworldly statuses.
-
-Their ownership rules must be established individually.
-
-### Undecided Party Interactions
-
-- Players joining a party while existing personal pools remain active.
-- Players leaving a party while shared pools remain active.
-- Pool behavior when parties disband.
-- Companion ownership.
-- Persistence of contributions after disconnecting or leaving the map.
-
-See [[Party]], [[Multiplayer]] and [[Participation and Loot]].
-
----
-
-## 7. Maximum Stacks & FIFO
-
-All seven fundamental statuses build toward a six-stack threshold.
-
-The threshold applies per party-specific pool or solo player's independent pool.
-
-### Physical Status Progression
-
-|Status|Enhanced Status|Required Stacks|Additional Enhanced Stacks|
-|---|---|--:|---|
-|[[Slash]]|Laceration|6|None|
-|[[Impact]]|Fracture|6|0–6|
-|[[Puncture]]|Breach|6|None|
-
-### Elemental Status Progression
-
-|Status|Sixth-Stack Payoff|
-|---|---|
-|[[Fire]]|Combustion|
-|[[Ice]]|Freeze|
-|[[Lightning]]|Lightning Discharge|
-|[[Poison]]|Poisonous Strikes|
-
-Elemental statuses retain their individually established full-stack mechanics.
-
-### FIFO Replacement
-
-First In, First Out (FIFO) determines ordinary replacement of eligible stacks.
-
-- The oldest eligible stack is removed.
-- The newest stack replaces it.
-- Replacement occurs within the relevant shared or independent pool.
-- A party member can replace a stack originally contributed by another party member.
-- Replacement can change the physical and magical composition of the pool.
-- Existing stack properties remain unchanged until removal.
-- Removed stacks no longer contribute their stored properties.
-- Replacement does not increase the maximum stack count.
-- Status-specific enhancement, retention, replacement and consumption mechanics can define exceptions.
-
-### FIFO Example
-
-A party possesses six Slash stacks:
-
-- Player A contributed the first four stacks.
-- Player B contributed the last two stacks.
-
-Player B applies another Slash stack.
-
-- Player A's oldest eligible stack is removed.
-- Player B's newest stack replaces it.
-- The pool remains at six stacks.
-- The remaining individual damage contributions are updated accordingly.
-
-### FIFO Cleansing
-
-- Partial Slash cleansing removes the oldest eligible stack first.
-- Cleansing Poisonous Strikes removes the oldest three completed Poison stacks.
-- Other statuses follow their individually established cleansing rules.
-- FIFO does not universally override specialized cleansing mechanics.
-
----
+FIFO governs ordinary natural decay and limited cleansing, not automatic replacement by newer stacks. See [[Status Stacking]] and [[Status Cleansing]].
 
 ## 8. Status Duration & Decay
 
-### Shared Expiration Timer
+Each eligible shared timer uses **max(Current Remaining Duration, Incoming Duration)** when refreshed. Shorter incoming durations cannot shorten retained timers. The provisional general five-second base duration is not a finalized individual physical duration; individual notes govern. Failed or prevented applications refresh nothing. Successful equal/weaker applications refresh eligible timers even when no stored value improves. Fixed effects are not automatically refreshed.
 
-- Each ordinary status pool generally maintains its own shared expiration timer.
-- The provisional standard base duration is five seconds unless individual mechanics specify otherwise.
-- Applying a new stack refreshes the entire relevant ordinary pool duration.
-- The newest successfully applied stack determines the refreshed duration.
-- A shorter newly applied duration can replace a longer remaining duration.
-- Refreshing the timer does not recalculate existing stack properties.
-- Any eligible party member can refresh the shared ordinary pool.
-- Applying stacks does not refresh another party's independent pools.
+### Physical timers
 
-### Physical Status Decay
+- Primary and secondary each have an independent shared timer; Fracture enhancement shares primary's timer, not a third timer.
+- While primary is incomplete, applications fill and refresh primary only, including the sixth application. Subsequent overflow refreshes both eligible timers, including discarded overflow.
+- Natural decay removes oldest eligible records through FIFO and restarts the applicable decay interval if records remain.
+- Fracture loses enhancement records first, then underlying primary records.
+- Secondary decays independently and has no ordinary active effect.
+- Natural decay or cleansing reducing completed primary below six discards the entire remaining secondary pool and its timer.
+- Valid primary combination consumption is an exception: surviving secondary retains its timer, records and completion timestamp, remains eligible if full, and is not replenished or refreshed until primary is full and overflow resumes.
+- Secondary consumption does not weaken primary or Fracture enhancement.
 
-All three physical statuses follow gradual stabilization.
+### Lifecycles
 
-- Physical status stacks do not ordinarily expire simultaneously.
-- Expiration removes the oldest eligible stack or enhancement through FIFO.
-- The expiration timer restarts after each decay step.
-- Enhanced statuses gradually revert to their ordinary forms.
-- The status disappears when no stacks remain.
+Slash (1–5) → Laceration → Slash (5–1) → none.
 
-### Physical Status Lifecycles
+Impact (1–5) → Fracture (0–6) → Fracture (6–0) → Impact (5–1) → none.
 
-- Slash (1–5) → Laceration.
-- Laceration → Slash (5–1) → No status.
-- Impact (1–5) → Fracture (0–6).
-- Fracture (6–0) → Impact (5–1) → No status.
-- Puncture (1–5) → Breach.
-- Breach → Puncture (5–1) → No status.
+Puncture (1–5) → Breach → Puncture (5–1) → none.
 
-### Elemental & Otherworldly Decay
-
-- Elemental and Otherworldly statuses retain their individually established duration and decay mechanics.
-- Gradual physical-style decay is not automatically applied to these statuses.
-- Special completed-set timers and combination timers follow individual rules.
-- Ordinary timer refreshing does not automatically extend fixed-duration effects.
-
-### Independent Timers
-
-Statuses may possess multiple independent timers.
-
-Examples include:
-
-- Ordinary stack expiration.
-- Status DMG ticks.
-- Completed-set duration.
-- Separate accumulating-set duration.
-- Enhanced effects.
-- Combination effects.
-- Player buffs.
-
-Lightning and Poison can maintain completed sets alongside independently accumulating sets.
-
-The expiration of one set does not automatically remove another independent set.
-
-### Lore
-
-Gradual physical status decay represents the world attempting to stabilize affected entities again.
-
-Continued status applications actively counteract this stabilization.
-
----
+Elemental and Otherworldly durations, completed-set timers, independent accumulating timers, damage ticks, buffs and combination timers follow individual mechanics. Lightning and Poison may retain completed and accumulating sets independently. Valid simultaneous activation and expiration follow [[Status Duration]] and individual timing rules. Ordinary physical decay is distinct from explicit World Stabilization.
 
 ## 9. Status Damage Tick Timer
 
-Damaging status pools that use damage over time generally maintain shared damage tick timers.
+Damaging DoT pools generally share a tick timer independently of expiration. Each stack retains individual properties; new applications and expiration refreshes do not ordinarily reset tick timing. New stacks participate in the next scheduled tick. Independent pools tick independently; secondary physical records never produce ordinary ticks.
 
-### General Rules
-
-- Active stacks within the same damaging pool deal their accumulated DMG at scheduled ticks.
-- Each stack retains its own individual damage properties.
-- Applying new stacks does not ordinarily reset the damage tick timer.
-- Refreshing the expiration timer does not ordinarily reset the damage tick timer.
-- Newly applied stacks contribute to the next scheduled tick.
-- Independent pools maintain independent damage tick timers.
-- Each damaging status may possess its own predefined tick interval.
-- Status-specific mechanics may define additional timers.
-
-### Party-Shared Damage Ticks
-
-- A shared damage tick may include contributions from several party members.
-- Damage is calculated using the relevant stored properties.
-- Individual contribution and aggro attribution remain preserved.
-- Sharing a tick timer does not cause the same damage to be applied separately for every contributor.
-
-### Established Slash Rules
-
-- The initial tick occurs after the first tick interval has passed.
-- Simultaneous expiration and damage ticks resolve damage before stack removal.
-- Stored base DMG per tick remains constant throughout each stack's lifetime.
-- Existing offensive properties remain unchanged.
-
-See [[Slash]].
-
-### Non-Ticking Statuses
-
-Not every damaging status uses a DoT timer.
-
-Examples include:
-
-- Poison's application-triggered maximum HP DMG.
-- Instantaneous status payoffs.
-- Specific triggered combination effects.
-
-Poison no longer possesses an ordinary DoT tick timer.
-
-Individual elemental status notes determine their applicable timing rules.
-
----
+For Slash, the first tick occurs after the first interval; simultaneous tick and expiration resolves damage before removal. Stored base DMG per tick remains constant. A shared tick aggregates damage without duplicating contributor credit. Poison instead has application-triggered HP-based DMG, not ordinary DoT. Instantaneous payoffs and triggered combinations follow individual timing. See [[Slash]], [[Poison]], [[Status Duration]].
 
 ## 10. Status Damage Calculation
 
-### Fixed Offensive Properties
+Stored offensive properties are fixed upon application where applicable. Dynamic target properties include current corresponding DEF, DMG Vulnerability, DMG Resistance and Barrier properties. Converted Damage Types reference final-type resistance without automatically changing Damage Category.
 
-- Individual offensive properties are determined and stored upon application where applicable.
-- Subsequent changes to the originating player's attributes do not modify existing stored properties.
-- Shared pools preserve the individual offensive contributions of their members.
-- 
-### Damage Type Conversion
+- Slash/Laceration provisionally penetrate corresponding DEF entirely, but not Stability Barriers.
+- Poison HP-based DMG references corresponding DEF and applicable resistance and barriers.
+- Impact/Fracture percentage reduction applies before flat reduction; percentages reference original positive DEF and do not multiply zero or negative DEF. Flat reduction can produce negative DEF, increasing incoming DMG. Exact negative DEF formula and flat Impact formula remain undecided. No dedicated universal total DEF reduction cap currently exists.
+- Puncture/Breach Vulnerability applies after corresponding DEF. Existing DoT dynamically references current Vulnerability. Successful status applications and eligible newly activated effects can affect the triggering hit before final DMG, subject to individual processing rules. Stored offensive values do not recursively increase through their own target-side modifiers.
+- Identical debuff sources use strongest applicable aggregation; different sources add within their corresponding reduction/Vulnerability category by default. Physical/magical and percentage/flat categories are evaluated separately. Independent parties may benefit from the same effective debuff without combining ordinary pools.
+- HP-based DMG may scale through stored values with diminishing returns and applicable critical multipliers. It does not automatically bypass defense, resistance or barriers.
 
-- DMG Resistance references the final Damage Type rather than its originating Damage Type.
-- Converted DMG is affected by the resistance corresponding to its final Damage Type.
-- Damage Type conversion does not inherently change its physical or magical Damage Category.
-- Individual mechanics may explicitly define exceptions.
-
-### Dynamic Target Properties
-
-Applicable target-side properties are calculated dynamically:
-
-- Current corresponding DEF.
-- Current DMG vulnerability.
-- Current status-specific DMG resistance.
-- Current barrier properties.
-- Other applicable target-side modifiers.
-
-### Defense Interactions
-
-- Physical status DMG ordinarily references current Physical DEF.
-- Magical status DMG ordinarily references current Magical DEF.
-- Status-specific DEF penetration can override ordinary calculations.
-- Slash and Laceration provisionally ignore corresponding DEF entirely.
-- Poison's maximum HP-based DMG is affected by corresponding DEF.
-- Ignoring DEF does not automatically grant Stability Barrier penetration.
-
-### Defense Reduction
-
-Impact and Fracture reduce corresponding DEF.
-
-- Percentage-based reduction is applied before flat reduction.
-- Percentage reduction references original positive DEF.
-- Percentage reduction has no effect on original DEF values of zero or below.
-- Flat reduction can reduce DEF below zero.
-- Negative DEF increases corresponding incoming DMG.
-- The exact negative DEF calculation remains undecided.
-- Impact and Fracture currently have no dedicated total DEF reduction cap.
-
-See [[Impact]].
-
-### DMG Vulnerability
-
-Puncture and Breach increase incoming DMG of their corresponding Damage Category.
-
-- DMG vulnerability is applied after DEF calculations.
-- Vulnerability stacks additively with vulnerability from other sources.
-- Puncture vulnerability provisionally affects direct DMG, DoT and other applicable corresponding status DMG.
-- Existing DoT effects dynamically reference current vulnerability.
-- Newly applied Puncture vulnerability provisionally affects subsequent damage instances rather than the triggering attack.
-- This application order may be reconsidered when establishing status combinations.
-
-See [[Puncture]].
-
-### Maximum HP-Based DMG
-
-Certain status effects deal damage based on the receiving enemy's maximum HP.
-
-- Their individual mechanics determine the applicable percentage.
-- Stored offensive values may modify the percentage.
-- Diminishing returns may limit scaling efficiency.
-- Maximum HP-based DMG does not automatically ignore resistances or barriers.
-- Critical multipliers may apply when explicitly established.
-
-Poison is the primary established example.
-
-See [[Poison]].
-
-### Multiplayer Aggregation
-
-Enemy-wide defensive changes can benefit other players despite independent party ownership.
-
-The aggregation of DEF reduction, DMG vulnerability and similar debuffs originating from several independent pools remains undecided.
-
----
+See [[Status Damage]], [[Damage Calculation]], [[Impact]], [[Puncture]].
 
 ## 11. Critical Status Damage
 
-Damaging statuses can critically strike.
+Damaging statuses may critically strike. Store applicable critical properties per record; ordinary DoT ticks do not repeatedly reroll. Refreshing duration preserves critical properties. Do not apply Critical DMG twice. Baseline Critical Chance is intended to remain relatively low.
 
-### Established General Principles
-
-- Critical status damage can be stored within individual stacks.
-- Critical stacks retain their applicable critical properties throughout their lifetime.
-- Individual DoT ticks do not repeatedly roll for critical strikes.
-- Critical and non-critical stacks can coexist within the same pool.
-- Different party members can contribute different critical properties.
-- Refreshing duration does not modify existing critical properties.
-- Critical DMG must not be applied twice.
-- Baseline Critical Chance should remain relatively low.
-
-### Slash & Laceration
-
-- Each stack independently rolls its critical strike upon application.
-- Base DoT DMG references non-critical, pre-mitigation triggering DMG.
-- Multiple applications originating from one attack roll independently.
-- Applications to different enemies roll independently.
-- Critical DMG remains fixed throughout the stack's lifetime.
-
-### Impact & Fracture
-
-- Impact stack strength is not increased by critical strikes.
-
-### Puncture & Breach
-
-- Puncture stack strength is fixed and is not increased by critical strikes.
-
-### Poison
-
-- Maximum HP-based Poison DMG can be multiplied by the applicable Critical DMG multiplier.
-- This interaction remains subject to numerical testing.
-- Critical properties must not be applied twice through stored DMG and the resulting HP DMG.
-- The exact critical roll behavior of application-triggered Poison DMG remains undecided.
-
-### Other Statuses
-
-- The previous universal rule of inheriting the triggering attack's critical result is superseded for Slash.
-- Elemental critical behavior follows the respective individual status notes.
-- Newly generated combination damage requires explicitly defined critical properties.
-
-See [[Critical Hits]].
-
----
+Slash rolls independently per stack and enemy at application, using non-critical pre-mitigation triggering DMG for base DoT; its stored multiplier persists. Impact's actual flat and percentage DEF reductions are not increased by critical strikes. Puncture's fixed Vulnerability is not increased by critical strikes. Stored offensive comparison values nevertheless include applicable stored critical properties as individually defined. Poison HP-based DMG may provisionally use critical multipliers; exact application-triggered roll behavior remains undecided. Other elemental and newly generated combination critical mechanics follow individual notes. See [[Critical Hits]].
 
 ## 12. Status Resistance & Vulnerability
 
-Damage mitigation, Status Chance Resistance and Status DMG Resistance are separate mechanics.
+DEF, Status Chance Resistance and Status DMG Resistance are separate. Chance resistance affects probability, not inherently potency, duration, damage or stack capacity. General chance resistance is intended mainly for elites/bosses; individual chance resistance overrides general resistance for that status and is shared by its PH/MA variants. Negative resistance remains a proposed representation of innate vulnerability.
 
-### Damage Mitigation
-
-- Physical DEF mitigates physical DMG.
-- Magical DEF mitigates magical DMG.
-- Individual status mechanics may override ordinary DEF calculations.
-
-### Status Chance Resistance
-
-Status Chance Resistance affects the probability of applying statuses.
-
-It does not directly affect:
-
-- Status DMG.
-- Status duration.
-- Status potency.
-- Maximum stack count.
-
-### General Status Chance Resistance
-
-- Provides baseline resistance against ordinary Status Chance applications.
-- Primarily intended for elites and bosses.
-- Most ordinary enemies should have no general resistance.
-
-### Individual Status Chance Resistance
-
-- Overrides general resistance for a specific status.
-- Allows entities to possess individual resistances or vulnerabilities.
-- Ordinary enemies may possess individual resistance where appropriate.
-- Physical and magical variants of the same status share its applicable Status Chance Resistance.
-
-### Illustrative Example
-
-|Enemy|General|Fire|Ice|Impact|
-|---|--:|--:|--:|--:|
-|Wolf|0%|—|—|—|
-|Fire Elemental|0%|80%|−25%|—|
-|Stone Golem|20%|—|—|60%|
-|Boss|40%|—|—|—|
-
-- A dash indicates that General Status Chance Resistance applies.
-- Negative individual resistance remains a proposed representation of innate vulnerability.
-- All values are illustrative.
-
-### Status Chance Vulnerability
-
-- Directly counteracts Status Chance Resistance.
-- Can exceed existing resistance and increase effective incoming Status Chance.
-- Distinct from DMG vulnerability.
+| Illustrative enemy | General | Fire | Ice | Impact |
+|---|---:|---:|---:|---:|
+| Wolf | 0% | — | — | — |
+| Fire Elemental | 0% | 80% | −25% | — |
+| Stone Golem | 20% | — | — | 60% |
+| Boss | 40% | — | — | — |
 
 **Effective Status Chance = Final Status Chance × (1 − Resistance + Vulnerability)**
 
-### Example
+For 50% final chance, resistance/vulnerability of 30%/0% gives 35%; 30%/20% gives 45%; 30%/50% gives 60%; 0%/50% gives 75%. Chance Vulnerability is distinct from DMG Vulnerability.
 
-Assuming 50% Final Status Chance:
-
-|Resistance|Vulnerability|Effective Chance|
-|--:|--:|--:|
-|0%|0%|50%|
-|30%|0%|35%|
-|30%|20%|45%|
-|30%|50%|60%|
-|0%|50%|75%|
-
-### Status DMG Resistance
-
-- Reduces DMG originating from the corresponding status.
-- Does not inherently prevent status applications.
-- Applicable resistance is calculated dynamically when status DMG occurs.
-- Guaranteed status applications do not inherently bypass Status DMG Resistance.
-
-### Established Slash Interactions
-
-- Slash-specific DMG Resistance is calculated dynamically every tick.
-- 100% Slash DMG Resistance prevents Slash DMG but does not prevent stack accumulation.
-- Resistance exceeding 100% does not cause Slash to heal the target.
-- Complete Slash DMG Resistance does not prevent Laceration or combination eligibility.
-- These immunity interactions remain subject to playtesting.
-
-### Established Poison Interactions
-
-- Poison DMG Resistance reduces applicable maximum HP-based Poison DMG.
-- Poison spreading bypasses Status Chance Resistance.
-- Poison spreading does not bypass Status DMG Resistance.
-- Spread damage references the receiving enemy's applicable defensive properties.
-
-Exact interactions with other statuses must be determined individually.
-
-No additional universal elemental damage resistance layer has been established.
-
----
+Status DMG Resistance is dynamic and does not inherently prevent applications. 100% Slash DMG Resistance prevents Slash damage but not progression or combinations; excess resistance does not heal. Poison spreading bypasses chance resistance, not DMG resistance, and uses recipient defenses. Application Immunity prevents corresponding applications; Effect Immunity suppresses effects without necessarily removing stored records; DMG Immunity prevents damage. No additional universal elemental resistance layer is established. See [[Status Resistance]].
 
 ## 13. Guaranteed Status Applications
 
-Certain weapon mechanics, abilities and effects directly apply predefined status stacks.
+Explicitly guaranteed direct applications bypass ordinary chance rolls, BC/FC modifiers, chance resistance and chance Vulnerability. They apply the defined number, do not gain extra stacks through chance bonuses, and may coexist with a separate ordinary chance roll. They remain subject to applicable application immunity and explicit restrictions, ordinary ownership, routing and thresholds. Guaranteed applications are not necessarily attack hits and do not inherently bypass damage resistance or combination restrictions.
 
-### Rules
-
-Guaranteed direct applications do not perform ordinary Status Chance rolls.
-
-They are unaffected by:
-
-- Base Status Chance modifiers.
-- Final Status Chance modifiers.
-- General Status Chance Resistance.
-- Individual Status Chance Resistance.
-- Status Chance Vulnerability.
-
-### Additional Rules
-
-- Guaranteed applications apply the explicitly defined number of stacks.
-- They cannot generate additional guaranteed stacks through Status Chance bonuses.
-- Associated ordinary damage instances may perform separate Status Chance rolls where applicable.
-- Guaranteed applications follow ordinary pool ownership and threshold rules unless explicitly stated otherwise.
-- Guaranteed application does not inherently bypass DMG Resistance.
-- Guaranteed application does not automatically produce an ordinary attack hit.
-- Guaranteed application can trigger completed statuses or eligible combinations.
-
-### Weapon-Specific Applications
-
-- Weapon mechanics may directly apply statuses.
-- The Shooting Morningstar's guaranteed defense-reduction applications are intended to integrate with Impact.
-- Their exact Damage Categories and weapon-specific behavior must be established individually.
-
-### Status-Specific Applications
-
-Certain statuses and combinations can directly apply other status stacks.
-
-Examples:
-
-- Burn applications originating from Fire effects.
-- Scripted combination applications.
-- Poison spreading.
-
-These applications use their individually defined damage, duration, ownership and targeting rules.
-
-### Poison Spreading
-
-- Applies three guaranteed Poison stacks to each eligible receiving enemy.
-- Bypasses Status Chance Resistance.
-- Preserves proportional contributor attribution.
-- Follows ordinary threshold and overflow resolution.
-- Uses a fresh Poison duration.
-
-See [[Poison]].
-
----
+Weapon mechanics (including intended Shooting Morningstar Impact applications), scripted combination applications, Fire/Burn mechanics and Poison spreading use individually defined properties. Poison spreading applies three guaranteed stacks per eligible receiving enemy, fresh duration and proportional attribution. See [[Status Application]], [[Poison]].
 
 ## 14. Independent Status Rolls
 
-Status Chances are independently calculated and rolled:
-
-- Per damage instance.
-- Per Damage Type.
-- Per affected enemy.
-
-### Multi-Hit Attacks
-
-- Every individual damage instance performs its own applicable Status Chance rolls.
-- Different hits of the same attack or ability can possess different Status Chances.
-- Fast and multi-hit weapons can therefore be balanced individually.
-
-### Area-of-Effect Attacks
-
-- Every affected enemy independently rolls applicable Status Chances.
-- Different enemies can receive different statuses and numbers of stacks.
-- Slash stack critical rolls are also independent between affected enemies.
-
-### Status Effect Activation Frequency
-
-The number of applied stacks does not universally determine how often an effect activates.
-
-Individual status effects may trigger:
-
-- Per successful stack.
-- Per successful hit.
-- Per threshold reached.
-- Per completed set.
-- Per scheduled damage tick.
-- Through another explicitly defined event.
-
-### Poison Example
-
-If one hit successfully applies three Poison stacks:
-
-- Three stacks are added to the relevant pool.
-- Eligible additional maximum HP DMG triggers only once for that hit.
-
-Separate successful hits can each trigger the additional damage.
-
----
+Roll separately per damage instance, Damage Type and affected enemy. Multi-hit attacks can assign different chances per hit. AoE recipients independently receive different stacks and Slash critical outcomes. Activation frequency may be per stack, hit, threshold, completed set, tick or scripted event. Three Poison stacks from one hit do not produce three separate application-triggered HP damage events; eligible additional damage occurs once per hit. Blocked, missed and dodged attacks do not apply ordinary contributing stacks; successful unblocked zero-damage hits can apply where otherwise eligible. Resolve same-hit successful applications before competing combination selection, subject to individual event sequences.
 
 ## 15. Status Damage Restrictions
 
-Status DMG does not ordinarily behave as a direct attack hit.
-
-### Recursive Status Applications
-
-- Status DMG cannot apply additional statuses through ordinary Status Chance rolls by default.
-- Explicitly defined specialized mechanics may override this rule.
-- Scripted combination applications are distinct from automatic Status Chance rolls.
-- Scripted spreading effects are also distinct from automatic Status Chance rolls.
-- Poison's death-spreading mechanic is an intentional exception allowing further status applications.
-
-### On-Hit Effects
-
-Status DMG does not automatically trigger general on-hit effects, including:
-
-- Life Steal.
-- Stability recovery.
-- Effects requiring direct attack hits.
-
-Status-specific exceptions must be explicitly established.
-
-### Player Death
-
-- Existing statuses persist after their originating contributor dies.
-- Stored damage, ownership and remaining duration are not removed or recalculated due to the contributor's death.
-- The death of one party member does not automatically remove the party's shared status pools.
-- Individual buff behavior after player death must be determined separately.
-
-### Healing & Invulnerability
-
-Established for Slash:
-
-- Ordinary healing does not affect existing stacks.
-- Explicit cleansing effects can remove stacks.
-- Invulnerability prevents DMG but does not suspend ticking or decay.
-
-Interactions with other statuses follow their individually established rules.
-
-### Enemy Death
-
-- Enemy death ordinarily ends active status effects on that enemy.
-- Explicit death-triggered mechanics resolve according to their respective rules.
-- Poison spreading transfers eligible stored stack properties to nearby enemies.
-- Ordinary status damage does not automatically transfer to another enemy.
-
----
+Ordinary status damage does not automatically roll further statuses or trigger direct-hit effects such as Life Steal or Stability recovery. Explicit scripted applications and propagation are exceptions, not general recursive rolls. Existing contributions persist after contributor death, disconnect or departure according to ownership/duration rules; individual buffs follow their own rules. Ordinary healing does not cleanse; invulnerability prevents applicable damage without inherently pausing timers. Enemy death ends its active effects and resolves explicit death triggers such as Poison spreading. Transformation without death ordinarily preserves applicable records and timers unless explicitly overridden. See [[Status Application]], [[Status Spreading]], [[Status Duration]].
 
 ## 16. Stability Barrier Interactions
 
-The general barrier system is documented in [[Stability Barrier System]].
+- DEF penetration is not Barrier penetration. Barrier protection is required only against effects that would otherwise affect the entity. Barrier costs for damage and interruption follow [[Stability Barrier System]].
+- Slash/Laceration damage barriers before HP.
+- Breach adds applicable Barrier-specific DMG for all eligible attackers regardless of weapon/category or further Puncture application. Additional Barrier-specific DMG cannot overflow into HP; ordinary components follow general rules. Exact bonus, attribution and independent Barrier DEF interactions remain open.
+- Lightning interruption may consume Barrier capacity; an interruption already prevented by resistance requires no Barrier protection. Barrier destruction does not inherently trigger unrelated effects.
+- Poison HP-based DMG does not inherently bypass barriers; shielded enemies can still receive spreading stacks.
+- Viral vulnerability amplifies applicable HP DMG, not Barrier DMG. Incorporated effects retain individual Barrier interactions; exact HP overflow order is deferred to general damage calculation.
 
-Individual statuses follow their established barrier interactions.
-
-### General Principles
-
-- Ignoring ordinary DEF does not inherently bypass Stability Barriers.
-- Stability Barriers can interact with both damage and interruption effects.
-- Barrier protection is only required when the relevant effect would otherwise affect the protected entity.
-- Individual mechanics determine whether status application, status damage or status payoff effects are prevented.
-- Blocking an effect through barrier protection follows the general barrier cost rules.
-- Barrier-specific bonus DMG does not automatically become HP DMG.
-- Specialized combinations may introduce additional barrier interactions.
-
-### Slash & Laceration
-
-- Slash and Laceration damage Stability Barriers before HP.
-- Slash does not inherently bypass Stability Barriers.
-
-### Puncture & Breach
-
-- Breach increases applicable incoming attack DMG against Stability Barriers.
-- The additional barrier DMG applies regardless of the attacking player, weapon or Damage Category.
-- Further Puncture applications are not required to benefit from the barrier bonus.
-- Additional barrier-specific DMG cannot carry over into HP DMG when a barrier is destroyed.
-- Breach's ordinary DMG vulnerability remains applicable.
-
-### Lightning
-
-- Stability Barriers can protect against Lightning's interruption effects.
-- Barrier protection follows the established interruption-related barrier cost calculation.
-- If an interruption would already be prevented by resistance, the barrier does not need to protect against it.
-- Barrier destruction does not inherently cause an additional unrelated effect.
-- Exact Lightning interactions follow [[Lightning]] and [[Stability Barrier System]].
-
-### Poison
-
-- Maximum HP-based Poison DMG does not inherently bypass Stability Barriers.
-- Applicable barriers protect the receiving enemy against Poison DMG.
-- Poison spreading can still apply stacks to barrier-protected enemies.
-- Barrier protection does not automatically disqualify an enemy from receiving spreading Poison.
-- Receiving enemies calculate their own applicable resistances and barrier interactions.
-- Poison combinations may introduce specialized barrier interactions.
-
-### Further Development
-
-- Exact numerical Breach barrier DMG bonus.
-- Status-specific barrier interactions not yet individually established.
-- Combination-specific barrier effects.
-- Further numerical testing of interruption-related barrier costs.
-
-See [[Stability Barrier System]] and [[Stability Barrier]].
-
----
+See [[Stability Barrier]], [[Status Damage]], individual combinations.
 
 ## 17. Multiplayer Ownership, Contribution & Aggro
 
-### Pool Ownership
+Ordinary pools belong to independent parties or solo players. Retained records preserve original contributor, category, offense and critical properties. Status DMG contributes to aggro according to actual damage attribution; non-damaging applications do not inherently generate extra aggro. A shared tick of 80 from A and 20 from B deals 100 total, crediting A 80 and B 20, not 100 each.
 
-- Fundamental status pools belong to the relevant party or independent solo player.
-- Allied party members contribute to shared pools.
-- Independent parties cannot directly alter each other's ordinary pools.
-- Non-allied solo players maintain independent pools.
+Elemental combinations remain context-specific. Physical combinations are shared enemy-wide conditions rather than exclusively owned packages. Distinguish shared condition, retained constituent attribution, participation credit and individual benefit eligibility. Do not divide damage equally by default or duplicate damage per participating group. Previous credit is not undone by replacement, cleansing or expiration. Individual combinations define attribution and eligible buffs; the exact numerical participation weighting remains open.
 
-### Individual Stack Contribution
+Poison spreading preserves proportional individual attribution, including multiple contributors in spread records; contributor count does not multiply stack count. Poisonous Strikes benefits every contributor to its completed set, not uninvolved party members; eligibility is recalculated on replacement. Other personal effects follow individual notes. Viral vulnerability-amplified damage is attributed to the attacker dealing it, not to the Viral Stack owner merely for supplying the modifier.
 
-- Individual stacks preserve their original contributor.
-- Shared accumulation does not erase individual damage properties.
-- Contributors can possess different offensive attributes.
-- Contributors can possess different critical properties.
-- Contributors can supply different Damage Categories.
-
-### Damage Attribution
-
-- Ordinary individual status contributions remain attributed to their original contributors.
-- Status DMG contributes to enemy aggro like direct DMG.
-- Damage originating from a shared status effect must not be duplicated across contributors.
-- Shared pool ownership does not automatically grant equal damage credit to every party member.
-- Specialized effects can define their own attribution rules.
-
-### Example — Shared Slash Pool
-
-A party's Slash damage tick deals:
-
-|Contributor|Damage Contribution|
-|---|--:|
-|Player A|80|
-|Player B|20|
-|Total|100|
-
-The enemy receives 100 damage.
-
-- Player A receives credit for 80 damage.
-- Player B receives credit for 20 damage.
-- Uninvolved party members do not automatically receive part of the damage attribution.
-
-### Combination Attribution
-
-The previously established rule divides combination damage equally between two allied contributors.
-
-This rule requires reconsideration under party-shared status pools because several players can now contribute to each completed status.
-
-Individual combination attribution may require a separate calculation.
-
-### Poison Spreading Attribution
-
-Poison spreading explicitly preserves proportional stored damage contributions.
-
-- Contributions are distributed according to their relevant stored Poison DMG.
-- The number of contributors does not multiply the number of applied stacks.
-- Spread stacks may preserve attribution from multiple contributors.
-- Future spreading retains and recalculates those proportional contributions.
-- Contributors represented through spread stacks can qualify for Poisonous Strikes.
-
-### Buff Eligibility
-
-Shared status accumulation does not automatically grant every status-specific buff to all party members.
-
-Individual status effects define their eligible beneficiaries.
-
-#### Poisonous Strikes
-
-- Every player who contributed to the completed Poison set is eligible.
-- Contributing at least one stack is sufficient.
-- Party members without contributions do not automatically receive the effect.
-- Eligibility is recalculated when a completed set is replaced.
-
-#### Other Status Effects
-
-Fire, Ice, Lightning and individual combinations retain their established beneficiary rules.
-
-Their compatibility with shared accumulation requires consistency review.
-
-### Allied Cooperation
-
-Players can cooperate through:
-
-- Shared status accumulation.
-- Status combinations.
-- DEF reduction.
-- DMG vulnerability.
-- Status Chance Vulnerability.
-- Shared status thresholds.
-- Individual and party buffs.
-- Scripted spreading and status propagation.
-- Other enemy-wide debuffs.
-
-Aggregation and stacking rules for debuffs originating from independent parties remain undecided.
-
-See [[Multiplayer]], [[Party]] and [[Participation and Loot]].
-
----
+See [[Status Ownership]], [[Participation and Loot]], [[Targeting and Aggro]], [[Party]], [[Multiplayer]].
 
 ## 18. Status Combination System
 
-### General Rules
+All eighteen ordinary combinations are available to solo players and parties. Required constituents must be independently prepared within the same eligible context; one player can supply both. No minimum number of distinct contributors is required. Physical+physical and Otherworldly combinations are excluded. Elemental combinations follow individual requirements.
 
-- Only groups can trigger status combinations.
-- Non-allied players cannot combine their statuses.
-- Individual statuses remain useful during solo play.
-- Allied players can contribute to shared fundamental status pools.
-- Compatible completed sets are required.
-- Physical statuses cannot combine with other physical statuses.
-- Every physical status should possess a combination with every elemental status.
-- Otherworldly statuses are currently excluded.
+### Physical requirements and routing
 
-### Shared Pool Integration
+A complete primary physical set (Laceration, Fracture (0–6), Breach) or a complete effectless secondary set can satisfy a compatible physical combination. Fracture enhancement is not required. Primary takes consumption priority when both sets qualify for the same combination. Consume/incorporate primary and its current Fracture enhancement as applicable; preserve secondary, its timer and completion timestamp. Secondary consumption leaves primary and enhancement unaffected. A completed secondary surviving primary consumption remains independently eligible while primary rebuilds. No set may be consumed twice.
 
-- A completed set may contain contributions from multiple allied players.
-- The party can collectively prepare compatible completed statuses.
-- Different parties cannot use each other's completed sets.
-- The exact requirement for distinct contributors when activating combinations must be reconsidered under shared stacking.
+### Universal priority
 
-Party-shared accumulation does not automatically remove the established group-exclusive combination requirement.
+| Tier | Resolution |
+|---:|---|
+| 1 | New combinations and genuine combination progression, equal priority |
+| 2 | Maintenance, eligible refreshing or retained-value improvement without genuine progression |
+| 3 | Ordinary sixth-stack payoffs |
 
-### Physical Combination Requirements
+Elemental and physical candidates have equal priority within a tier. When competing for the same completed set, the oldest eligible completed partner set wins by FIFO completion timestamp. Genuinely simultaneous equal-priority, equal-timestamp candidates are selected randomly, not by stored DMG or fixed status order. Apply primary-first selection when both physical pools qualify for the same combination. Across competing Viral progression opportunities, use required-set completion eligibility FIFO, random exact ties.
 
-|Physical Status|Required Enhanced Status|
-|---|---|
-|Slash|Laceration|
-|Impact|Fracture (0–6)|
-|Puncture|Breach|
+Evaluate all relevant viable candidates. Resolve sequentially and reevaluate after each activation against the current state; do not consume a completed set twice. Blocked candidates do not consume prepared sets solely because blocked. Resolve eligible combinations before ordinary sixth-stack payoffs. A further application is not required when an applicable stabilization restriction or blocking combination expires. Reevaluate after the complete cleansing event, not during intermediate restoration.
 
-- Ordinary physical status stacks cannot trigger combinations.
-- Eligibility begins immediately upon reaching the enhanced state.
-- Additional Fracture stacks are not required.
-- Combinations retain the names of their originating physical statuses.
+### Enemy-wide physical family limits
 
-### Combination Activation
+One active Slash combination, one Impact combination and one Puncture combination can coexist per enemy, subject to individual restrictions. Different groups cannot bypass this limit by activating different combinations from the same family. Elemental combinations remain independently maintained by their eligible contexts. Shared physical conditions can accept eligible contributions according to individual mechanics, not automatic whole-package replacement, exclusive ownership transfer or once-per-party participation. Individual fixed-duration effects do not automatically refresh on contributions.
 
-1. A status reaches its six-stack threshold.
-2. Check for eligible combinations with compatible completed sets.
-3. Physical statuses reach their enhanced state before participating in combinations.
-4. If an eligible combination exists, activate it according to its individual rules.
-5. Otherwise, resolve the ordinary sixth-stack behavior.
-6. Statuses directly applied through combination effects may themselves build toward further completed sets.
+### World Stabilization
 
-Genuinely simultaneous events require a tie-breaking rule.
+Independent enemy-wide Slash, Impact and Puncture restrictions block activation of the corresponding family for all groups and solo players. Default five seconds is provisional; individual duration and trigger timing govern. Natural expiration or explicitly established trigger starts stabilization; cleansing and ordinary constituent improvements do not. Ordinary accumulation, overflow, enhanced progression and eligible duration refreshing remain possible. Other families and elemental combinations are not inherently blocked. Existing stabilization cannot be cleansed or modified by ordinary resistance/duration bonuses; party changes do not bypass it. Overlap uses the longest remaining restriction, not additive durations. Inherited effects and lingering phases follow individual rules. See [[World Stabilization]].
 
-### Combination Priority
+### Cleansing
 
-- Eligible physical statuses follow FIFO combination priority.
-- The first physical status to reach its enhanced state receives priority.
-- Other eligible physical statuses wait for their own combination opportunities.
-- Waiting statuses retain their existing effects.
-- Party members can influence priority through the order of their collective status applications.
+Ordinary limited cleansing uses FIFO and affects both primary and secondary physical pools according to applicable scope. Fracture enhancement is removed first through FIFO, then primary once enhancement reaches zero; secondary is also affected. Loss of primary completion through cleansing discards remaining secondary. Surviving pools retain their remaining timers, properties and applicable tick schedules. Complete ordinary physical cleansing removes both pools and enhancement. Exact limited-cleanse allocation follows [[Status Cleansing]] and individual effects; no new numerical formula is established.
 
-### Group-Based Combination Limitations
+Physical combination cleansing generally uses proportional constituent reconstruction: for each contributing group and each currently retained constituent, retain 50% of its applicable stored value divided evenly over three ordinary reconstructed stacks; preserve proportional category, critical properties and attribution as applicable. Compare eligible reconstructed and independent ordinary stacks, retaining the strongest three where applicable. Apply ordinary default durations. No restoration of enhanced states or completed effects merely through reconstruction. Do not reconstruct from actual damage or historical rejected/replaced contributions. Specialized conversion, mixed-category representation and secondary interaction remain subject to audit. Full Viral cleansing is an explicit no-restoration exception. Complete entity cleansing removes restored records too. Cleansing does not trigger or remove World Stabilization.
 
-- Each group can maintain only one active combination per physical status per enemy.
-- One group can therefore maintain:
-    - One Slash combination.
-    - One Impact combination.
-    - One Puncture combination.
-- Different groups can maintain different combinations of the same physical status against the same enemy.
-- The limitation is group-based rather than globally enemy-based.
-- A global combination limit has not been established.
-- Identical combinations originating from multiple groups require individual stacking rules.
+### Individual mechanics
 
-### Example
-
-| Physical Status | Group A       | Group B             |
-| --------------- | ------------- | ------------------- |
-| Slash           | Frozen Wounds | Cauterization       |
-| Impact          | Corrosion     | Shatter             |
-| Puncture        | Short Circuit | Internal Combustion |
-
-All six different combinations could coexist against the same enemy, subject to their individual rules.
-
-### Individual Combination Mechanics
-
-The following mechanics are determined individually:
-
-- Damage calculations.
-- Scaling.
-- Maximum duration.
-- Maximum stacks.
-- Stack consumption or preservation.
-- Additional status applications.
-- Status decay or suspended decay.
-- Preservation of originating effects.
-- Transition back into ordinary or enhanced statuses.
-- Effects upon expiration.
-- Effects upon enemy death.
-- Spreading.
-- Buff eligibility.
-- Damage attribution.
-- Stability Barrier interactions.
-
-### Combination Damage Categories
-
-- Combinations preserve the original Damage Categories of their contributing damage components.
-- Physical components remain physical.
-- Magical components remain magical.
-- No additional Damage Category roll occurs solely because a combination is triggered.
-- Individual components follow their applicable DEF and damage rules.
-- Newly generated combination DMG must be defined individually.
-
-### Natural Status Synergies
-
-Natural synergies do not constitute actual status combinations.
-
-Examples:
-
-- Impact reduces DEF, improving applicable direct DMG.
-- Puncture increases corresponding incoming DMG.
-- Puncture can amplify Slash DoT.
-- Attack Speed buffs may increase the frequency of successful Poison-applying hits.
-
-These interactions can occur without reaching enhanced states or triggering group combinations.
-
----
+Each combination defines damage, scaling, critical behavior, duration, progression, consumption, preservation, conversion, additional applications, expiration, death triggers, spreading, buffs, attribution and Barrier interactions. Physical and magical components preserve categories unless explicitly converted. No extra ordinary category roll or chance roll solely for combination activation. Natural synergies (DEF reduction, Vulnerability, increased application frequency) are not actual combinations. See [[Status Combinations]].
 
 ## 19. Physical Status Overview
 
 ### Slash / Laceration
 
-- Accumulating DoT.
-- Individually calculated stack strength.
-- Independent critical rolls.
-- Provisionally ignores corresponding DEF entirely.
-- Allied party members contribute to a shared Slash pool.
-- Reaching six stacks transforms Slash into Laceration.
-- Laceration preserves all six stacks.
-- No additional standalone enhanced effect.
-- No additional enhanced stacks.
-- Enables Slash combinations.
-- Gradual FIFO decay.
-- Individual damage attribution remains preserved.
-
-See [[Slash]].
+Accumulating DoT with independently calculated offensive values and critical rolls; provisionally complete corresponding DEF penetration. Six active primary records establish Laceration without additional standalone enhanced effects or enhancement stacks. Shared tick and individual attribution persist. Secondary is effectless until eligible incorporation. Gradual FIFO decay and ordinary cleansing apply. See [[Slash]].
 
 ### Impact / Fracture
 
-- Individually calculated flat corresponding DEF reduction.
-- Stack strength depends on non-critical, pre-mitigation triggering DMG and original corresponding enemy DEF.
-- Higher triggering DMG produces stronger reduction.
-- Higher original DEF produces weaker reduction.
-- Allied party members contribute to a shared Impact pool.
-- Reaching six stacks transforms Impact into Fracture (0).
-- Fracture preserves six remembered flat reduction values.
-- Fracture immediately grants 10% physical and 10% magical DEF reduction.
-- Additional Fracture stacks replace remembered values through FIFO.
-- Each enhanced stack adds 2.5% corresponding DEF reduction.
-- Maximum of six enhanced Fracture stacks.
-- During decay, enhanced stacks lose percentage reductions while preserving flat values.
-- Fracture (0) decays directly into Impact (5).
-- No dedicated total DEF reduction cap for now.
-- Enables Impact combinations.
-
-See [[Impact]].
+Flat corresponding DEF reduction is calculated from non-critical pre-mitigation offensive DMG and original corresponding DEF: greater offense increases reduction, greater original DEF weakens otherwise identical applications. Exact formula remains undecided. Stored flat effects are distinct from the universal offensive-DMG replacement comparator. Six primary records establish Fracture (0), preserving their flat reductions and granting 10% physical and 10% magical DEF reduction. Independent enhancement records add 2.5% corresponding percentage reduction each, up to six total. Maximum derived percentage for one category is 25% (other category retains 10%). Enhancement and secondary overflow progress simultaneously after primary completion; no additional flat reduction from enhancement. Enhancement shares primary timer; enhancement-first FIFO decay/cleansing precedes primary removal. Fracture (0) → Impact (5) through decay removes default percentages and discards remaining secondary. Primary combination consumption incorporates current enhancement according to individual mechanics. No dedicated total DEF reduction cap. See [[Impact]].
 
 ### Puncture / Breach
 
-- Each stack grants 2.5% corresponding DMG vulnerability.
-- Individual stack strength is fixed.
-- Allied party members contribute to a shared Puncture pool.
-- Reaching six stacks transforms Puncture into Breach.
-- Breach preserves all six vulnerability values.
-- Maximum corresponding vulnerability from one ordinary completed pool is 15%.
-- No additional enhanced stacks.
-- Further applications replace remembered stacks through FIFO.
-- Breach increases applicable incoming attack DMG against Stability Barriers.
-- Additional barrier DMG cannot carry over into HP DMG.
-- Enables Puncture combinations.
-- Gradual FIFO decay.
-
-See [[Puncture]].
-
----
+Each active primary stack provides fixed 2.5% corresponding Vulnerability regardless of offense or critical properties; maximum 15% in one category per ordinary pool. Six primary records establish Breach, preserving Vulnerability and adding applicable Barrier-specific DMG that cannot overflow into HP. No additional enhancement progression. Strict offensive-DMG replacement can alter category distribution. Secondary provides no ordinary Vulnerability or Barrier bonus. FIFO decay or cleansing below six removes Breach. See [[Puncture]].
 
 ## 20. Elemental Status Overview
 
-Individual elemental status notes contain the detailed mechanics.
-
-The following sections provide system-level summaries.
+Individual notes govern exact formulas, thresholds, timers, completed-set behavior and exceptions. The following preserves the system-level design baseline; more recent individual decisions take precedence over older summaries.
 
 ### Fire
 
-- Six-stack threshold.
-- Allied party members contribute to a shared Fire pool.
-- Three stacks apply Burn.
-- Burn possesses its own internal timer.
-- Six stacks trigger Combustion unless a combination takes priority.
-- Ordinary Combustion consumes Fire stacks.
-- Combustion can apply Burn to affected enemies.
-- Individual Fire rules determine Burn, Combustion, duration, cleansing and combination interactions.
-
-See [[Fire]].
+Three stacks apply Burn with its own internal timer; six trigger Combustion unless a combination takes priority. Ordinary Combustion consumes Fire stacks and can apply Burn to affected enemies. See [[Fire]] for application, duration, cleansing and combination interactions.
 
 ### Ice
 
-- Six-stack threshold.
-- Allied party members contribute to a shared Ice pool.
-- Three stacks apply Slow.
-- Six stacks trigger Freeze unless a combination takes priority.
-- Freeze provides control and applicable critical vulnerability effects.
-- Its detailed duration, extensions, resistance, cleansing and combination mechanics follow the individual Ice design.
-- Shared accumulation must preserve established Freeze beneficiary rules unless explicitly revised.
-
-See [[Ice]].
+Three stacks apply Slow; six trigger Freeze unless a combination takes priority. Freeze provides control and applicable critical Vulnerability. Detailed slow distribution, resistance, duration, extension, cleansing and beneficiary rules follow [[Ice]] and individual combinations.
 
 ### Lightning
 
-- Six-stack threshold.
-- Allied party members contribute to a shared Lightning pool.
-- Three stacks trigger an interruption effect.
-- Six stacks trigger Lightning Discharge unless a combination takes priority.
-- Lightning Discharge provides a stronger interruption and applicable Attack Speed and Animation Speed buffs.
-- A completed set can remain available while a separate set accumulates.
-- Completed-set timers cannot ordinarily be extended through further applications.
-- A newly completed set replaces the previous completed set.
-- Repeated Discharge buffs do not automatically stack their strength.
-- Consuming a completed set does not inherently remove an independently granted buff.
-- Cleansing removes the completed Lightning set entirely.
-- If an independently accumulating set exists, its stack loss follows the individual Lightning cleansing rules.
-- Stability Barriers can protect against Lightning interruptions.
-
-See [[Lightning]].
+Three stacks trigger interruption; six trigger Lightning Discharge unless a combination takes priority. Discharge provides stronger interruption and applicable Attack Speed/Animation Speed buffs. Completed and independently accumulating sets can coexist; completed-set timers are not ordinarily extended by applications. Newly completed set replacement and buff behavior follow [[Lightning]] and [[Status Stacking]]; repeated buffs do not automatically stack strength. Consumption does not inherently remove independently granted buffs. Completed-set cleansing and independent accumulating losses follow individual rules. Barriers protect against applicable interruption.
 
 ### Poison
 
-#### Identity
+Progressive infection, application-triggered maximum HP DMG and death spreading; no conventional DoT. One eligible additional HP damage event per successful Poison-applying hit, regardless of stack count; no dedicated internal cooldown.
 
-- Progressive infection.
-- Continued offensive pressure.
-- Maximum HP-based application damage.
-- Death-triggered spreading.
+| Stacks | Base maximum HP DMG |
+|---:|---:|
+| 1–2 | 0% |
+| 3 | 0.125% |
+| 4 | 0.250% |
+| 5 | 0.375% |
+| 6 | 0.500% |
 
-#### Basic Progression
-
-- Six-stack threshold.
-- Allied party members contribute to a shared Poison pool.
-- Poison does not deal conventional DoT.
-- Successful Poison-applying hits trigger additional maximum HP-based DMG beginning at three stacks.
-- The additional damage triggers once per successful hit, regardless of the number of stacks applied.
-- No dedicated internal cooldown.
-
-|Stacks|Base Maximum HP DMG|
-|---|--:|
-|1–2|0%|
-|3|0.125%|
-|4|0.250%|
-|5|0.375%|
-|6|0.500%|
-
-#### Stored Damage Scaling
-
-- Individual stacks retain stored offensive Poison DMG.
-- Accumulated stored DMG increases the maximum HP DMG percentage.
-- Scaling follows diminishing returns.
-- Marginal scaling efficiency approaches zero as stored DMG increases.
-- Stored DMG does not provide an additional flat damage component.
-- Exact scaling formulas and limits remain undecided.
+Stored offensive Poison DMG increases the HP percentage through diminishing returns, not an extra flat component. Marginal efficiency approaches zero; exact formula and limits undecided.
 
 **Additional Poison DMG = Target Maximum HP × Effective Poison HP DMG Percentage**
 
-#### Poisonous Strikes
+Poisonous Strikes activates at six unless a combination takes priority; fixed five seconds, not extended through ordinary attacks or applications. References the active completed set only. Contributors qualify, uninvolved members do not automatically benefit. Separate accumulating set and timer may coexist. Completed-set replacement follows [[Poison]] and applicable [[Status Stacking]] rules, rather than assuming ordinary individual replacement governs all completed sets. Expiration removes the completed set independently. Poisonous Strikes' individually documented cleansing exception reduces the completed set to three through FIFO; integration with independent accumulation remains unresolved and must be reconciled with provisional indivisible completed-set cleansing.
 
-- Activates at six stacks unless a combination takes priority.
-- Fixed five-second duration.
-- Cannot be extended through ordinary attacks or further Poison applications.
-- References only the active completed set's stored DMG.
-- Every contributing player becomes eligible.
-- Non-contributing party members do not automatically receive its benefit.
-- An independently accumulating second set can coexist.
-- The two sets possess independent timers.
-- The newest completed set replaces the previous set regardless of relative strength.
-- Replacement starts a fresh five-second duration.
-
-#### Expiration & Cleansing
-
-- Natural expiration removes the entire completed six-stack set.
-- Independently accumulating stacks remain unaffected by the completed set's natural expiration.
-- Cleansing Poisonous Strikes reduces the completed set to three stacks through FIFO.
-- The oldest three completed stacks are removed.
-- Surviving stacks preserve their stored properties and contributor information.
-- Integration of surviving cleansed stacks with an existing accumulating set remains undecided.
-
-#### Spreading
-
-- Occurs exclusively upon enemy death while an eligible completed Poison effect is active.
-- Targets a maximum of three closest eligible enemies within a defined radius.
-- Each receiving enemy obtains three guaranteed Poison stacks.
-- Enemies already possessing six relevant Poison stacks are skipped.
-- Spread stacks receive a fresh full duration.
-- Spreading bypasses Status Chance Resistance.
-- Spread applications follow ordinary threshold and overflow resolution.
-- Each receiving enemy inherits half of the completed set's total stored Poison DMG.
-- Each spread stack inherits one-sixth of the completed set's stored Poison DMG.
-- Proportional contributor attribution is preserved.
-- Spread contributors can qualify for Poisonous Strikes.
-- Each independent party resolves its spreading separately.
-- Receiving enemies calculate maximum HP DMG using their own maximum HP.
-- Individual combinations may modify the spreading radius and other explicitly defined properties.
-
-#### Critical Damage & Barriers
-
-- Maximum HP-based Poison DMG can provisionally be multiplied by Critical DMG.
-- Maximum HP-based Poison DMG is affected by corresponding DEF.
-- Applicable Poison DMG Resistance remains effective.
-- Stability Barriers protect against Poison's maximum HP DMG.
-- Shielded enemies remain eligible for spreading.
-
-See [[Poison]].
-
----
+Death spreading: maximum three closest eligible enemies within a radius still to be determined; three guaranteed stacks per recipient; skip enemies already possessing six relevant stacks under individual eligibility rules. Fresh duration; bypass chance resistance. Each recipient inherits half the completed set's stored Poison DMG, each spread stack one-sixth of total. Preserve proportional attribution; contributors can qualify for Poisonous Strikes. Independent ordinary contexts resolve separately. Use receiving enemy HP, DEF, resistance and barriers. Shielded recipients remain eligible. Viral Wounds instead references its one shared currently incorporated six-stack Poison set, without duplication per Viral Stack. See [[Poison]], [[Status Spreading]], [[Viral Wounds]].
 
 ## 21. Status Combination Overview
 
-### Elemental Combinations
-
-| Statuses           | Combination            |
-| ------------------ | ---------------------- |
-| Fire + Ice         | [[Cold Combustion]]    |
-| Fire + Lightning   | [[Arc Combustion]]     |
-| Fire + Poison      | [[Toxic Combustion]]   |
-| Ice + Lightning    | [[Shattering Voltage]] |
-| Ice + Poison       | [[Venomous Stasis]]    |
-| Lightning + Poison | [[Synaptic Overload]]  |
-
-### Slash Combinations
-
-|Element|Combination|
+| Elemental pair | Combination |
 |---|---|
-|Fire|[[Cauterization]]|
-|Ice|[[Frozen Wounds]]|
-[[Shatter]]Conductive Wounds]]|
-|Poison|[[Viral Wounds]]|
+| Fire + Ice | [[Cold Combustion]] |
+| Fire + Lightning | [[Arc Combustion]] |
+| Fire + Poison | [[Toxic Combustion]] |
+| Ice + Lightning | [[Shattering Voltage]] |
+| Ice + Poison | [[Venomous Stasis]] |
+| Lightning + Poison | [[Synaptic Overload]] |
 
-### Proposed Impact Combinations
+| Physical family | Fire | Ice | Lightning | Poison |
+|---|---|---|---|---|
+| Slash | [[Cauterization]] | [[Frozen Wounds]] | [[Conductive Wounds]] | [[Viral Wounds]] |
+| Impact | [[Thermal Fracture]] | [[Shatter]] | [[Disruption]] | [[Corrosion]] |
+| Puncture | [[Internal Combustion]] | [[Frost Penetration]] | [[Short Circuit]] | [[Toxic Infiltration]] |
 
-|Element|Combination|Proposed Effect|
-|---|---|---|
-|Fire|[[Thermal Fracture]]|Heat weakens damaged defensive structures, amplifying flat DEF reduction.|
-|Ice|[[Shatter]]|Brittle defensive structures break upon receiving powerful hits, increasing percentage-based DEF reduction.|
-|Lightning|[[Disruption]]|Interferes with stabilization, slowing defensive restoration and status decay.|
-|Poison|[[Corrosion]]|Gradually increases physical and magical DEF reduction throughout its duration.|
+Slash combinations manipulate wounds and DoT; Impact combinations defensive structures; Puncture combinations openings, Vulnerability and barriers. Poison combinations preserve infection/spreading identity rather than relying on superseded conventional Poison DoT. Individual notes, not older proposed effect summaries, govern actual mechanics.
 
-### Proposed Puncture Combinations
+### Revised Slash combination framework
 
-|Element|Combination|Proposed Effect|
-|---|---|---|
-|Fire|[[Internal Combustion]]|Fire penetrates existing openings, causing additional bursts of internal DMG when attacked.|
-|Ice|[[Frost Penetration]]|Cold penetrates the entity, reducing attack and movement speed.|
-|Lightning|[[Short Circuit]]|Enhances Stability Barrier destruction through additional electrical DMG.|
-|Poison|[[Toxic Infiltration]]|Poison penetrates defensive layers, progressively increasing incoming DMG vulnerability.|
-
-All proposed Impact and Puncture combinations require individual development.
-
-Names and effects are not finalized.
-
-### Combination Design Philosophy
-
-- Slash combinations primarily manipulate wounds and DoT.
-- Impact combinations primarily manipulate defensive structures and DEF.
-- Puncture combinations primarily exploit openings, DMG vulnerability and Stability Barriers.
-- Poison combinations should preserve Poison's infection and spreading identity.
-
-### Poison Combination Revision
-
-The following combinations require review following the redesign of Poison:
-
-- [[Venomous Stasis]]
-- [[Synaptic Overload]]
-- [[Viral Wounds]]
-- [[Corrosion]]
-- [[Toxic Infiltration]]
-
-Previous mechanics relying on conventional Poison DoT are no longer automatically valid.
-
-Poison combinations should ordinarily spread base Poison stacks rather than directly duplicating the entire combination.
-
-Individual combinations determine their exact spreading properties.
-
-### Party-Shared Combination Revision
-
-All existing combinations must be reviewed for:
-
-- Shared stack accumulation.
-- Contributor eligibility.
-- Contributor-specific damage properties.
-- Combination damage attribution.
-- Completed-set consumption.
-- Buff ownership.
-- Party membership changes.
-
----
+- Cauterization: shared condition with retained Fire/Slash values, initial burst and Base Status Chance bonus; constituent improvements follow its note, not automatic repeated burst or refresh.
+- Frozen Wounds: Frozen Phase and enhanced DoT phase; transition is not natural expiration of the whole condition.
+- Conductive Wounds: preserved Laceration and electrical propagation; additional Propagation Chance scaling references Slash, not Lightning Charge; exact chain rules are individual.
+- Viral Wounds: one shared six-Slash and six-Poison incorporated set; up to four Viral Stacks provisionally, each +12.5% applicable HP DMG Vulnerability (50% total). Five-second shared attached timer; detached stacks expire independently. One attached stack per eligible group/solo identity; group dissolution or solo joining a party detaches irreversibly. Successful activations consume completed Slash/Poison sets and retain strongest individual incorporated values. Initial activation, new attached stacks and eligible detached replacement are progression; refresh, own attached strength improvement and shared constituent improvement without a new stack are maintenance. Strict strength required for detached replacement; weakest overall must be detached, ties prefer detached then FIFO. All detached with failed replacement is ineligible; no consumption. No combination-specific cooldown. Partial FIFO Viral cleansing removes stack Vulnerability and registration but preserves shared sets; full cleansing removes everything without constituent restoration. See [[Viral Wounds]] for full eligibility, attribution, duration and Barrier rules.
 
 ## 22. Frozen Wounds & Freeze Interaction
 
-- [[Frozen Wounds]] replaces the ordinary Freeze critical vulnerability bonus.
-- Ordinary Freeze and Frozen Wounds are mutually exclusive as critical vulnerability effects.
-- Their Critical Chance bonuses do not stack.
-- Their Critical DMG bonuses do not stack.
-- Frozen Wounds provides its own critical vulnerability bonus.
-- Applicable Freeze mechanics are preserved.
-- Exact bonus values remain undecided.
-
-The individual combination and Ice notes determine further interactions.
-
----
+Frozen Wounds' own applicable critical Vulnerability replaces ordinary Freeze critical bonus rather than stacking Critical Chance or Critical DMG bonuses. Its associated Freeze and phase behavior follow [[Frozen Wounds]] and [[Ice]]; unrelated effects do not automatically maintain its Frozen Phase. Individual values and remaining numerical balancing follow the current notes. Natural expiration of the enhanced DoT phase, not the phase transition, establishes its applicable enemy-wide Slash Stabilization.
 
 ## 23. Status Visibility & Combat Display
 
-### Solo
+Solo players see their own ordinary accumulation and relevant effects; party members see shared counts, thresholds and eligible opportunities. Outside parties, show relevant status visuals and payoff effects rather than every independent ordinary stack count. Enemy-wide combinations and stabilization are shared conditions visible as appropriate to all affected combatants. Distinguish primary active progression and secondary preparation without implying secondary stacks deal ordinary effects. Laceration and Breach are single enhanced effects; Fracture displays enhancement count (0–6), not six underlying flat records. Puncture uses grayish PH and pinkish MA stack representation. Stored offensive values remain hidden where established; Viral improvements communicate through a brief glow or similar feedback, with attached/detached timers and total stacks distinguishable as appropriate.
 
-- Players see their own status stacks and status effects.
-- Completed and enhanced statuses are clearly highlighted.
-- Independently accumulating and completed sets should be distinguishable.
-
-### Party
-
-- Players see the shared stack count of their party's relevant pools.
-- Allied contributions are reflected in the shared stack progression.
-- Completed and enhanced statuses are highlighted for eligible party members.
-- Players can recognize potential combination opportunities.
-- Contributor-specific eligibility should be communicated where relevant.
-
-The exact representation of individual stack contributions within shared pools remains undecided.
-
-### Outside the Party
-
-- Players see status visuals and applicable payoff effects.
-- Non-allied individual or party stack counts are not ordinarily displayed.
-- Different parties retain independent status effects.
-- Certain allied interactions may involve [[Wave Projection]].
-
-See [[Multiplayer]] and [[Companions]].
-
-### Physical Status Representation
-
-- Laceration and Breach are displayed as single enhanced statuses.
-- Fracture displays its current enhanced stack count.
-- Remembered flat Impact values do not count as displayed Fracture stacks.
-- Puncture uses grayish colors for physical stacks and pinkish colors for magical stacks.
-- Exact visual representation of individual Damage Categories across all statuses remains undecided.
-
-### Elemental Status Representation
-
-Individual elemental statuses require distinguishable visuals for:
-
-- Ordinary accumulating stacks.
-- Completed sets.
-- Active payoff effects.
-- Combination availability.
-- Separate accumulating sets where applicable.
-
-### Poison Representation
-
-Poison visuals should communicate:
-
-- Current Poison stack progression.
-- Active Poisonous Strikes.
-- Separate accumulating stacks.
-- Contributor-specific eligibility.
-- Infection spreading to nearby enemies.
-- Relevant independent party effects.
-
-Exact visuals remain undecided.
-
-### General Combat DMG Display Settings
-
-- Physical and magical components are calculated independently.
-- By default, corresponding simultaneous physical and magical DMG components are displayed as one combined DMG number.
-- Players can toggle separate physical and magical DMG numbers.
-- The option is always accessible in the settings.
-- Players are introduced to this option when Damage Categories are explained during gameplay.
-- Accumulated Slash DoT DMG does not highlight individual critical contributions.
-
----
+Elemental UI should distinguish accumulating/completed sets, active payoffs, contributor-specific buffs, Poison spread and independent timers. Exact presentation remains open. PH/MA damage components calculate independently; default display combines corresponding simultaneous components into one number, with a persistent settings option to show separate PH/MA numbers, introduced during gameplay. Aggregated Slash DoT does not highlight each individual critical contribution. See [[Status Visuals]], [[Multiplayer]], [[Wave Projection]].
 
 ## 24. Experimental Arcade — Recursive Slash
 
-A future Experimental Arcade test body allows experimentation with recursive status applications.
-
-### Concept
-
-- An experimental version of Slash can apply additional Slash stacks through its own damage ticks.
-- The experiment can be activated through a dedicated button.
-
-### Testing Properties
-
-- Predetermined damage values.
-- Predetermined Status Chance.
-- Predictable initial conditions.
-- Observation of recursive stack generation.
-- FIFO stack replacement.
-- Shared duration refreshing.
-- Shared damage tick timing.
-
-This is an explicit experimental exception to the universal rule preventing ordinary status DMG from applying additional statuses.
-
-It is not intended to become a default gameplay mechanic.
-
----
+A future experimental test body may explicitly enable recursive Slash applications from its own ticks through a dedicated button, using predetermined damage, chance and initial conditions. Observe recursion, shared tick timing, duration refreshing and stack routing/replacement. Use current universal strength rules unless the experiment explicitly defines a legacy FIFO comparison variant. This is not a default gameplay mechanic.
 
 ## 25. Remaining Design & Implementation Questions
 
-### Status Chance
+### Status Chance and Resistance
 
-- Finalize FC% distribution.
-- Finalize calculation order between BC% and FC%.
-- Determine how multiple BC% and FC% modifiers stack.
-- Determine whether bonuses can grant Status Chance to Damage Types with zero base Status Chance.
+- FC distribution, BC/FC order and modifier stacking; zero-base chance behavior.
+- Minimum effective chance, maximum resistance, Vulnerability source stacking, negative resistance and player access.
+- Individual DMG resistance formulas and limits.
 
-### Status Resistance
+### Damage and Barriers
 
-- Minimum effective Status Chance.
-- Maximum Status Chance Resistance.
-- Stacking of multiple Status Chance Vulnerability sources.
-- Final implementation of innate negative resistance.
-- Player access to Status Chance Resistance.
-- Individual status DMG Resistance formulas and limitations.
+- Individual coefficients, Impact flat reduction and negative DEF formulas, General Defense interaction, final Slash penetration, elemental critical behavior, guaranteed stack critical properties, rounding/minimum damage.
+- Player damage/enemy HP ranges, total DEF reduction and Vulnerability balancing.
+- Exact Breach Barrier bonus, attribution and independent Barrier DEF; interruption cost testing; HP-based damage and Viral overflow order.
 
-### Damage Calculation
+### Stack, Duration and Cleansing Integration
 
-- Individual status damage coefficients.
-- Exact Impact flat DEF reduction formula.
-- Exact negative DEF calculation.
-- Interaction with General Defense.
-- Final Slash DEF penetration after playtesting.
-- Remaining elemental critical application behavior.
-- Critical properties of guaranteed damaging stacks without originating DMG.
-- Damage rounding and minimum damage.
-- Potential limitations on accumulated DEF reduction and DMG vulnerability.
-- Representative player DMG and enemy HP ranges throughout progression.
+- Numerical base durations, decay and tick intervals, duration/frequency modifiers and specialized same-hit threshold sequences.
+- Exact limited-cleansing allocation across primary/secondary pools and specialized reconstruction/secondary interactions.
+- Proportional category, critical and attribution representation in reconstructed records; specialized Fire Heat, Ice and Lightning threshold handling; avoid unintended extra payoffs.
+- Exceptional ownership merges, companion attribution, party transition edge cases and simultaneous ordinary application sequencing beyond finalized combination ties.
 
-### Stack & Timer Resolution
+### Elemental and Poison Audit
 
-- Ordering of genuinely simultaneous applications.
-- Resolution of full-stack thresholds when multiple stacks are applied through one hit.
-- Whether individual threshold-triggered damage references pre-application or post-application values.
-- Interaction between incomplete sets, completed sets and individual effect timers.
-- Status Duration modifiers.
-- Potential tick-frequency modifiers for applicable statuses.
-- Cleansing interactions beyond established individual status rules.
+- Review Fire/Ice/Lightning shared accumulation, individual cleansing and buff eligibility; numerical balancing.
+- Poison stored offense formula, diminishing returns, starting efficiency and maximum percentages, milestone scaling, propagation radius and recipient eligibility with multiple sets.
+- Threshold hit pre/post values, triggering stack contribution to its own HP damage, guaranteed non-hit damage, critical roll behavior, spread category representation, damage attribution, new contributors during active Poisonous Strikes, cleansed/accumulating pool integration and remaining duration; elite/boss testing.
 
-### Party-Shared Status Pools
+### Combinations and Multiplayer
 
-- What happens to personal pools when a player joins a party?
-- What happens to existing contributions when a player leaves a party?
-- What happens to shared pools when a party disbands?
-- Can former members retain attribution for previously contributed damage?
-- How are existing personal pools integrated when several players form a party?
-- How do companion applications contribute?
-- How are simultaneous applications from several party members ordered?
-- How are party-specific pools represented in the interface?
-- How do active effects behave when party membership changes?
+- Review remaining individual combination duration, scaling, retention, critical, spreading, ownership, lingering and stabilization timing under the revised universal framework.
+- Reconcile old Impact/Puncture and elemental combination notes with current shared physical rules, preserving intentional individual exceptions.
+- Review participation and loot weighting, personal buff eligibility, specialized status interactions, exceptional party transitions and UI.
+- Viral: preserved Poisonous Strikes interaction, ordinary/incorporated Laceration tick timing, additive Vulnerability ordering and same-activation amplification; Barrier overflow; PvP/boss balancing.
+- Universal priority, primary-first routing, secondary eligibility, exact-tie random selection and independent Fracture enhancement are finalized, not open design questions.
 
-### Multiplayer
+### Otherworldly and Visuals
 
-- Aggregation of DEF reduction and DMG vulnerability from independent pools.
-- Companion status ownership.
-- Persistence after disconnecting or leaving the map.
-- Status damage contribution toward kill credit, experience and loot eligibility.
-- Combination ownership when groups change.
-- Damage attribution for combinations involving several contributors.
-- Whether one group member can independently supply both combination components while belonging to a group.
-- Whether combinations require distinct contributing party members.
-
-### Elemental Status Consistency Review
-
-- Update Fire ownership and completed-set interactions for shared stacking.
-- Update Ice ownership and Freeze extension behavior for shared stacking.
-- Update Lightning ownership and buff interactions for shared stacking.
-- Verify individual elemental cleansing rules under shared ownership.
-- Verify existing buff eligibility rules where the initiating set contains multiple contributors.
-- Resolve remaining elemental numerical balancing questions.
-
-### Poison
-
-- Exact stored Poison DMG calculation.
-- Exact diminishing-return scaling formula.
-- Initial scaling efficiency.
-- Maximum attainable HP DMG percentages.
-- Whether separate milestone scaling curves are required.
-- Spreading radius.
-- Whether threshold-crossing hits use pre-application or post-application stack values.
-- Whether the triggering hit's stored DMG contributes to its own additional Poison DMG.
-- Whether guaranteed non-hit applications independently trigger additional HP DMG.
-- Exact critical roll behavior.
-- Physical and magical Damage Category distribution within spread stacks.
-- Exact attribution of application-triggered HP DMG.
-- Eligibility of newly contributing players during an existing Poisonous Strikes effect.
-- Integration of surviving cleansed stacks with an independently accumulating set.
-- Duration of surviving stacks after cleansing.
-- Cleansing behavior for incomplete Poison sets.
-- Target eligibility when an enemy possesses both a completed and accumulating Poison set.
-- Numerical testing against elites and bosses.
-
-See [[Poison]].
-
-### Status Combinations
-
-- Exact simultaneous activation priority.
-- Resolution of multiple eligible combinations without consuming the same completed set twice.
-- Identical combinations originating from different groups.
-- Whether active combinations can be overridden.
-- Whether upcoming combinations can be prepared while another combination is active.
-- How combination priority interacts with statuses already participating in combinations.
-- Whether a global combination limit becomes necessary.
-- Individual combination durations, scaling, damage calculations and stack retention.
-- Finalize the eight proposed Impact and Puncture combinations.
-- Review all Poison combinations following the removal of conventional Poison DoT.
-- Establish individual combination spreading mechanics.
-- Revise combination attribution for party-shared pools.
-
-### Stability Barriers
-
-- Remaining individual status barrier interactions.
-- Exact Breach barrier DMG bonus.
-- Further balancing of barrier interruption costs.
-- Combination-specific barrier effects.
-- Testing of maximum HP-based damage against Stability Barriers.
-
-The general barrier mechanics are documented in [[Stability Barrier System]].
-
-### Otherworldly Statuses
-
-- Determine which universal rules apply to Instability and Coptering.
-- Establish individual exceptions where necessary.
-- Determine whether any Otherworldly statuses use shared pools.
-
-### Visual Representation
-
-- Final physical and magical stack indicators.
-- Shared party stack indicators.
-- Enhanced status visuals.
-- Critical stack indicators where appropriate.
-- Completed and accumulating set indicators.
-- Contributor-specific buff eligibility.
-- Display of simultaneous ticks from multiple contributors.
-- Display of individual and combined Status Chances.
-- Visibility of enemy resistances.
-- Poison spreading visuals.
-- Visual representation of combinations originating from different groups.
-
----
+- Establish individual Instability/Coptering compatibility and ownership.
+- Final category and pool indicators, completed/accumulating effects, critical feedback, contributor eligibility, simultaneous damage display, resistance/chance visibility, propagation and enemy-wide condition feedback.
 
 ## 26. Superseded System Mechanics
 
-The following previous system rules are no longer valid.
+The following previous descriptions no longer govern the system:
 
-### Individual Status Pools Within Parties
+- Exclusively player-specific fundamental pools inside parties; combinations requiring multiplayer or distinct contributors.
+- Automatic FIFO ordinary replacement; intrinsic effect strength before offensive DMG; equal-strength incoming replacement of individual retained stacks.
+- One active physical pool without overflow; secondary granting ordinary effects; secondary-first consumption; unconditional secondary discard on primary combination consumption; refreshing secondary while rebuilding incomplete primary.
+- Fracture enhancement replacing unenhanced primary records, requiring stronger primary replacement to progress, or delaying secondary until Fracture (6).
+- Shorter applications shortening timers; resetting completion timestamps through refresh/replacement.
+- Deterministic stored-DMG/internal-order combination ties; physical priority over elemental by family alone; ordinary payoff taking precedence over eligible higher-tier combinations.
+- Multiple active physical combinations of the same family per enemy; exclusive package ownership transfer and blanket once-per-party participation; automatic cross-party refreshing of fixed-duration combinations.
+- Personal/party-wide World Stabilization and physical application restrictions based on party transitions.
+- FIFO constituent reconstruction and restoration exclusively to the current owning group; universal restoration of Viral Wounds constituents.
+- Equal division of all combination damage regardless of retained contributor values; triggering-hit Puncture universally affecting only later damage.
 
-Previous:
+### Previous Poison mechanics removed
 
-- Every player maintained exclusively independent fundamental status pools.
-- Party members could not collectively reach a six-stack threshold.
-- Ordinary applications could not refresh or replace another party member's stacks.
+Conventional Poison DoT; three-stack DoT totaling 5% max HP; six-stack DoT totaling 15%; initiator-only 1% max HP attack bonus; automatic 0.5% bonus for non-contributors; attack-based Poisonous Strikes extension and diminishing extension sequence; spreading immediately at six stacks; unlimited spread targets; additive flat stored Poison damage; fixed stored multipliers 0.00005 and 0.0001. Current Poison uses application-triggered HP damage, diminishing scaling, fixed completed-set duration, independent accumulation, contributor-specific buffs and death-exclusive proportional spreading.
 
-Current:
-
-- Allied party members contribute to shared fundamental status pools.
-- Shared pools collectively reach stack thresholds.
-- Eligible allied applications can refresh or replace stacks within the same ordinary pool.
-- Individual damage properties and contribution attribution remain preserved.
-- Independent parties and solo players retain separate pools.
-
-### Previous Poison Mechanics
-
-Removed:
-
-- Conventional Poison DoT.
-- Three-stack DoT totaling 5% maximum HP.
-- Six-stack DoT totaling 15% maximum HP.
-- Initiator-exclusive 1% maximum HP DMG through ordinary attacks.
-- Automatic 0.5% maximum HP DMG bonus for non-contributing party members.
-- Poisonous Strikes duration extensions through ordinary attacks.
-- Diminishing duration-extension sequence.
-- Spreading immediately upon reaching six stacks.
-- Unlimited spreading targets.
-- Additive flat DMG from stored Poison DMG.
-- Fixed stored DMG multipliers of 0.00005 and 0.0001.
-
-Current:
-
-- Application-triggered maximum HP-based DMG.
-- Progressive three-to-six-stack damage percentages.
-- Stored DMG increases the maximum HP DMG percentage through diminishing returns.
-- Contributor-specific Poisonous Strikes eligibility.
-- Fixed five-second completed-set duration.
-- Independent accumulating and completed sets.
-- Death-exclusive spreading.
-- Three guaranteed spreading stacks per eligible target.
-- Maximum of three closest eligible targets.
-- Proportional spreading strength and contributor attribution.
-
-See [[Poison]].
-
----
+Older conflicting text in other notes is not an intentional exception unless explicitly confirmed. See [[Status Consolidation]].
 
 ## 27. Design Status
 
-### Mechanically Established — Universal System
+### Mechanically established — Universal system
 
-- Damage Categories and Damage Types.
-- Individual Status Chance rolls.
-- Status Chance above 100%.
-- Physical and magical stack categorization.
-- Party-shared fundamental status pools.
-- Independent pools between non-allied players and parties.
-- Individual stored stack properties.
-- Individual contributor attribution.
-- Six-stack progression.
-- FIFO replacement.
-- Shared ordinary expiration timers.
-- Gradual physical status decay.
-- Guaranteed direct applications.
-- Status Chance Resistance and Vulnerability.
-- Status DMG Resistance as a separate mechanic.
-- Group-exclusive status combinations.
-- Group-based physical combination limitations.
-- FIFO physical combination priority.
-- General combat DMG display settings.
-- Status-specific exceptions to ordinary universal mechanics.
+- Damage Categories/Types, independent chance rolls and above-100% progression.
+- Party-shared fundamental pools and independent solo/party contexts, fixed individual offensive records and attribution.
+- Six-stack thresholds, strict stored offensive-DMG individual comparison, FIFO natural decay/limited cleansing.
+- Primary/secondary accumulation, independent timers, overflow, completion timestamps, primary consumption exception and independent Fracture enhancement.
+- Solo/party combination eligibility, three-tier priority, FIFO partner completion and random exact ties, sequential reevaluation.
+- Enemy-wide physical family limits and World Stabilization; proportional reconstruction and Viral exceptions.
+- Guaranteed applications, separate resistance and Vulnerability mechanics, general combat damage display.
 
-### Individual Physical Statuses
+The 26-question secondary accumulation, Fracture compatibility and universal priority review is finalized. Detailed numerical balancing and cross-system implementation remain separate.
 
-|Status|Design Status|
+| Status | Design status |
 |---|---|
-|[[Slash]]|Core mechanics established.|
-|[[Impact]]|Core mechanics established.|
-|[[Puncture]]|Core mechanics established.|
+| [[Slash]] | Core established; balancing and integration remain |
+| [[Impact]] | Core and separate enhancement progression established |
+| [[Puncture]] | Core established; Barrier bonus balancing remains |
+| [[Fire]] | Individual design documented; consistency audit remains |
+| [[Ice]] | Individual design documented; consistency audit remains |
+| [[Lightning]] | Individual design documented; consistency audit remains |
+| [[Poison]] | Redesign established; numerical and edge-case audit remains |
 
-Remaining questions primarily concern numerical balancing, party-shared consistency, visual representation, Stability Barriers and individual combinations.
-
-### Individual Elemental Statuses
-
-|Status|Design Status|
-|---|---|
-|[[Fire]]|Individual design documented; shared-pool consistency review required.|
-|[[Ice]]|Individual design documented; shared-pool consistency review required.|
-|[[Lightning]]|Individual design documented; shared-pool consistency review required.|
-|[[Poison]]|Core redesign established; numerical balancing and edge cases remain.|
-
-### Stability Barriers
-
-- General system documented in [[Stability Barrier System]].
-- Individual status and combination interactions require continued review.
-- Numerical balancing remains necessary.
-
-### Further Development
-
-- Apply party-shared ownership consistently across individual status notes.
-- Resolve party membership and ownership edge cases.
-- Finalize individual status combinations.
-- Reconsider existing Poison combinations.
-- Review weapon damage compositions and applicable statuses.
-- Establish final numerical balancing through testing.
-- Develop status visuals and combat feedback.
-- Implement status systems and test multiplayer interactions.
+Individual combinations continue to be reviewed and reconciled; do not infer that every combination is fully implemented or balanced. Stability Barriers, ownership transitions, weapon integrations, visual design and multiplayer implementation/testing remain development tasks.
 
 ---
 
 ## Related Notes
+
+### Core Mechanics
+
+- [[Status Application]]
+- [[Status Stacking]]
+- [[Status Duration]]
+- [[Status Damage]]
+- [[Status Ownership]]
+- [[Status Resistance]]
+- [[Status Combinations]]
+- [[Status Cleansing]]
+- [[Status Spreading]]
+- [[World Stabilization]]
+- [[Status Consolidation]]
+- [[Status Balancing]]
+- [[Status Visuals]]
 
 ### Combat Systems
 
@@ -1791,22 +480,17 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Status Infusion]]
 - [[Stability Barrier System]]
 - [[Stability Barrier]]
+- [[Targeting and Aggro]]
 
-### Physical Statuses
+### Fundamental and Otherworldly Statuses
 
 - [[Slash]]
 - [[Impact]]
 - [[Puncture]]
-
-### Elemental Statuses
-
 - [[Fire]]
 - [[Ice]]
 - [[Lightning]]
 - [[Poison]]
-
-### Otherworldly Statuses
-
 - [[Instability]]
 - [[Coptering]]
 
@@ -1817,7 +501,9 @@ Remaining questions primarily concern numerical balancing, party-shared consiste
 - [[Participation and Loot]]
 - [[Companions]]
 
-### Status Combina[[Shatter]]ol Combustion]]
+### Status Combinations
+
+- [[Cold Combustion]]
 - [[Arc Combustion]]
 - [[Toxic Combustion]]
 - [[Shattering Voltage]]

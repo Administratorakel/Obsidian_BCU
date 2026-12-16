@@ -2,103 +2,62 @@
 
 ## Overview
 
-World Stabilization represents the world's attempt to stabilize an entity following the disruption caused by physical status combinations.
-
-It temporarily restricts the activation of further physical combinations originating from the corresponding fundamental physical status.
-
-Party-wide World Stabilization does not ordinarily prevent fundamental status accumulation or enhanced physical status progression.
-
-Personal World Stabilization can prevent corresponding physical status applications when a restricted player joins an otherwise unrestricted party.
+World Stabilization represents the world's attempt to stabilize an entity following the disruption caused by physical status combinations. It temporarily restricts activation of further physical combinations originating from the corresponding fundamental physical status.
 
 ### Core Principles
 
-- World Stabilization originates from physical combinations.
-- World Stabilization is ownership-specific.
-- Slash, Impact and Puncture possess independent stabilization restrictions.
-- Natural physical combination expiration triggers World Stabilization.
-- Cleansing does not trigger World Stabilization.
-- Combination replacement does not trigger World Stabilization.
-- Existing World Stabilization cannot be cleansed.
-- World Stabilization is unaffected by ordinary resistance and duration modifiers.
-- Ordinary status accumulation remains possible during party-wide World Stabilization.
-- Personal World Stabilization cannot be bypassed through party membership changes.
-- Individual combinations determine their applicable stabilization duration and timing.
+- World Stabilization is enemy-wide, independent of player, party or contribution ownership.
+- Slash, Impact and Puncture maintain independent stabilization classifications against each enemy.
+- Natural physical combination expiration or an explicitly established individual trigger establishes stabilization.
+- Cleansing, constituent improvement and ordinary physical status decay do not establish stabilization.
+- Existing stabilization cannot be cleansed and is unaffected by ordinary resistance or duration modifiers.
+- Ordinary primary and secondary accumulation, enhanced physical effects and Fracture enhancement remain available during stabilization, subject to their ordinary rules.
+- Prepared sets are not consumed merely because activation is blocked.
+- Immediately reevaluate prepared combinations when applicable stabilization or an active combination restriction ends.
+- Individual combinations define stabilization duration and timing. The provisional default remains five seconds.
+- The former personal and party-wide physical stabilization framework is superseded.
 
-See [[Status Combinations]], [[Status Ownership]] and [[Status Duration]].
+See [[Status Combinations]], [[Status Ownership]], [[Status Stacking]] and [[Status Duration]].
 
 ---
 
 ## 1. Purpose
 
-World Stabilization serves both a gameplay and narrative purpose.
-
 ### Gameplay Purpose
 
-- Prevents uninterrupted activation of physical combinations originating from the same physical status.
-- Introduces temporary recovery periods between powerful combination effects.
-- Allows players to prepare subsequent combinations during party-wide stabilization.
-- Encourages combining different physical and elemental statuses.
-- Prevents party membership changes from bypassing combination restrictions.
-- Preserves the combat capabilities of unrestricted party members.
+- Prevent uninterrupted activation of combinations from the same physical family against one enemy.
+- Provide temporary recovery periods between powerful combination effects while allowing preparation of subsequent combinations.
+- Encourage different physical and elemental combinations without permitting independent parties to bypass the same-family recovery period.
+- Preserve ordinary combat, physical status accumulation and existing eligible effects during stabilization.
 
 ### Narrative Purpose
 
-Physical combinations temporarily disrupt the affected entity through the interaction of enhanced physical and elemental statuses.
-
-Following natural combination expiration, the world requires time to stabilize the corresponding disruption.
-
-World Stabilization represents this process rather than an ordinary debuff applied by an attacking player.
+Physical combinations temporarily disrupt the affected entity through the interaction of physical and elemental statuses. Following the relevant natural expiration or other individually established trigger, the world requires time to stabilize that disruption. World Stabilization is a restriction imposed by the world, not an ordinary debuff applied by a player.
 
 ---
 
 ## 2. World Stabilization Classifications
 
-Each fundamental physical status possesses an independent World Stabilization classification.
-
-| Classification | Restricted Combinations |
+| Classification | Restricted Combination Family |
 |---|---|
 | Slash Stabilization | Slash-based combinations |
 | Impact Stabilization | Impact-based combinations |
 | Puncture Stabilization | Puncture-based combinations |
 
-### General Rules
-
-- Each classification maintains its own duration.
-- Different stabilization classifications can coexist.
-- One stabilization classification does not inherently restrict another.
-- Elemental combinations do not occupy these classifications.
-- Each classification is evaluated against the corresponding enemy and ownership context.
+Each classification maintains its own duration against the affected enemy. Different classifications may coexist and expire independently. One classification does not inherently restrict another. Elemental combinations do not occupy these physical family classifications.
 
 ---
 
 ## 3. Slash Stabilization
 
-Slash Stabilization temporarily prevents the affected ownership context from activating Slash-based combinations against the corresponding enemy.
-
-### Restricted Combinations
+Restricts every player and group from activating Slash combinations against the affected enemy:
 
 - [[Cauterization]]
 - [[Frozen Wounds]]
 - [[Conductive Wounds]]
 - [[Viral Wounds]]
 
-### Permitted Progression
-
-Party-wide Slash Stabilization does not ordinarily prevent:
-
-- Ordinary Slash applications.
-- Ordinary Slash DoT.
-- Laceration completion.
-- Ordinary elemental status applications.
-- Eligible Impact combinations.
-- Eligible Puncture combinations.
-- Eligible elemental combinations.
-
-### Personal Restriction
-
-A player carrying personal Slash Stabilization into an unrestricted party cannot apply Slash stacks against the corresponding enemy until their personal restriction expires.
-
-Direct Slash DMG remains unaffected.
+Ordinary Slash applications, active primary Slash DoT, Laceration completion, secondary Slash accumulation, eligible replacement and duration refreshing remain possible. Secondary stacks do not independently deal DoT. Direct Slash DMG and ordinary elemental applications remain available. Eligible Impact, Puncture and elemental combinations are not inherently restricted.
 
 See [[Slash]].
 
@@ -106,33 +65,14 @@ See [[Slash]].
 
 ## 4. Impact Stabilization
 
-Impact Stabilization temporarily prevents the affected ownership context from activating Impact-based combinations against the corresponding enemy.
-
-### Restricted Combinations
+Restricts every player and group from activating Impact combinations against the affected enemy:
 
 - [[Thermal Fracture]]
 - [[Shatter]]
 - [[Disruption]]
 - [[Corrosion]]
 
-### Permitted Progression
-
-Party-wide Impact Stabilization does not ordinarily prevent:
-
-- Ordinary Impact applications.
-- Ordinary Impact DEF reduction.
-- Fracture completion.
-- Fracture progression.
-- Ordinary elemental status applications.
-- Eligible Slash combinations.
-- Eligible Puncture combinations.
-- Eligible elemental combinations.
-
-### Personal Restriction
-
-A player carrying personal Impact Stabilization into an unrestricted party cannot apply Impact stacks against the corresponding enemy until their personal restriction expires.
-
-Direct Impact DMG remains unaffected.
+Ordinary Impact applications, primary flat DEF reduction, Fracture (0) completion, independent Fracture enhancement up to six records, secondary accumulation, eligible replacement and duration refreshing remain possible. Fracture enhancement and secondary overflow progress independently after primary completion. Secondary Impact does not independently reduce DEF. Direct Impact DMG, elemental applications and eligible Slash, Puncture and elemental combinations remain available.
 
 See [[Impact]].
 
@@ -140,33 +80,14 @@ See [[Impact]].
 
 ## 5. Puncture Stabilization
 
-Puncture Stabilization temporarily prevents the affected ownership context from activating Puncture-based combinations against the corresponding enemy.
-
-### Restricted Combinations
+Restricts every player and group from activating Puncture combinations against the affected enemy:
 
 - [[Internal Combustion]]
 - [[Frost Penetration]]
 - [[Short Circuit]]
 - [[Toxic Infiltration]]
 
-### Permitted Progression
-
-Party-wide Puncture Stabilization does not ordinarily prevent:
-
-- Ordinary Puncture applications.
-- Ordinary Puncture Vulnerability.
-- Breach completion.
-- Ordinary Breach effects.
-- Ordinary elemental status applications.
-- Eligible Slash combinations.
-- Eligible Impact combinations.
-- Eligible elemental combinations.
-
-### Personal Restriction
-
-A player carrying personal Puncture Stabilization into an unrestricted party cannot apply Puncture stacks against the corresponding enemy until their personal restriction expires.
-
-Direct Puncture DMG remains unaffected.
+Ordinary Puncture applications, primary Vulnerability, Breach completion and its ordinary Barrier-specific benefit, secondary accumulation, eligible replacement and duration refreshing remain possible. Secondary Puncture provides no independent Vulnerability or Breach effect. Direct Puncture DMG, elemental applications and eligible Slash, Impact and elemental combinations remain available.
 
 See [[Puncture]].
 
@@ -174,307 +95,151 @@ See [[Puncture]].
 
 ## 6. Stabilization Activation
 
-World Stabilization ordinarily begins when a physical combination naturally expires.
+World Stabilization ordinarily begins upon natural expiration of a physical combination. Individual combinations may establish a different trigger relative to their active and lingering phases.
 
-### Activation Conditions
+### Activation Procedure
 
-- A corresponding physical combination was successfully activated.
-- The combination reaches natural expiration or its individually established stabilization trigger.
-- Its registered participating ownership contexts are determined.
-- The combination's applicable stabilization duration is established.
-- The corresponding stabilization classification is applied.
+- Determine that the individual combination has reached its applicable stabilization trigger.
+- Identify the affected enemy and originating physical family.
+- Apply that combination's established stabilization duration to the corresponding enemy-wide classification.
+- Resolve applicable expiration effects and family occupancy changes before reevaluating prepared combinations.
 
 ### Non-Activating Events
 
-World Stabilization is not inherently triggered by:
-
-- Ordinary physical status expiration.
-- Enhanced physical status expiration.
-- Elemental status expiration.
-- Elemental combination expiration.
-- Physical combination cleansing.
-- Physical combination replacement.
-- Weaker cross-party combination contributions.
-- Receiving inherited combination effects.
+Ordinary physical or elemental status expiration, enhanced ordinary state decay, elemental combination expiration, physical combination cleansing, individual constituent improvement, ordinary maintenance, and merely receiving inherited effects do not inherently establish World Stabilization. A phase transition or replacement is not itself a stabilization trigger unless individually established. No new stabilization is created by a party membership change.
 
 ---
 
 ## 7. Stabilization Duration
 
-World Stabilization possesses an individually established duration for each physical combination.
+The provisional default duration is **five seconds**. Individual physical combinations can establish different durations and triggering points.
 
-### Default Duration
-
-The provisional default World Stabilization duration is five seconds.
-
-Individual combinations may establish different durations.
-
-### General Rules
-
-- Stabilization duration is independent of the combination's active duration.
-- Extending a combination does not inherently extend its subsequent stabilization duration.
-- Refreshing a combination does not inherently modify its subsequent stabilization duration.
-- Stored offensive DMG does not inherently determine stabilization duration.
-- Combination strength does not inherently determine stabilization duration.
-
-### Balancing
-
-Individual stabilization durations and the provisional default duration remain subject to combination balancing.
+- Stabilization duration is separate from active combination duration.
+- Extending or refreshing a combination does not inherently change its subsequent stabilization duration.
+- Stored offensive DMG, combination strength, contribution strength and contribution timing do not determine stabilization duration by default.
+- The timer runs independently of ordinary status timers.
 
 See [[Status Balancing]].
 
 ---
 
-## 8. Ownership-Specific Stabilization
+## 8. Enemy-Wide Stabilization Scope
 
-World Stabilization is specific to the corresponding ownership context and affected enemy.
+Stabilization is recorded per enemy and physical family, not per ownership context.
 
-### Applicable Ownership Contexts
+If Enemy A has Slash Stabilization, every solo player and party is prevented from activating a Slash combination against Enemy A, including groups that never participated in the preceding combination. They remain free to activate eligible Slash combinations against Enemy B if Enemy B has no applicable restriction.
 
-- Parties.
-- Independent solo players.
-- Former party members retaining existing restrictions.
-
-### General Rules
-
-- One party's World Stabilization does not universally restrict independent parties.
-- Stabilization against one enemy does not restrict combinations against unrelated enemies.
-- Independent ownership contexts maintain their respective stabilization restrictions.
-- Different parties can become stabilized at different times against the same enemy.
-
-### Example
-
-Party A is affected by Slash Stabilization against Enemy A.
-
-Party B is not affected by Slash Stabilization against Enemy A.
-
-Party B can still activate eligible Slash combinations against Enemy A.
-
-Party A can still activate eligible Slash combinations against Enemy B.
-
-See [[Status Ownership]].
+Ordinary status pools remain ownership-specific. Enemy-wide stabilization does not merge them, transfer stored values or alter attribution.
 
 ---
 
-## 9. Participating Parties
+## 9. Participating Groups & Contributors
 
-World Stabilization applies to all registered participating parties when an enemy-wide physical combination reaches its applicable stabilization trigger.
+Participation registration and actual DMG attribution are separate from stabilization. The activating group, later contributors, previously participating groups and uninvolved players all encounter the same enemy-wide family restriction.
 
-### Applicable Participants
+No list of former participants is required to determine who is restricted. Participation records remain relevant only to their established combination-specific mechanics, contribution credit, attribution and personal benefits.
 
-- The initial activating party.
-- Parties submitting weaker successful contributions.
-- Parties submitting equally strong successful contributions.
-- Parties submitting stronger successful contributions.
-- Former owning parties.
+See [[Status Combinations]] and [[Participation and Loot]].
 
-### General Rules
+---
 
-- Current ownership is not required to receive World Stabilization.
-- Actual combination DMG attribution is not required to receive World Stabilization.
-- Weaker successful contributions establish participation.
-- Replacement does not erase existing participation records.
-- Uninvolved independent parties do not receive the corresponding stabilization restriction.
+## 10. Shared Stabilization Duration
+
+Every attacker encounters the same remaining enemy-wide timer for a given enemy and family. A new attacker arriving midway through stabilization encounters the remaining duration, not a new full timer.
+
+Example: Slash Stabilization begins at five seconds. Two seconds later, a previously uninvolved party attacks the enemy. Its Slash combination activation is blocked for the same remaining three seconds as every other party. Ordinary Slash applications remain possible.
+
+---
+
+## 11. Stabilization & Combination Improvement
+
+Improving retained constituent storage does not create, restart or extend World Stabilization. Genuine progression and maintenance of an existing combination follow its individual activation, consumption, progression and duration rules.
+
+Do not treat constituent improvement as whole-combination replacement or an ownership transfer. Previously earned combat contributions remain preserved, and future attribution follows retained records according to individual mechanics. Natural expiration establishes stabilization at the individually defined trigger, regardless of earlier improvements or refreshes.
+
+---
+
+## 12. Stabilization & Physical Family Occupancy
+
+Enemy-wide physical family occupancy, combination-specific eligibility and World Stabilization are distinct checks.
+
+- One active physical combination per physical family per enemy is the revised general framework.
+- A different combination in an occupied family cannot activate merely because its activating group is different.
+- Eligible progression or maintenance of the existing combination is governed by its individual rules.
+- Even an unoccupied family cannot activate a new combination while its stabilization restriction is active.
+- Ending one restriction does not automatically end another.
+- Elemental combinations remain subject to their own requirements, not physical family occupancy.
 
 See [[Status Combinations]].
 
 ---
 
-## 10. Equal Stabilization Duration Across Participants
+## 13. Stabilization & Cross-Group Contributions
 
-All registered participating ownership contexts receive the same applicable stabilization duration when the corresponding physical combination triggers World Stabilization.
+A group's independent ordinary status accumulation does not bypass enemy-wide restrictions. Weaker, equal or stronger stored contributions do not grant an exemption from stabilization. Guaranteed combination activation also does not inherently bypass it.
 
-### General Rules
-
-Stabilization duration does not depend on:
-
-- When the party contributed.
-- How long the party owned the combination.
-- Whether the party ever acquired ownership.
-- The strength of its contribution.
-- The actual DMG attributed to its contribution.
-- The proportion of total participation credit earned.
-
-### Example
-
-A physical combination possesses a five-second World Stabilization duration.
-
-| Party | Contribution |
-|---|---|
-| Party A | Initial activation |
-| Party B | Weaker contribution |
-| Party C | Stronger replacement |
-
-When the combination naturally expires, all three parties receive five seconds of the corresponding World Stabilization.
-
----
-
-## 11. Stabilization & Combination Replacement
-
-Replacing an active physical combination does not trigger World Stabilization.
-
-### General Rules
-
-- Ownership can transfer to another eligible party.
-- Existing participation records remain preserved.
-- Previously earned combat contributions remain preserved.
-- Future DMG attribution follows the retained combination values.
-- The previous owner does not immediately receive World Stabilization.
-
-### Subsequent Expiration
-
-When the retained combination reaches its applicable stabilization trigger, all registered participating parties receive its corresponding World Stabilization.
-
-The previous owning party remains included.
-
-See [[Status Combinations]] and [[Status Ownership]].
-
----
-
-## 12. Stabilization & Combination Ownership Limits
-
-Physical combination ownership restrictions, participation restrictions and World Stabilization are separate mechanics.
-
-### Ownership Restriction
-
-Ordinarily prevents a party from owning multiple active physical combinations originating from the same physical status against the same enemy.
-
-### Participation Restriction
-
-Prevents a participating party from contributing to the same active physical combination more than once.
-
-### World Stabilization
-
-Temporarily prevents activation of physical combinations originating from the corresponding physical status.
-
-### Independent Resolution
-
-All applicable restrictions must be fulfilled before a physical combination can activate.
-
-The expiration of one restriction does not automatically remove another.
-
----
-
-## 13. Stabilization & Non-Owning Contributions
-
-During ordinary combat, parties can contribute weaker values to an existing physical combination without acquiring ownership.
-
-However, applicable World Stabilization restrictions continue to apply.
-
-### General Rules
-
-- A party affected by Slash Stabilization cannot contribute to Slash-based combinations.
-- A party affected by Impact Stabilization cannot contribute to Impact-based combinations.
-- A party affected by Puncture Stabilization cannot contribute to Puncture-based combinations.
-- Weaker contributions do not bypass World Stabilization.
-- Guaranteed combination activation does not bypass World Stabilization.
-
-### Personal Restrictions
-
-An unrestricted party can remain eligible for combination contributions despite containing a personally restricted player.
-
-The personally restricted player follows the personal status application restrictions established in Section 20.
-
-See [[Status Combinations]].
+Where an individual combination permits progression or maintenance, evaluate the actual applicable restrictions and phase rules. Do not infer universal weaker-contribution refreshing, exclusive ownership transfers or once-per-party contribution limits. In particular, [[Viral Wounds]] defines its own attached-stack registration, progression and maintenance eligibility.
 
 ---
 
 ## 14. Ordinary Status Accumulation During Stabilization
 
-Party-wide World Stabilization does not ordinarily prevent fundamental status accumulation.
+The enemy-wide restriction blocks corresponding combination activation, not ordinary status applications.
 
-### Permitted Mechanics
+Permitted ordinary mechanics include chance-based and guaranteed applications, strict weakest-value replacement, eligible refreshing, status DMG, ordinary enhanced completion, primary and secondary accumulation, Fracture enhancement, elemental accumulation and completed elemental effects, and eligible spreading.
 
-- Ordinary chance-based status applications.
-- Guaranteed status applications.
-- Ordinary stack replacement.
-- Ordinary duration refreshing.
-- Ordinary status DMG.
-- Fundamental status progression.
-- Enhanced physical status completion.
-- Completed elemental status effects.
-- Status spreading.
+### Primary and Secondary Pools
 
-### Design Philosophy
+- Each physical status has up to six active primary records and six effectless secondary records per ownership context.
+- Fill primary before overflow. Completing primary does not itself supply a secondary record.
+- Subsequent applications follow the strict stored offensive DMG overflow procedure in [[Status Stacking]].
+- Secondary maintains an independent timer and FIFO decay. Primary-only applications do not refresh secondary while primary is incomplete; overflow refreshes both eligible timers.
+- Fracture enhancement shares the primary timer and progresses independently of secondary overflow.
+- Natural decay or cleansing from six primary records to fewer than six discards secondary. Valid primary combination consumption is an explicit exception.
 
-Players should be able to prepare their subsequent combinations during World Stabilization rather than being prevented from interacting with their fundamental statuses entirely.
-
-Existing ordinary status effects remain functional.
-
-### Personal Stabilization Exception
-
-Players carrying personal World Stabilization into an otherwise unrestricted party cannot apply the corresponding physical status against the affected enemy.
-
-This prevents party changes from bypassing stabilization while preserving ordinary party-wide status progression.
-
-See [[Status Application]], [[Status Stacking]] and [[Status Spreading]].
+Stabilization does not suspend decay, grant additional stack capacity or alter ordinary immunity, resistance or application restrictions.
 
 ---
 
 ## 15. Combination Preparation During Stabilization
 
-Players can fulfill the ordinary constituent status requirements of a physical combination while its corresponding party-wide World Stabilization remains active.
+Groups and solo players may independently prepare compatible constituent sets while the corresponding enemy-wide restriction is active.
 
-### General Rules
+Prepared sets are not consumed solely because activation is blocked. Primary ordinary effects remain active as appropriate; secondary sets remain effectless. Ordinary duration, decay and individual elemental payoff rules continue.
 
-- Required statuses can accumulate normally.
-- Completed statuses retain their ordinary effects.
-- Combination activation remains restricted.
-- Prepared constituent statuses are not consumed solely because activation is blocked.
-- Ordinary duration and decay rules remain applicable.
-
-### Example
-
-A party is affected by Puncture Stabilization.
-
-During stabilization, the party reaches:
-
-- Breach.
-- A completed Poison set.
-
-Toxic Infiltration cannot activate while the applicable stabilization restriction remains active.
-
-Both constituent statuses continue following their ordinary mechanics until activation becomes possible or their requirements are no longer fulfilled.
+Example: During Puncture Stabilization a group reaches Breach and a compatible completed Poison set. Toxic Infiltration cannot activate while the restriction remains. The group may continue building eligible secondary Puncture. If the necessary sets survive until the restriction ends, the system automatically evaluates the combination. An expired set must be rebuilt.
 
 ---
 
-## 16. Automatic Activation After Stabilization
+## 16. Automatic Reevaluation After Restrictions End
 
-When party-wide World Stabilization expires, the system automatically reevaluates applicable combination eligibility.
+Immediately reevaluate prepared combinations when:
 
-### General Rules
+- Applicable World Stabilization expires.
+- An existing combination expires and removes an activation restriction.
+- Another relevant restriction ends according to established combination rules.
 
-- A new successful status application is not required.
-- Existing constituent statuses must still fulfill the applicable requirements.
-- Physical combination ownership restrictions remain applicable.
-- Combination participation restrictions remain applicable.
-- Combination immunity remains applicable.
-- Individual combination restrictions remain applicable.
-- Ordinary combination priority determines activation when multiple combinations are eligible.
+A further successful status application is not required. Evaluate the current state after expiration effects, stabilization activation where applicable, and family-slot release. Do not activate a new combination in the interval between a natural expiration and the stabilization it triggers.
 
-### Expired Requirements
+### Eligibility
 
-If required statuses expire before stabilization ends, the corresponding combination cannot activate.
+Check surviving completed pools, compatible elemental requirements, common eligible ownership context, family occupancy, individual progression or maintenance requirements, immunity and stabilization. Examine applicable elemental and physical candidates. A restricted candidate does not consume its prepared sets merely because it cannot activate.
 
-The necessary statuses must be accumulated again.
+### Universal Resolution Priority
 
-### Personal Stabilization Expiration
+1. New combinations and genuine combination progression, at equal priority.
+2. Combination maintenance, including eligible refreshing and stored-value improvement without genuine progression.
+3. Ordinary sixth-stack payoffs, when no eligible higher-priority combination takes precedence.
 
-When personal World Stabilization expires:
+Within a tier, elemental and physical combinations have equal priority. When candidates compete for a shared completed set, use the oldest eligible completed partner set. Exact completion-time ties are resolved randomly, not through stored DMG or a fixed family order. Resolve eligible combinations sequentially and reevaluate after each; never consume the same completed set twice.
 
-- The corresponding personal status application restriction ends.
-- The player can resume ordinary applications of the affected physical status.
-- Existing party-wide restrictions remain unaffected.
+When both completed physical pools qualify for the same combination, select primary first. A completed secondary pool surviving primary consumption may qualify independently while primary rebuilds. Preserve completion timestamps through replacement and refreshing; losing and regaining completion creates a new timestamp.
 
-See [[Status Combinations]].
+See [[Status Combinations]], [[Status Duration]] and [[Status Stacking]].
 
 ---
 
 ## 17. Multiple Stabilization Classifications
-
-Different physical stabilization classifications can coexist against the same enemy.
-
-### Example
 
 | Classification | Remaining Duration |
 |---|---:|
@@ -482,296 +247,97 @@ Different physical stabilization classifications can coexist against the same en
 | Impact Stabilization | Inactive |
 | Puncture Stabilization | 1 second |
 
-The affected party can activate eligible Impact combinations immediately.
-
-Puncture combinations become eligible after one second.
-
-Slash combinations become eligible after three seconds.
-
-Each classification expires independently.
+All attackers can activate eligible Impact combinations immediately if no other restriction applies. Puncture becomes eligible after one second and Slash after three seconds, provided their other requirements are still fulfilled. Each expiry independently triggers reevaluation.
 
 ---
 
 ## 18. Overlapping Stabilization Restrictions
 
-An ownership context can become subject to multiple applicable stabilization restrictions of the same classification.
-
-### General Principle
-
-The longest applicable remaining restriction determines when the ownership context becomes eligible again.
-
-Stabilization durations do not accumulate additively.
-
-### Formula
+If independently valid stabilization triggers overlap for the same enemy and physical family, the longest remaining restriction determines eligibility. Do not add durations.
 
 **Resulting Stabilization Duration = max(Current Remaining Duration, Incoming Stabilization Duration)**
 
-### Example
+Example: An existing two-second restriction and a separately valid five-second trigger produce five seconds, not seven. This rule does not authorize an additional trigger or multiple simultaneous same-family combinations; it defines timer handling if an applicable individual interaction produces overlap.
 
-A party already possesses two seconds of Slash Stabilization.
-
-Another previously participated Slash combination naturally expires and establishes five seconds of Slash Stabilization.
-
-The party now possesses five seconds of effective Slash Stabilization.
-
-It does not possess seven seconds.
-
-### Independent Classifications
-
-Overlapping stabilization is evaluated independently for:
-
-- Slash Stabilization.
-- Impact Stabilization.
-- Puncture Stabilization.
+Evaluate each family independently.
 
 ---
 
 ## 19. Stabilization & Party Membership
 
-World Stabilization restrictions cannot be bypassed through ordinary party membership changes.
+Joining, leaving or changing a party does not transfer, inherit, reset, shorten, extend or remove an enemy's stabilization timer. Players cannot bypass the restriction through group changes because it is attached to the enemy.
 
-### Joining a Party
-
-- Players inherit the applicable stabilization restrictions of their new party.
-- Existing personal stabilization restrictions remain preserved.
-- Joining a party does not inherently shorten existing restrictions.
-
-### Leaving a Party
-
-- Players retain their applicable existing stabilization restrictions.
-- Remaining durations continue normally.
-- Leaving does not restart or remove stabilization.
-
-### Future Stabilization
-
-Players leaving a party after participating in an active physical combination remain subject to its applicable participation restrictions.
-
-When the combination reaches its applicable stabilization trigger, these former members receive the corresponding personal World Stabilization restriction.
-
-### Joining an Unrestricted Party
-
-Personal World Stabilization restrictions do not automatically transfer to the entire newly joined party.
-
-- The restricted player retains their personal restrictions.
-- Unrestricted party members remain eligible to activate corresponding physical combinations.
-- Joining an unrestricted party does not bypass personal World Stabilization.
-- Existing party-wide restrictions remain unaffected.
-- The personally restricted player cannot apply the corresponding physical status against the affected enemy.
-
-See [[Status Ownership]].
+Ordinary ownership-specific pool transitions and individual combination registration rules remain separate. Existing stored attribution remains governed by [[Status Ownership]]. Party changes do not create personal application restrictions.
 
 ---
 
-## 20. Personal World Stabilization
+## 20. Former Personal World Stabilization
 
-Personal World Stabilization prevents players from bypassing existing stabilization restrictions by joining otherwise unrestricted parties.
+The previous personal stabilization system is superseded. There is no separate player-carried physical stabilization timer or corresponding prohibition on ordinary physical status applications when joining an unrestricted party.
 
-### Activation Context
+- Chance-based and guaranteed physical applications remain subject to ordinary application rules.
+- Direct physical DMG remains unaffected by stabilization.
+- Enemy-wide combination activation restrictions apply equally to everyone against that enemy.
+- Individual combination-specific registration, immunity or other explicit application restrictions are not personal World Stabilization.
 
-Personal World Stabilization can originate from:
+---
 
-- Leaving a party with an existing stabilization restriction.
-- Disbanding a party with an existing stabilization restriction.
-- Receiving stabilization from a previously participated combination after leaving its responsible party.
+## 21. Ordinary Applications vs Combination Activation
 
-### Personal Status Application Restriction
-
-When a player's personal stabilization restriction exists independently of an otherwise unrestricted party:
-
-- The player cannot apply the corresponding fundamental physical status against the affected enemy.
-- The player cannot contribute new corresponding physical stacks to the unrestricted party's shared status pool.
-- The player cannot replace corresponding physical stacks through new applications.
-- The player cannot refresh corresponding physical status durations through prevented applications.
-
-### Restricted Statuses
-
-| Personal Restriction | Prevented Status Application |
+| Mechanic | During Enemy-Wide Family Stabilization |
 |---|---|
-| Slash Stabilization | Slash |
-| Impact Stabilization | Impact |
-| Puncture Stabilization | Puncture |
+| Direct DMG of corresponding Damage Type | Allowed |
+| Ordinary corresponding status applications | Allowed, subject to ordinary rules |
+| Primary completion and enhanced ordinary effects | Allowed |
+| Secondary overflow and eligible refreshing | Allowed |
+| Fracture enhancement | Allowed |
+| New corresponding physical combination | Blocked |
+| Unrelated eligible physical or elemental combinations | Allowed |
+| Cleansing existing stabilization | Not permitted |
 
-### Unaffected Mechanics
-
-Personal World Stabilization does not inherently prevent:
-
-- Direct DMG of the corresponding Damage Type.
-- Ordinary attacks.
-- Abilities.
-- Status applications of other Damage Types.
-- Elemental status applications.
-- Other eligible physical combinations.
-- Elemental combinations.
-- Ordinary combat participation.
-
-### Party Independence
-
-The restricted player's personal stabilization does not prevent unrestricted party members from:
-
-- Applying the corresponding physical status.
-- Building the corresponding enhanced physical status.
-- Activating eligible physical combinations.
-- Contributing to existing eligible physical combinations.
-
-### Design Philosophy
-
-Preventing corresponding status applications avoids introducing temporary contributor-specific stack eligibility checks within shared status pools.
-
-The restriction targets the personally restricted player rather than penalizing their entire new party.
-
----
-
-## 21. Personal & Party-Wide Stabilization Comparison
-
-| Mechanic | Party-Wide Stabilization | Personal Stabilization in an Unrestricted Party |
-|---|---|---|
-| Corresponding physical status applications | Allowed | Prevented for restricted player |
-| Corresponding direct DMG | Allowed | Allowed |
-| Corresponding enhanced physical status progression | Allowed | Allowed through unrestricted members |
-| Corresponding physical combination activation | Prevented for party | Allowed through unrestricted members |
-| Other physical status applications | Allowed | Allowed |
-| Elemental status applications | Allowed | Allowed |
-| Existing status effects | Remain functional | Remain functional |
-| Cleansable | No | No |
-| Affected by resistance | No | No |
-
-### Illustrative Example
-
-Player A belongs to Party A.
-
-Party A receives five seconds of Slash Stabilization.
-
-Player A leaves Party A with four seconds remaining and joins unrestricted Party B.
-
-During the remaining four seconds:
-
-- Player A cannot apply Slash stacks against the affected enemy.
-- Player A can still deal direct Slash DMG.
-- Player A can apply Fire, Ice, Lightning and Poison.
-- Player A can apply Impact and Puncture.
-- Other Party B members can apply Slash normally.
-- Party B can activate an eligible Slash combination.
-
-After Player A's personal Slash Stabilization expires, ordinary Slash applications become available again.
+Example: A player leaves a party during Slash Stabilization and joins another. All members of both groups can continue applying ordinary Slash against the enemy, but none can activate a new Slash combination there until the restriction expires and all other requirements permit it.
 
 ---
 
 ## 22. Stabilization & Ownership Context Merging
 
-Exceptional ownership transitions can combine previously independent restrictions.
+Merging ordinary ownership contexts does not merge stabilization timers, because there are no separate party-specific timers to combine. The enemy's existing classification durations remain unchanged.
 
-### General Rules
+Ordinary primary/secondary pool merging and combination-specific contributor records continue to follow their own mechanics. Exceptional ownership transitions must not invent new stabilization triggers or restore consumed sets.
 
-- Existing party-wide stabilization classifications remain preserved.
-- Restrictions are evaluated independently for Slash, Impact and Puncture.
-- The longest remaining duration of each corresponding classification is retained.
-- Existing restrictions are not added together.
-- Ownership transitions do not restore previously restricted combination opportunities.
-
-### Example
-
-| Classification | Party A | Party B | Resulting Restriction |
-|---|---:|---:|---:|
-| Slash | 2s | 4s | 4s |
-| Impact | 3s | None | 3s |
-| Puncture | None | 1s | 1s |
-
-This framework handles exceptional ownership transitions without requiring a dedicated party-merging gameplay feature.
-
-### Personal Restriction Distinction
-
-An individual restricted player joining an unrestricted party does not constitute a merger of party-wide stabilization restrictions.
-
-Personal World Stabilization follows its own application restrictions.
+See [[Status Ownership]] and [[Status Stacking]].
 
 ---
 
 ## 23. Stabilization & Party Disbanding
 
-Disbanding a party does not inherently remove existing World Stabilization restrictions.
+Disbanding does not remove existing enemy-wide stabilization. Existing shared physical combinations continue according to their individual duration and progression rules. Subsequent stabilization, where applicable, is established against the enemy rather than assigned to former members.
 
-### General Rules
+Combination-specific detachment, contribution registration and attribution remain distinct. For Viral Wounds, group dissolution may detach an attached Viral Stack; this is not a stabilization transfer or trigger.
 
-- Former members retain their applicable remaining restrictions.
-- Existing restriction durations continue normally.
-- Previously participated active combinations remain capable of establishing subsequent stabilization.
-- Disbanding cannot restore previously consumed participation opportunities.
-
-### Existing Combinations
-
-Existing physical combinations remain active according to their ordinary ownership, replacement and duration rules.
-
-### Joining New Parties
-
-Former members carrying personal stabilization into unrestricted parties follow the personal status application restrictions established in Section 20.
-
-See [[Status Ownership]].
+See [[Viral Wounds]] and [[Status Ownership]].
 
 ---
 
 ## 24. Stabilization & Cleansing
 
-World Stabilization and cleansing are separate mechanics.
+Cleansing a physical combination does not establish new World Stabilization. Existing stabilization cannot be removed, shortened, refreshed or reset by cleansing.
 
-### Physical Combination Cleansing
+### Constituent Reconstruction
 
-When a physical combination is cleansed:
+Where applicable, physical combination cleansing uses group-specific proportional reconstruction under [[Status Cleansing]]: retain 50% of each contributing group's currently retained constituent value and distribute it across three ordinary stacks per contributed constituent, with strongest-three comparison where applicable. Individual conversion and reconstruction rules govern specialized stored properties. This supersedes former exclusive-owner FIFO restoration.
 
-- Its active combination effects are removed.
-- Its constituent fundamental statuses are reduced to three ordinary stacks each.
-- No new World Stabilization restriction is established.
+[[Viral Wounds]] is an explicit exception: full cleansing removes the incorporated sets without restoration. Partial Viral cleansing removes eligible Viral Stack records and their vulnerability through FIFO while preserving shared incorporated sets if any Viral Stack remains.
 
-Constituent restoration follows [[Status Cleansing]].
-
-### Existing World Stabilization
-
-Cleansing cannot:
-
-- Remove existing World Stabilization.
-- Shorten existing World Stabilization.
-- Reset existing World Stabilization.
-- Refresh existing World Stabilization.
-
-These rules apply equally to personal and party-wide stabilization.
-
-### Complete Entity Cleansing
-
-Complete entity cleansing removes all applicable removable statuses.
-
-- Restored constituent stacks are also removed.
-- Existing World Stabilization restrictions remain unaffected.
-- No new World Stabilization is triggered.
-
-### Narrative Principle
-
-Cleansing deliberately interrupts the combination before natural stabilization becomes necessary.
+Complete entity cleansing also removes any reconstructed ordinary statuses. Existing stabilization remains unaffected. Resolve the entire cleansing event before reevaluating combinations, including a newly freed family slot.
 
 ---
 
 ## 25. Stabilization & Resistance
 
-World Stabilization is not an ordinary resistible status.
+World Stabilization is not an ordinary resistible status. Its duration is unaffected by general or individual Status Chance Resistance, Status Chance Vulnerability, Status DMG Resistance, crowd-control resistance, Application Immunity, Effect Immunity, DMG Immunity and ordinary status duration modifiers.
 
-### Unaffected Mechanics
-
-Its duration is unaffected by:
-
-- General Status Chance Resistance.
-- Individual Status Chance Resistance.
-- Status Chance Vulnerability.
-- Status DMG Resistance.
-- Crowd-Control Resistance.
-- Application Immunity.
-- Effect Immunity.
-- DMG Immunity.
-- Ordinary status duration modifiers.
-
-### General Rules
-
-- World Stabilization does not require an additional Status Chance roll.
-- Ordinary immunity does not prevent World Stabilization from being established.
-- Resistance penetration does not bypass World Stabilization.
-- Increased Status Chance does not bypass personal stabilization application restrictions.
+No additional Status Chance roll is required to establish stabilization. Ordinary immunity does not prevent its establishment. Resistance penetration and increased Status Chance do not bypass its combination restriction.
 
 See [[Status Resistance]].
 
@@ -779,18 +345,7 @@ See [[Status Resistance]].
 
 ## 26. Stabilization & Duration Modifiers
 
-Once World Stabilization begins, its duration follows its established timer.
-
-### General Rules
-
-- Successful status applications do not refresh stabilization.
-- Status DMG does not extend stabilization.
-- Ordinary duration bonuses do not extend stabilization.
-- Ordinary duration resistance does not shorten stabilization.
-- Combination preparation does not consume stabilization duration beyond ordinary time progression.
-- Party changes do not restart stabilization timers.
-
-Additional applicable World Stabilization restrictions can establish a longer remaining restriction according to the overlapping restriction rules.
+Once established, stabilization follows its independent timer. Successful applications, status DMG, ordinary duration bonuses or resistance, ordinary status refreshing, combination preparation and party membership changes do not modify that timer. Only another explicitly valid applicable trigger may establish a longer remaining restriction under Section 18.
 
 See [[Status Duration]].
 
@@ -798,30 +353,11 @@ See [[Status Duration]].
 
 ## 27. Stabilization & Status Spreading
 
-World Stabilization restrictions are not transferred through status spreading.
+Stabilization is not transferred through status spreading.
 
-### Fundamental Status Spreading
+During stabilization, fundamental statuses can spread onto the affected enemy according to their individual mechanics. Spread applications follow ordinary stacking, primary/secondary routing, duration and completion rules. They cannot bypass applicable combination activation restrictions.
 
-During ordinary party-wide stabilization:
-
-- Fundamental statuses can spread onto the affected entity.
-- Spread applications follow their ordinary stacking rules.
-- Spread applications can complete ordinary status thresholds.
-- Spread applications cannot bypass applicable combination activation restrictions.
-
-### Inherited Combination Effects
-
-Receiving inherited combination effects does not inherently establish World Stabilization.
-
-### Complete Combination Activation
-
-If spreading results in a complete eligible physical combination activation, its subsequent stabilization follows ordinary World Stabilization rules.
-
-### Personal Stabilization
-
-Interactions between personal physical status application restrictions and independently triggered spreading mechanics must respect the purpose of preventing stabilization bypass.
-
-Exact interactions involving previously stored contributions and autonomous spreading remain subject to individual mechanic review.
+Receiving inherited combination effects does not inherently establish stabilization. If spreading leads to a complete eligible physical combination activation, its later stabilization follows the corresponding individual combination rules. Autonomous spreading continues to preserve applicable stored values and attribution. Specialized spreading and inherited-effect interactions remain subject to individual review.
 
 See [[Status Spreading]].
 
@@ -829,80 +365,29 @@ See [[Status Spreading]].
 
 ## 28. Stabilization & Inherited Combination Effects
 
-Inherited physical combination effects are distinct from complete physical combination activations.
+Inherited physical combination effects are distinct from complete physical combination activation. Receiving an inherited effect does not inherently establish World Stabilization, occupy a full physical family slot, register combination participation or prevent ordinary physical accumulation.
 
-### General Rules
+If the inherited effect later contributes to a directly activated combination, evaluate that combination's eligibility, family occupancy and stabilization requirements. Do not assume that inherited effects grant an exception to enemy-wide restrictions.
 
-Receiving an inherited effect does not inherently:
-
-- Trigger World Stabilization.
-- Establish physical combination ownership.
-- Register physical combination participation.
-- Prevent ordinary physical status accumulation.
-
-### Direct Combination Activation
-
-If an inherited effect subsequently becomes incorporated into a directly activated physical combination, ordinary physical combination ownership and stabilization rules become applicable.
-
-See [[Thermal Fracture]] and [[Corrosion]].
+See [[Thermal Fracture]] and [[Corrosion]] for individually established behavior.
 
 ---
 
 ## 29. Stabilization & Combination-Specific Lingering Effects
 
-Some physical combinations possess effects that remain active after their primary offensive phase ends.
+Lingering DEF reductions, execution thresholds and specialized post-activation debuffs are distinct from World Stabilization.
 
-### Examples
+Each applicable combination must define its primary active phase, lingering phase if present, complete lifecycle, family-slot release, stabilization trigger, possible overlap of lingering effects and stabilization, and cleansing behavior. Stabilization may begin at the end of the primary phase, the end of a lingering phase or another explicitly established trigger. Do not assume that every phase transition or lingering effect triggers stabilization.
 
-- Lingering DEF reductions.
-- Remaining execution thresholds.
-- Specialized post-activation debuffs.
+For [[Frozen Wounds]], ending the Frozen Phase is a transition, not natural expiration of the whole combination. Enemy-wide Slash Stabilization begins upon natural expiration of the enhanced DoT phase. [[Cauterization]] and [[Conductive Wounds]] establish provisional five-second enemy-wide Slash Stabilization on natural expiration. Preserve individual timing in other notes pending reconciliation, including [[Shatter]] and [[Frost Penetration]].
 
-### General Principles
-
-Lingering effects and World Stabilization are conceptually separate mechanics.
-
-Each applicable combination must establish:
-
-- When its primary active phase ends.
-- Whether a lingering phase exists.
-- When its complete combination lifecycle ends.
-- When World Stabilization begins.
-- Whether its lingering phase overlaps World Stabilization.
-- How cleansing affects its lingering effects.
-
-### Stabilization Timing
-
-Each physical combination individually determines when World Stabilization begins relative to its lingering phase.
-
-World Stabilization can:
-
-- Begin when the primary active phase ends.
-- Begin when the lingering phase ends.
-- Follow another explicitly established combination-specific timing.
-
-Individual timing is accepted for now and remains subject to balancing.
-
-### Remaining Development
-
-Existing combinations possessing lingering phases must be reconciled with the universal World Stabilization framework.
-
-See [[Shatter]] and [[Frost Penetration]].
+Viral Wounds progression and maintenance eligibility is not itself a new stabilization timer. Its individually established lifecycle and general physical combination expiration rules govern the applicable trigger; do not introduce a separate cooldown for each Viral Stack.
 
 ---
 
 ## 30. Stabilization & Entity Transformation
 
-An entity transforming without dying ordinarily retains its applicable World Stabilization restrictions.
-
-### General Rules
-
-- Existing remaining durations remain preserved.
-- Transformation does not inherently reset stabilization.
-- Transformation does not inherently remove stabilization.
-- Ordinary status transformation exceptions remain applicable.
-
-Individual enemy transformation mechanics may establish specialized exceptions.
+An entity transforming without dying ordinarily retains applicable enemy-wide stabilization and remaining durations. Transformation does not inherently reset or remove stabilization. Individually established enemy transformation exceptions remain applicable. Stabilization against one enemy does not automatically transfer to another entity.
 
 See [[Status Duration]].
 
@@ -910,35 +395,9 @@ See [[Status Duration]].
 
 ## 31. Stabilization Visibility
 
-Players should be able to recognize applicable World Stabilization restrictions.
+Communicate the restricted physical family, remaining duration, affected enemy and relevant reason for blocked combination activation. Every player should receive consistent enemy-wide restriction information, independent of group membership.
 
-### Relevant Information
-
-- Restricted physical status classification.
-- Remaining stabilization duration.
-- Affected enemy.
-- Relevant ownership context.
-- Combination activation being prevented by stabilization.
-- Personal physical status applications being prevented by stabilization.
-
-### Multiplayer Presentation
-
-World Stabilization feedback should prioritize restrictions relevant to the observing player's applicable ownership context.
-
-Independent parties may possess different stabilization conditions against the same enemy.
-
-### Personal Restriction Feedback
-
-Players should be able to distinguish between:
-
-- Party-wide combination restrictions.
-- Personal physical status application restrictions.
-- Ordinary failed Status Chance applications.
-- Application Immunity.
-
-### Presentation
-
-The exact interface, icons and visual effects remain under development.
+Distinguish stabilization from occupied family slots, combination-specific progression restrictions, ordinary Status Chance failures and Application Immunity. Do not display obsolete personal or party-specific stabilization indicators. Exact icons, timers and VFX remain under development.
 
 See [[Status Visuals]].
 
@@ -946,30 +405,24 @@ See [[Status Visuals]].
 
 ## 32. Special Rules & Exceptions
 
-Individual combination mechanics may establish explicitly documented World Stabilization exceptions.
+Individual combinations may establish explicitly documented exceptions concerning duration, lingering phases, trigger timing, inherited effects, accumulation restrictions or exceptional enemy interactions. Older personal or party-wide descriptions must be reconciled with the latest universal decisions rather than automatically retained as exceptions.
 
-Potential exceptions include:
+### Superseded Mechanics
 
-- Individual stabilization durations.
-- Specialized lingering phases.
-- Alternative stabilization timing.
-- Specialized inherited effects.
-- Individual accumulation restrictions.
-- Exceptional enemy interactions.
+- Ownership-specific, personal and party-wide physical World Stabilization timers.
+- Applying stabilization only to registered participating groups or former group members.
+- Transferring, inheriting or combining stabilization through party changes.
+- Blocking ordinary physical applications through personal stabilization.
+- Bypassing a family restriction through uninvolved groups or guaranteed activation.
+- Universal whole-combination ownership transfers and once-per-party participation rules as prerequisites for stabilization.
+- FIFO and exclusive-owner constituent restoration as universal cleansing rules.
+- Requiring a fresh application after stabilization or a blocking combination expires.
+- Stored DMG and fixed internal order as exact combination priority tie-breakers.
+- Treating primary consumption as automatic secondary discard or requiring primary to be rebuilt before an already completed surviving secondary set can qualify.
 
-### Personal Stabilization Exception
+### Documentation Synchronization
 
-The prevention of corresponding physical status applications for personally restricted players in unrestricted parties is an intentional exception to the ordinary status accumulation rules.
-
-It does not replace the ordinary party-wide World Stabilization framework.
-
-### Consolidation Principle
-
-Older combination notes contain World Stabilization rules that predate the universal framework.
-
-These older rules must be reviewed before being retained as intentional individual exceptions.
-
-They must not automatically override the latest universal decisions.
+The finalized universal secondary accumulation, Fracture integration and combination priority review takes precedence over contradictory legacy descriptions. Reviewed shared physical combination notes establish the enemy-wide framework. Unreviewed individual combinations retain their unique established mechanics; reconcile obsolete general rules without inventing new timing, formulas or exceptions.
 
 ---
 
@@ -977,39 +430,31 @@ They must not automatically override the latest universal decisions.
 
 ### Individual Combination Review
 
-- Establish or verify stabilization durations for all twelve physical combinations.
-- Reconcile older restrictions against ordinary physical status accumulation.
-- Reconcile older restrictions against ordinary elemental status accumulation.
-- Review combination-specific lingering phases.
-- Review World Stabilization timing for multi-phase combinations.
-- Remove superseded cleansing-related stabilization rules.
+- Verify individual stabilization duration and triggering point for all twelve physical combinations.
+- Reconcile lingering phases, family-slot release and inherited effects with enemy-wide stabilization.
+- Remove older personal and party-wide references from individual and core notes awaiting synchronization.
+- Reconcile specialized accumulation, spreading, immunity and cleansing exceptions.
 
-### Multiplayer
+### Implementation & Multiplayer
 
-- Review stabilization during exceptional ownership transitions.
-- Review former party membership tracking during active physical combinations.
-- Review personal stabilization interactions during repeated party changes.
-- Review overlapping personal and party-wide stabilization restrictions.
-- Review personal stabilization interactions with previously stored contributions.
-- Review personal stabilization interactions with autonomous status spreading.
+- Verify one enemy-wide timer per physical family and independent expiry checks.
+- Test immediate eligibility reevaluation after stabilization and blocking combination expiry, with sequential consumption and genuinely simultaneous random ties.
+- Test prepared primary and secondary sets, Fracture enhancement and independent decay during restrictions.
+- Verify group transitions preserve ordinary attribution and combination-specific records without changing stabilization.
+- Test overlapping valid triggers, transformation and cleansing-event ordering.
 
 ### Balancing
 
-- Evaluate the provisional default five-second stabilization duration.
-- Evaluate individual stabilization duration differences.
-- Evaluate combination preparation during stabilization.
-- Evaluate simultaneous combinations originating from different physical statuses.
-- Evaluate cross-party combination rotation.
-- Evaluate personal status application restrictions as protection against stabilization bypass.
+- Evaluate the provisional five-second default and individual duration differences.
+- Evaluate preparation during stabilization and interaction with ordinary decay.
+- Evaluate concurrent different-family combinations and cross-group contributions under shared family limits.
+- Evaluate individual lingering effects and the resulting recovery windows.
 
 ### Visual Representation
 
-- Establish stabilization indicators.
-- Establish remaining-duration visualization.
-- Establish feedback for prevented combination activation.
-- Establish feedback for prevented personal status applications.
-- Establish ownership-specific multiplayer presentation.
-- Distinguish personal and party-wide stabilization restrictions.
+- Establish enemy-wide family indicators and remaining-duration visualization.
+- Establish feedback for blocked activation and distinguish other eligibility restrictions.
+- Avoid obsolete ownership-specific stabilization presentation.
 
 See [[Status Consolidation]], [[Status Balancing]] and [[Status Visuals]].
 

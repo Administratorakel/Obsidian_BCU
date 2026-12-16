@@ -17,7 +17,7 @@
 - Coordinated contributions from independent groups and solo players increase the enemy's DMG vulnerability.
 - Continued status application allows maintenance and improvement of the incorporated damage effects.
 - Viral Stack progression, individual Viral Stack strength, incorporated damage strength and individual damage attribution are separate mechanics.
-- World stabilization prioritizes new combination opportunities over maintenance of existing Viral Wounds.
+- The universal combination priority system prioritizes new combinations and genuine progression over maintenance of existing Viral Wounds. World Stabilization is a separate enemy-wide activation restriction.
 - Changes in group ownership have irreversible consequences for detached Viral Stacks.
 
 ---
@@ -47,10 +47,10 @@ See [[Status]] and [[Party]].
 The initial activation requires:
 
 - A completed set of six Poison stacks.
-- A completed set of six Slash stacks (Laceration).
+- A completed set of six Slash stacks, either primary Laceration or an eligible completed secondary Slash pool. Primary takes consumption priority when both qualify.
 - Both sets must belong to the same eligible group or solo player.
 
-Combination eligibility is checked before the applicable ordinary sixth-stack payoff, according to the general combination priority system.
+Combination eligibility is checked before the applicable ordinary sixth-stack payoff, subject to the universal priority hierarchy, enemy-wide Slash family availability and applicable World Stabilization. See [[Status Combinations]].
 
 Upon successful initial activation:
 
@@ -67,38 +67,49 @@ Viral Wounds is independent of subsequently accumulating ordinary status pools. 
 
 ## 4. Secondary Physical Stack Accumulation
 
-Secondary physical accumulation is a universal physical status mechanic, not an exclusive property of Viral Wounds. The following describes its interaction with Slash and Viral Wounds. The universal implementation belongs in [[Status]] and the relevant individual physical status notes.
+Secondary physical accumulation is universal, not exclusive to Viral Wounds. See [[Status Stacking]], [[Status Duration]] and [[Slash]].
 
 ### Primary Slash Pool
 
-- An ordinary Slash pool accumulates toward six active stacks and Laceration.
-- Once the primary pool is full, an incoming successful Slash application is compared against its weakest active stack.
-- If the incoming stack is strictly stronger, it replaces the weakest active stack.
-- The displaced stack enters the secondary Slash pool.
-- If the incoming stack is weaker or equally strong, it enters the secondary pool directly.
-- The primary pool therefore retains the six strongest available active stacks while the secondary pool receives excess applications.
+- Successful applications fill primary up to six active stacks (Laceration). The sixth application completes primary but does not itself produce a secondary stack.
+- Subsequent applications compare incoming stored offensive DMG, including applicable stored critical properties, with the weakest primary record. FIFO selects the oldest among equally weak retained candidates.
+- Only strictly stronger incoming values replace a primary record. Route the displaced record to secondary, preserving its original timestamp, category, stored properties and individual attribution.
+- Equal or weaker incoming records enter secondary directly without modifying primary.
 
 ### Secondary Slash Pool
 
-- The secondary pool holds up to six stacks.
-- Secondary stacks provide no ordinary Slash or Laceration effect while stored in this pool.
-- Once full, a stronger incoming secondary stack replaces the weakest stored secondary stack.
-- Weaker or equally strong incoming secondary stacks are discarded when the secondary pool is full.
-- The secondary pool has its own independent expiration timer and gradual physical-style stack decay.
-- Every successful applicable Slash application refreshes the secondary timer, even if neither pool receives a stronger stack.
-- The primary timer also refreshes on successful applications, provided its active status or combination permits refreshing.
-- Fixed-duration combination effects are not automatically extended through ordinary applications.
-- If the primary pool drops below six stacks, the entire secondary pool is immediately discarded.
+- Secondary holds up to six stacks and provides no ordinary Slash or Laceration DoT.
+- If space remains, retain the routed record. At capacity, replace the weakest secondary record only if the routed value is strictly stronger; use FIFO among equally weak retained candidates. Otherwise discard it.
+- No record is duplicated by displacement. Each successful ordinary application supplies at most one new record across the two pools.
+- Secondary has an independent shared expiration timer and gradual FIFO decay. Primary has its own shared timer.
+- While primary is incomplete, successful applications build and refresh primary only. Subsequent overflow applications to a full primary refresh both eligible timers even when neither retained pool improves.
+- Each eligible timer uses **max(Current Remaining Duration, Incoming Duration)**. Failed or prevented applications refresh neither. Fixed-duration combination effects are not automatically extended.
+- Natural decay or cleansing that reduces a completed primary pool below six discards the entire secondary pool, including its timer and completion timestamp. Secondary threshold loss alone does not remove Laceration.
 
-### Viral Activation from Secondary Slash
+### Primary-First Combination Consumption
 
-- A completed secondary Slash set can serve as the Slash component of a subsequent Viral activation.
-- Six completed Poison stacks are still required.
-- Successful activation consumes the entire secondary Slash set and the contributing completed Poison set.
-- Consuming secondary Slash does not consume, weaken or otherwise remove the primary Slash pool.
-- If Viral Wounds is ineligible and no other combination consumes the secondary set, it remains intact and follows its ordinary replacement, refresh and decay rules.
+- Either completed physical pool can supply six Slash stacks to an eligible Viral activation with six completed Poison stacks from the same ownership context.
+- If both qualify, consume primary first. Primary consumption through a valid combination is not natural decay or cleansing and does not discard secondary.
+- Surviving secondary retains its independent remaining duration, stored values, attribution and completion timestamp. It remains effectless and decays independently.
+- After primary consumption, new applications rebuild primary first. Secondary cannot be replenished or refreshed until primary is complete and another successful application reaches overflow.
+- A completed surviving secondary set can activate an eligible combination even if primary is incomplete or empty. Consuming secondary does not consume, weaken or refresh primary merely because secondary was used.
+- If Viral Wounds is ineligible and no other combination consumes the prepared set, it remains subject to ordinary retention and duration rules.
 
-A contributing group or solo player without a full primary Slash pool must first build its own Laceration normally. A completed ordinary Laceration can participate in a combination under the normal eligibility rules; secondary accumulation supplies further completed sets when the primary pool is retained. The final universal routing order between ordinary and secondary sets belongs to the general combination priority review.
+### Example
+
+| Event | Primary Slash | Secondary Slash | Poison |
+|---|---:|---:|---:|
+| Both physical pools completed | 6 | 6 | 0 |
+| Poison completes | 6 | 6 | 6 |
+| Eligible Viral activation consumes primary | 0 | 6 | 0 |
+| Primary partially rebuilt and Poison completed again | 2 | 6 | 6 |
+| Eligible Viral progression or maintenance consumes secondary | 2 | 0 | 0 |
+
+This example assumes all events occur before applicable decay and all combination eligibility conditions are satisfied. It does not imply a guaranteed activation or bypass of competing combinations.
+
+### Completion Timestamps
+
+Primary and secondary each receive a completion timestamp when reaching six. Replacement and refreshing do not change a still-complete pool's timestamp. Losing and regaining completion establishes a new timestamp. Consumption removes only the consumed pool's completion record. Individual stack timestamps remain distinct from completion timestamps.
 
 ---
 
@@ -257,7 +268,7 @@ If replacement succeeds:
 - All attached Viral Stacks refresh to five seconds.
 - Other detached Viral Stacks continue expiring independently.
 - The contributing completed sets are consumed and can improve the shared incorporated damage pools.
-- Successful replacement counts as progression for world stabilization priority.
+- Successful replacement counts as genuine progression in the universal combination priority hierarchy.
 
 If the weakest stack is attached, a stronger detached stack cannot be selected instead. If the incoming strength is equal to or lower than the weakest stack, replacement fails.
 
@@ -298,7 +309,7 @@ Any successful Viral activation consumes its two contributing completed sets and
 - Groups and solo players that have already contributed may maintain Viral Wounds at any stack count.
 - At maximum capacity, groups and solo players that have not contributed can also perform maintenance if progression is unavailable and at least one attached stack can be refreshed.
 - Maintenance without generation of a new attached stack does not register a contribution.
-- Maintenance remains subject to world stabilization priority.
+- Maintenance remains subject to the universal combination priority hierarchy and applicable activation restrictions.
 - If all four stacks are detached and a valid detached replacement cannot occur, Viral Wounds is ineligible for activation.
 - In this case, neither contributing set is consumed by Viral Wounds, and other eligible combinations or ordinary resolution remain possible.
 
@@ -318,47 +329,58 @@ Any successful Viral activation consumes its two contributing completed sets and
 
 ## 11. World Stabilization & Combination Priority
 
-World stabilization distinguishes genuine progression from maintenance rather than relying solely on whether Viral Wounds is at maximum capacity.
+Viral progression and maintenance are separate from enemy-wide World Stabilization. See [[Status Combinations]] and [[World Stabilization]].
 
-### Progression
+### Universal Resolution Hierarchy
 
-The following count as progression:
+1. New combinations and genuine combination progression, at equal priority.
+2. Combination maintenance, including eligible refreshing and stored-value improvements without genuine progression.
+3. Ordinary sixth-stack payoffs, when no eligible combination takes priority.
+
+Elemental and physical combinations have equal standing within the same tier. When competing for the same completed set, select the oldest eligible completed partner set through FIFO completion timestamps. If priority and relevant completion timestamps are genuinely identical, select randomly, not by stored DMG or a fixed internal status order.
+
+### Viral Progression
 
 - Initial Viral Wounds activation.
 - Generating an additional attached Viral Stack below maximum capacity.
 - Successfully replacing the weakest detached Viral Stack at maximum capacity under Section 9.
 
-Viral progression has equal priority to other new viable status combinations. The general combination priority system resolves competing progression opportunities.
-
-### Maintenance
-
-The following count as maintenance:
+### Viral Maintenance
 
 - Refreshing existing attached Viral Stacks without generating a new one.
 - Improving the activating owner's existing attached Viral Stack.
 - Improving the shared incorporated Slash or Poison sets without generating a new attached Viral Stack.
 
-Other viable new combinations within the activating group's or solo player's status pools take priority over Viral maintenance. If no such combination is available, eligible Viral maintenance may resolve.
+Eligible new combinations and genuine progression take priority over competing Viral maintenance. If no higher-priority eligible opportunity consumes the required sets, maintenance may resolve.
 
 ### Priority Summary
 
 | Situation | Classification |
-| --- | --- |
-| No Viral Wounds exists; initial activation is eligible | Progression |
+|---|---|
+| No Viral Wounds exists; initial activation eligible | Progression |
 | Below four stacks; contributor can generate an attached stack | Progression |
 | Below four stacks; contributor already owns an attached stack | Maintenance |
-| Four stacks; valid detached replacement is available | Progression |
+| Four stacks; valid detached replacement available | Progression |
 | Four stacks; no valid detached replacement, at least one attached stack exists | Maintenance |
 | Four detached stacks; no valid replacement | Ineligible |
 
 ### Simultaneous Opportunities
 
-- If multiple groups or solo players compete for limited Viral progression opportunities, FIFO is determined by when the required completed sets became eligible.
-- Stored DMG strength does not determine the order of competing progression attempts.
-- Genuinely simultaneous opportunities without a distinguishable FIFO order are resolved randomly.
-- Eligibility must be evaluated against the current stack count and ownership after each resolved activation.
+- If independent groups or solo players compete for limited Viral progression opportunities, FIFO is determined by when their required completed sets became eligible.
+- Stored strength does not determine the order of competing attempts. Genuinely simultaneous equal-priority opportunities are resolved randomly.
+- When both physical pools qualify for the same combination, primary is consumed first, as described in Section 4.
+- Resolve eligible combinations sequentially and reevaluate the current state after each activation, including stack count, registrations, detached replacement eligibility and remaining prepared sets.
+- No completed set may be consumed twice. Blocked candidates do not consume their sets merely because activation is prohibited.
+- Immediately reevaluate prepared combinations when applicable World Stabilization expires or an active combination expires and removes a blocking condition. No new application is required if the prepared sets remain eligible.
+- Resolve complete cleansing events before reevaluating combinations.
 
-The complete universal priority order between elemental combinations, physical combinations and other competing opportunities remains a separate system-level review.
+### Enemy-Wide Slash Family Restriction
+
+Only one active Slash-family physical combination can exist against the same enemy. Viral Wounds is a single shared instance; its attached-stack registration and progression do not create additional combination instances. Other Slash combinations cannot activate while the family slot is occupied. Elemental, Impact and Puncture combinations remain eligible under their own rules.
+
+World Stabilization applies to the enemy and corresponding physical family, not to personal or party identities. While applicable Slash Stabilization is active, ordinary Slash buildup, Laceration and secondary overflow remain permitted, but new Slash combination activation is restricted. Party changes cannot remove the restriction.
+
+The general physical combination expiration framework governs applicable stabilization timing when the final Viral Stack naturally expires. No separate stabilization timer or cooldown is created for each individual Viral Stack, detachment, replacement, maintenance or cleansing. Full Viral cleansing releases the active family slot without triggering new stabilization; existing stabilization is unaffected. The five-second attached duration remains distinct from the provisional default World Stabilization duration.
 
 ---
 
@@ -370,7 +392,7 @@ Viral Wounds retains exactly one incorporated Slash set and one incorporated Poi
 
 - The initial combination supplies both incorporated sets.
 - Every subsequent successful activation supplies six Slash and six Poison stacks for comparison against the corresponding incorporated set.
-- Stronger incoming stacks replace the weakest incorporated stacks of their respective status type.
+- Strictly stronger incoming stacks replace the weakest incorporated stacks of their respective status type, using stored offensive DMG including applicable stored critical properties. FIFO selects the oldest among equally weak retained candidates; equal incoming values never replace retained records.
 - Weaker or equally strong incoming stacks are consumed without improving the incorporated set.
 - Slash and Poison are compared independently; an improvement to one set does not require improvement to the other.
 - The incorporated sets retain their strongest six Slash and six Poison stacks rather than adding a second damage set or replacing the entire set wholesale.
@@ -440,7 +462,8 @@ When a cleanse removes multiple but not all Viral Stacks, apply the same FIFO ru
 - Cleansing ordinary Slash or ordinary Poison does not directly cleanse their incorporated Viral Wounds sets.
 - Viral Wounds must itself be cleansed to remove its Viral Stacks.
 - Independently active ordinary and secondary pools continue to follow their applicable cleansing rules.
-- If cleansing causes an ordinary primary physical pool to fall below six stacks, its secondary pool is discarded under the universal secondary accumulation rule.
+- If cleansing reduces a completed ordinary primary physical pool below six stacks, its remaining secondary pool is discarded. Ordinary cleansing affects both pools according to applicable scope; intentional combination consumption is not cleansing.
+- Partial cleansing preserves surviving attached and detached timers. Full cleansing triggers no new World Stabilization and restores no constituent records. Complete entity cleansing removes all applicable independently stored ordinary records as well. See [[Status Cleansing]].
 
 ---
 
@@ -499,8 +522,8 @@ See [[Participation and Loot]], [[Multiplayer]] and [[Damage Calculation]].
 - Successful, unblocked attacks that deal zero DMG through mitigation or resistance can still apply statuses where otherwise eligible.
 - Complete DMG resistance does not inherently prevent status accumulation.
 - Ordinary Status Chance Resistance remains applicable.
-- Active Viral Wounds does not inherently prevent ordinary Slash and Poison accumulation or other eligible status combinations.
-- Secondary pools and ordinary pools remain subject to general physical combination limitations and world stabilization priority.
+- Active Viral Wounds does not inherently prevent ordinary Slash and Poison accumulation or eligible elemental, Impact and Puncture combinations. Other Slash combinations are blocked by the occupied enemy-wide Slash family slot.
+- Secondary and primary pools follow the universal activation restrictions, completion timestamps and combination priority hierarchy in Sections 4 and 11.
 - No completed set may be consumed twice by competing combinations.
 - No combination-specific cooldown is applied.
 
@@ -551,9 +574,9 @@ These values remain subject to playtesting, including potential boss-specific an
 
 ### Remaining Cross-System Implementation Details
 
-- Complete universal status combination priority and set-routing order, including ordinary versus secondary completed physical sets and competing elemental combinations.
-- Universal documentation of secondary physical accumulation, including consistency with the existing Fracture enhancement mechanic.
-- Exact comparison metrics and tie-breaking rules for the individual underlying physical and Poison damage stacks wherever not already defined by their own notes.
+- Implement the finalized universal priority, primary-first routing, secondary duration and completion timestamp rules. See [[Status Combinations]], [[Status Stacking]] and [[Status Duration]].
+- Confirm specialized Poison stored offensive value calculations and any explicit individual exceptions; the universal comparison criterion and strict replacement rules are finalized.
+- Reconcile any remaining individual combination lifecycle exceptions with the enemy-wide World Stabilization framework without adding a separate Viral Stack cooldown.
 - Exact interaction between preserved Poisonous Strikes and independently active ordinary Poisonous Strikes, following the established Poison buff rules.
 - Exact interaction of ordinary and incorporated Laceration tick scheduling, following the general status timing rules.
 - Exact order of vulnerability calculation alongside [[Puncture]] and other damage modifiers.
@@ -561,11 +584,17 @@ These values remain subject to playtesting, including potential boss-specific an
 - Stability Barrier overflow calculation order under the general damage system.
 - Exact interface presentation of detached timers and strength-improvement feedback.
 
-The dedicated Viral progression, maintenance, ownership, detachment, replacement and cleansing rules are established. The outstanding items above are cross-system integration, implementation or balancing details rather than new Viral progression decisions.
+The dedicated Viral progression, maintenance, ownership, detachment, replacement and cleansing rules, together with universal secondary accumulation and combination priority, are established. The outstanding items above are cross-system integration, implementation or balancing details rather than new Viral progression decisions.
 
 ---
 
 ## Related Notes
+
+- [[Status Stacking]]
+- [[Status Duration]]
+- [[Status Cleansing]]
+- [[Status Combinations]]
+- [[World Stabilization]]
 
 - [[Status]]
 - [[Slash]]
