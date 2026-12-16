@@ -2,1033 +2,215 @@
 
 ## Overview
 
-The Status Ownership system determines how statuses are owned, shared, maintained and attributed between individual players, parties and companions.
+Status Ownership determines how statuses are shared, maintained and attributed between solo players, parties and companions. Ownership context, enemy-wide effect identity, retained contributor records, actual DMG attribution, participation credit and personal benefit eligibility are distinct.
 
-### Core Principles
-
-- Ordinary fundamental status pools are party-specific.
-- Independent players possess their own status pools.
-- Party members contribute to shared status pools.
-- Individual contributor attribution is preserved.
-- Elemental combinations are party-specific.
-- Physical combinations are enemy-wide.
-- Enemy-wide defensive debuffs can benefit independent parties.
-- Status ownership, DMG attribution and participation are separate mechanics.
-- Individual status and combination mechanics can override universal ownership rules.
-
-See [[Status]], [[Party]] and [[Status Combinations]].
-
----
+See [[Status]], [[Party]], [[Status Structural Consolidation]] and [[Status Combinations]].
 
 ## 1. Ownership Classifications
 
-| Mechanic | Ownership |
+| Mechanic | Scope |
 |---|---|
-| Ordinary physical status pools | Party-specific |
-| Ordinary elemental status pools | Party-specific |
-| Enhanced physical statuses | Party-specific |
-| Completed elemental sets | Party-specific |
-| Elemental combinations | Party-specific |
-| Physical combinations | Enemy-wide |
-| Effective DMG Vulnerability | Enemy-wide |
-| Effective DEF reduction | Enemy-wide |
-| Effective crowd control | Enemy-wide |
+| Ordinary physical primary and secondary pools | Solo or party context |
+| Ordinary elemental pools | Solo or party context |
+| Enhanced physical statuses and completed elemental sets | Solo or party context |
+| Elemental combinations | Solo or party context |
+| Physical combinations | Shared enemy-wide, one per physical family |
+| Effective DEF reduction, vulnerability and crowd control | Enemy-wide |
 | Enemy Stability Barrier | Enemy-wide |
 | Personal status-generated buffs | Individual eligibility |
-| World Stabilization | Party-specific |
+| World Stabilization | Enemy-wide, independent per physical family |
+| Viral Stack registration | Individual group or solo identity within shared Viral Wounds |
 
-Independent solo players maintain their own ordinary status pools.
+Otherworldly statuses are reviewed individually; see [[Instability]] and [[Coptering]].
 
-Otherworldly ownership mechanics are determined individually.
+## 2. Ordinary Status Pools
 
-See [[Instability]] and [[Coptering]].
+Members of the same party contribute to the same applicable status pools against an enemy. Solo players maintain independent pools. Party size does not increase ordinary stack limits.
 
----
+Members can apply, replace and refresh eligible stacks, reach thresholds and prepare combinations collectively. Independent contexts cannot ordinarily replace, refresh, consume or borrow each other's ordinary stacks or completed sets.
 
-## 2. Ordinary Status Pool Ownership
+Physical statuses have a primary active pool and a secondary effectless accumulation pool. Each has a maximum of six stacks and its own applicable duration and completion record. Fracture enhancement is a distinct progression record. Follow [[Status Stacking]] for overflow, decay, threshold loss and primary-first combination consumption. A surviving completed secondary pool may supply a combination while the primary is incomplete after valid primary consumption. Neither pool is shared across independent ownership contexts.
 
-Every ordinary fundamental status pool belongs to its corresponding party or independent solo player.
+## 3. Individual Stack Attribution and Retention
 
-### Party-Shared Pools
+Each retained stack preserves its original contributor, originating damage source, Damage Category, stored offensive DMG, applicable stored critical and status-specific properties, and original application timestamp.
 
-Members of the same party contribute to the same status pool against the same enemy.
+PH and MA stacks share the same applicable pool, contribute equally to thresholds and compete without category preference. Sharing does not merge Damage Categories. Ordinary replacement requires a strictly stronger incoming record under [[Status Stacking]]; FIFO selects the oldest among equally weak retained candidates. Equal incoming records do not replace existing records. Physical overflow retains the displaced or routed record's original timestamp and attribution without duplicating it.
 
-Party members can collectively:
+Replacement changes future attribution only for the replaced record. Previously dealt DMG, aggro and participation remain credited. Rejected incoming records do not acquire attribution over retained stacks; eligible refreshing and physical overflow remain possible.
 
-- Apply status stacks.
-- Replace existing stacks.
-- Refresh eligible shared durations.
-- Reach completion thresholds.
-- Generate enhanced physical statuses.
-- Complete elemental sets.
-- Fulfill combination requirements.
+## 4. Joining a Party and Ownership Context Merging — Deferred
 
-The number of party members does not increase the ordinary maximum stack count.
+New applications use the player's current context. New members may contribute to existing ordinary party pools under their applicable rules. Joining does not automatically grant existing personal buffs or change enemy-wide stabilization. Viral Stack detachment and registration follow [[Viral Wounds]].
 
-### Independent Pools
+The following previously documented merge design is retained for later multiplayer implementation and testing, not as a finalized algorithm for the revised physical pool framework:
 
-Independent parties and non-allied solo players maintain separate status pools.
+- Ordinary merged stack count equals the largest original stack count, not the sum. Retain the strongest eligible records up to that count. Legacy selection priority: intrinsic status strength, stored offensive DMG, then newest timestamp. Preserve original contributors, stored values, timestamps and chronological FIFO order. The merged ordinary pool inherits the longest remaining duration without a free refresh. Merging does not itself constitute an application or create a completion threshold.
+- Example: pools containing 100/200/300/400 and 150/180/350 retain four records (200/300/350/400) under the earlier proposal.
+- Completed sets and same-type elemental combination instances are retained intact rather than reconstructed. Earlier design selects the stronger instance, with newer completion winning equal-instance ties; preserve its own remaining duration, stored values and attribution. No reactivation or refresh occurs merely through merging.
+- Reconcile these legacy selection rules with strict individual replacement, independent primary/secondary pools, Fracture enhancement and specialized completed-set metrics before implementing merging. Equal composite-instance selection is distinct from ordinary individual stack replacement.
+- Shared physical conditions are never merged, duplicated or transferred as exclusive packages merely because party identities change. Enemy-wide stabilization timers are unchanged.
 
-They cannot ordinarily:
+See [[Status Stacking]], [[Status Duration]], [[Status Combinations]] and [[World Stabilization]].
 
-- Replace another party's stacks.
-- Refresh another party's ordinary status durations.
-- Consume another party's completed sets.
-- Use another party's status buildup to fulfill combination requirements.
+## 5. Leaving a Party, Disbanding and Contributor Persistence
 
-See [[Status Application]], [[Status Stacking]] and [[Status Duration]].
+When a player leaves, their existing ordinary contributions remain in the original pool, retaining stored values, category, critical properties, timestamps, contributor attribution and applicable remaining duration. New applications belong to the new solo or party context; they do not directly maintain the former pool.
 
----
+When a party disbands, existing ordinary pools persist until natural expiration or removal, without redistribution. Disbanded pools cannot receive new ordinary applications or ordinary duration refreshing. Former members establish independent contexts for subsequent applications. Shared physical conditions remain governed by their individual lifecycle rules; group dissolution may detach a Viral Stack.
 
-## 3. Individual Stack Attribution
+Existing retained status contributions remain functional if their contributor dies, disconnects, leaves the map or combat, changes weapons or leaves the party, until expiration, removal or eligible replacement. Absence does not inherently shorten duration, recalculate stored offensive values, reassign attribution or erase earned participation. Later equipment, attribute and buff changes do not retroactively alter retained offensive records unless explicitly specified. Target-side defensive properties remain dynamic when damage resolves.
 
-Shared pool ownership does not remove individual stack attribution.
+Personal buffs and presence-dependent effects follow individual rules. This persistence does not establish new encounter-reset or player-buff behavior. Exceptional party transitions remain deferred.
 
-Each stack retains its applicable:
+See [[Status Duration]], [[Status Damage]] and [[Viral Wounds]].
 
-- Original contributor.
-- Originating damage source.
-- Damage Category.
-- Stored offensive DMG.
-- Critical properties.
-- Application timestamp.
-- Status-specific properties.
+## 6. Companion Contributions
 
-Different party members can contribute different offensive values and Damage Categories to the same pool.
-
-### Replacement
-
-When a stack is replaced:
-
-- Future DMG attribution transfers to the incoming contributor.
-- Previously dealt DMG remains attributed to the original contributor.
-- Previously generated aggro remains unchanged.
-- Previously earned participation credit remains unchanged.
-
-### Rejected Applications
-
-A weaker application rejected through ordinary stack replacement does not acquire attribution over the retained stack.
-
-Eligible duration refreshing remains possible.
-
-See [[Status Stacking]] and [[Status Damage]].
-
----
-
-## 4. Physical & Magical Contributions
-
-Physical and magical contributions share the same underlying status pool.
-
-### General Rules
-
-- Both Damage Categories contribute equally toward completion thresholds.
-- Neither Damage Category receives preferential retention.
-- Stacks compete through ordinary weakest-value replacement.
-- Individual Damage Categories remain preserved.
-- The effective Damage Category distribution can change through subsequent applications.
-
-Sharing a status pool does not convert its individual damage components into a single Damage Category.
-
-See [[Status Application]] and [[Status Damage]].
-
----
-
-## 5. Joining a Party
-
-When an independent player joins a party, their applicable existing ordinary status pools merge with the party's corresponding pools.
-
-### General Rules
-
-- Existing stack counts are not added together.
-- The strongest eligible stacks are retained.
-- Original contributor attribution is preserved.
-- Original application timestamps are preserved.
-- Original stored offensive values are preserved.
-- Merging does not inherently create additional status applications.
-
-New party members can immediately contribute to existing party-owned ordinary status pools.
-
-They can:
-
-- Apply additional stacks.
-- Replace existing stacks.
-- Refresh eligible durations.
-- Contribute toward completion thresholds.
-- Participate in eligible combinations.
-
-### Personal World Stabilization
-
-New party members carrying personal World Stabilization cannot apply the corresponding fundamental physical status against the affected enemy when joining an otherwise unrestricted party.
-
-This restriction does not automatically transfer to their new party.
-
-Unrestricted members can continue applying the corresponding status and activating eligible combinations.
-
-See [[World Stabilization]].
-
-See [[Status Stacking]].
-
----
-
-## 6. Merging Ordinary Status Pools
-
-### Merged Stack Count
-
-**Merged Stack Count = Largest Original Stack Count**
-
-The strongest available stacks from all merging pools are retained until the resulting stack count is reached.
-
-### Retention Priority
-
-1. Highest intrinsic status strength.
-2. Highest stored offensive DMG.
-3. Newest application timestamp.
-
-### Example
-
-| Player A | Player B |
-|---:|---:|
-| 100 | 150 |
-| 200 | 180 |
-| 300 | 350 |
-| 400 | — |
-
-The merged pool retains four stacks.
-
-Retained stored DMG values:
-
-200, 300, 350, 400.
-
-### Duration
-
-The merged ordinary pool inherits the longest remaining duration.
-
-Merging does not provide a free duration refresh.
-
-### Completion Thresholds
-
-Merging cannot artificially trigger a new completion threshold merely by adding existing stack counts together.
-
-### Attribution
-
-Retained stacks preserve:
-
-- Their original contributors.
-- Their stored offensive values.
-- Their original application timestamps.
-- Their chronological FIFO order.
-
-See [[Status Stacking]] and [[Status Duration]].
-
----
-
-## 7. Merging Completed Sets
-
-Completed sets are retained as complete instances rather than reconstructed through ordinary stack merging.
-
-### Selection Rules
-
-- The stronger completed set survives.
-- Equally strong completed sets prioritize the newer completed set.
-- The retained set keeps its own remaining duration.
-- Original stored values remain unchanged.
-- Original contributor attribution remains unchanged.
-- Merging does not reactivate the completed set.
-- Merging does not refresh its duration.
-
-Individual completed-set mechanics may require specialized handling.
-
-### Merging Elemental Combinations
-
-If merging ownership contexts contain separate active instances of the same elemental combination:
-
-- The stronger instance survives intact.
-- Equally strong instances prioritize the newer instance.
-- The retained instance preserves its remaining duration.
-- Stored values and contributor attribution remain unchanged.
-- Merging does not reactivate or refresh the combination.
-
-See [[Status Stacking]] and [[Status Duration]].
-
----
-
-## 8. Leaving a Party
-
-When a player leaves a party, their previously contributed stacks remain within the original party's status pools.
-
-### Existing Contributions
-
-Existing contributions retain:
-
-- Stored offensive DMG.
-- Contributor attribution.
-- Damage Category.
-- Critical properties.
-- Application timestamps.
-- Remaining shared duration.
-
-Leaving a party does not inherently remove or redistribute existing contributions.
-
-### Future Contributions
-
-Subsequent applications belong to the player's new ownership context.
-
-This may be:
-
-- Their independent solo status pool.
-- Their new party's status pool.
-
-Future applications do not directly maintain or replace their previously contributed stacks within the former party's pool.
-
-### Attribution
-
-Former party members continue receiving applicable DMG attribution from their previously contributed stacks until those stacks expire, are removed or are replaced.
-
----
-
-## 9. Party Disbanding
-
-When a party disbands entirely, its existing ordinary shared status pools remain active until natural expiration or removal.
-
-### General Rules
-
-- Existing pools are not immediately removed.
-- Existing stacks are not redistributed to their original contributors.
-- Disbanded pools cannot receive further ordinary applications.
-- Disbanded pools cannot receive ordinary duration refreshing.
-- Original stored properties remain unchanged.
-- Original contributor attribution remains preserved.
-
-Former party members establish independent ownership contexts for subsequent applications.
-
-### Active Physical Combinations
-
-Existing enemy-wide physical combinations remain active after their originating party disbands.
-
-Their stored values and attribution remain preserved until expiration, removal or eligible replacement.
-
----
-
-## 10. Contributor Absence
-
-Existing status contributions persist when their original contributor:
-
-- Dies.
-- Disconnects.
-- Leaves the map.
-- Leaves their party.
-
-Contributor absence does not inherently:
-
-- Remove existing stacks.
-- Remove existing stored offensive values.
-- Recalculate existing stored values.
-- Reassign DMG attribution.
-- Remove previously earned participation credit.
-- Shorten remaining durations.
-
-Personal buffs and effects requiring the active presence of a contributor follow their individual mechanics.
-
-See [[Status Duration]] and [[Status Damage]].
-
----
-
-## 11. Companion Contributions
-
-Companions contribute to their owner's corresponding status ownership context.
-
-### Pool Ownership
-
-Companion status applications belong to:
-
-- Their owner's independent status pools when playing solo.
-- Their owner's party-shared status pools when playing in a party.
-
-Companion applications follow ordinary status application and replacement rules.
-
-### Attribution
-
-Companion-generated status DMG contributes toward their owner's:
-
-- DMG attribution.
-- Aggro.
-- Participation.
-- Loot eligibility.
-
-The companion remains identifiable internally as the original originating source.
-
-### Individual Mechanics
-
-Specialized companion effects may define individual exceptions.
+Companions apply statuses to their owner's current solo or party context under ordinary application and replacement rules. Companion-generated status DMG contributes to their owner's attribution, aggro, participation and loot eligibility. Preserve the companion as the original originating source internally. Specialized companion mechanics may explicitly override these rules.
 
 See [[Targeting and Aggro]] and [[Participation and Loot]].
 
----
+## 7. Shared and Independent Damage Resolution
 
-## 12. Shared DMG Resolution
+Within a shared ordinary pool, aggregate applicable offensive contributions sharing the same Damage Category, Damage Type and scheduled damage event according to [[Status Damage]]. Applicable flat DEF is applied once to each such aggregated damage component. Attribute final aggregated DMG proportionally to its individual offensive contributions:
 
-Ordinary damaging status pools resolve their DMG independently from other ownership contexts.
+**Individual DMG attribution = Final aggregated DMG × Individual offensive contribution / Total offensive contribution**
 
-### Party-Shared DMG
+Example: contributions of 400 and 200 producing 450 final DMG receive 300 and 150 respectively. Shared ownership does not duplicate DMG.
 
-Multiple party members can contribute toward the same scheduled damage event.
+Independent damaging pools deal their full applicable damage, with independent durations, schedules and contributor records. Strongest-value modifier aggregation does not suppress independent damage ticks. Ordinary and incorporated Laceration have independent schedules even when their originating contributors share a context. Shared incorporated damage is not duplicated per group or Viral Stack.
 
-Applicable damage components are aggregated when they share:
+Direct and immediately generated status or combination damage resolve simultaneously within one event, with independently calculated components retaining their identities, applicable defenses, critical properties and attribution. Follow [[Status Damage]] for collective resolution, equivalent-interaction proportional Barrier absorption, HP overflow and subsequent separate events. Preserve the attribution of absorbed and overflow components. Death-triggered effects use the final retained status state before removal, not consumed or replaced records unless explicitly preserved.
 
-- The same status pool.
-- The same Damage Category.
-- The same Damage Type.
-- The same scheduled damage event.
+## 8. Enemy-Wide Modifier Aggregation
 
-Applicable flat DEF is applied once to each aggregated damage component.
+Enemy-side effects can benefit attackers outside their originating context. Applicable examples include PH/MA DEF reduction, PH/MA vulnerability, status-specific amplification, crowd control and Barrier weaknesses.
 
-### Individual Attribution
+Group comparable modifiers by applicable source identity and component:
 
-Actual aggregated DMG is attributed proportionally to its individual contributors.
+- Identical ordinary debuff sources use the strongest applicable value, even across independent parties. Weaker suppressed effects retain their duration, progression and other eligible effects. When the strongest ceases to apply, the next strongest takes effect immediately.
+- Compatible distinct sources aggregate additively by default. Multiplicative aggregation is reserved for testing.
+- PH and MA components are selected independently. Flat and percentage DEF reductions are selected independently within each category. Apply percentage reduction before flat reduction.
+- Identical named modifiers from distinct originating abilities may be distinct compatible sources. Repeated instances of the same source use strongest-value aggregation. Ordinary Puncture applied by different players, weapons or abilities remains the same ordinary Puncture source; application identity cannot bypass identical-source aggregation.
+- Independent damaging pools are not suppressed or duplicated by modifier selection.
 
-**Individual DMG Attribution = Final Aggregated DMG × (Individual Offensive Contribution / Total Offensive Contribution)**
+Examples: independent ordinary Puncture values of +10% and +15% yield +15%; compatible +15% Puncture and +50% Viral Wounds yield +65% where both apply. PH/MA flat reductions of 100/40 and 60/80 yield 100/80. Flat PH reductions of 100 and 60 with percentage reductions of 10% and 20% yield flat 100 and percentage 20%.
 
-### Example
+New enemy-side modifiers from the triggering event apply to its simultaneous damage components where applicable. Viral vulnerability applies only to applicable HP damage, including ordinary Barrier overflow, never Barrier damage itself. Specialized interactions remain individually defined.
 
-| Contributor | Offensive Contribution | Final Attribution |
-|---|---:|---:|
-| Player A | 400 | 300 |
-| Player B | 200 | 150 |
-| Total | 600 | 450 |
+See [[Status Damage]], [[Status Resistance]], [[Impact]], [[Puncture]] and [[Viral Wounds]].
 
-The enemy receives 450 actual DMG.
+## 9. Enemy-Wide Crowd Control and Stability Barriers
 
-Shared pool ownership does not duplicate this DMG across party members.
+Crowd control affects the enemy universally. Overlapping stuns retain the longest remaining applicable duration; normal non-Cold Slow uses strongest-value aggregation. Cold from independent parties can collectively contribute toward freezing. Independent party ownership does not bypass Freeze extension restrictions. Crowd-control resistance is enemy-wide unless explicitly specified otherwise. Ice and combination notes govern exact Slow and Freeze interactions; no universal additive CC duration rule is established.
 
-See [[Status Damage]].
+An enemy's Stability Barrier is shared across attackers. Actual Barrier damage and capacity consumed through prevented crowd control contribute toward participation. Destroying the Barrier does not inherently grant additional last-hit credit. Regeneration does not erase earned credit. Individual Barrier penetration, protection and exclusive damage rules remain applicable.
 
----
+See [[Ice]], [[Status Resistance]], [[Stability Barrier System]] and [[Participation and Loot]].
 
-## 13. Independent Party DMG
+## 10. Elemental Combination Ownership
 
-Different parties and independent solo players can maintain separate damaging status pools against the same enemy.
+Independent solo and party contexts may maintain separate eligible instances of the same elemental combination, each with its own stored values, duration, damage attribution, progression and personal benefit eligibility. One context does not ordinarily refresh another context's instance. Applicable enemy-wide modifiers and crowd control follow universal aggregation. Each context independently prepares both constituents under [[Status Combinations]].
 
-### General Rules
+## 11. Shared Physical Combination Framework
 
-- Each ordinary pool calculates its own DMG.
-- Each ordinary pool maintains its own applicable tick schedule.
-- Each ordinary pool maintains its own duration.
-- Independent pools retain independent contributor attribution.
+Each enemy may have one active Slash-family combination, one Impact-family combination and one Puncture-family combination. Different combinations of the same family cannot coexist even when prepared by different parties. Different physical families and eligible elemental combinations can coexist.
 
-Multiple ordinary DoT instances can therefore damage the same enemy simultaneously.
+Both required constituents must originate in the same eligible context. Either completed physical pool can qualify; select primary first when both qualify. Independent groups cannot borrow another group's incomplete buildup or completed sets. An occupied family blocks a different combination of that family without automatically consuming its prepared sets. Ordinary buildup remains possible unless explicitly restricted or routed differently.
 
-Independent ownership does not prevent players from benefiting from applicable enemy-wide defensive debuffs.
+Initial eligible activation establishes the shared condition, retained constituent records, original individual contributors, applicable group identities, progression, timers and registration where individually defined. It does not grant exclusive ownership of the condition.
 
----
+Resolve candidates under [[Status Combinations]]: new combinations and genuine progression first, maintenance second, ordinary sixth-stack payoffs third. Reevaluate after each activation and never consume the same completed set twice. Immediately reevaluate when a blocking combination or stabilization ends; no new application is required. After cleansing, reevaluate only after the complete cleansing event.
 
-## 14. Enemy-Wide Defensive Debuffs
+## 12. Cross-Context Contributions, Retention and Maintenance
 
-Certain status effects modify the enemy itself rather than only modifying interactions with their originating party.
+Eligible independent contexts can contribute to an existing shared physical condition only under its individual requirements. Contributions may provide direct constituent improvements, completed sets, progression, duration maintenance or participation credit as specified. Do not duplicate exclusively incorporated contributions as ordinary buildup.
 
-### Enemy-Wide Effects
+Where individual record improvement is permitted, compare stored offensive DMG including applicable stored critical properties. Replace only with strictly stronger eligible records; FIFO selects the oldest among equally weak retained candidates. Preserve the incoming record's own category, timestamp, attribution and stored properties. Individual composite strength metrics and Viral Stack replacement remain separate.
 
-Examples:
+Weaker or equal contributions do not universally consume resources, refresh duration, grant personal buffs or register participation. Where refreshing is allowed, use the greater of current remaining duration and incoming default duration unless individually specified otherwise. Fixed durations do not gain universal refreshing. Ordinary improvements do not inherently reset progression, extension counters or critical properties.
 
-- Physical DEF reduction.
-- Magical DEF reduction.
-- Physical DMG Vulnerability.
-- Magical DMG Vulnerability.
-- Applicable status-specific DMG amplification.
-- Applicable crowd-control effects.
-- Applicable Stability Barrier weaknesses.
+There is no universal once-per-party contribution prohibition, exclusive owner transfer, whole-package replacement or ownership-specific physical family limit. Individual registration and repeat eligibility rules govern. Party membership changes do not create extra family slots or automatically impose participation restrictions on joining or departing members.
 
-These effects can benefit players outside their originating party.
+See [[Status Combinations]], [[Status Stacking]] and [[Status Duration]].
 
-### Identical Sources
+## 13. Viral Wounds Registration Exception
 
-Identical DEF reduction and Vulnerability sources use strongest-value aggregation.
+[[Viral Wounds]] is one shared enemy-wide Slash-family condition. Its individual Viral Stack registration is distinct from the identity of the combination and from incorporated damage attribution.
 
-### Different Sources
+Each eligible group or solo identity can own one attached Viral Stack, within the individually established cap. Eligible maintenance can recur; maintenance alone does not register a new contribution. Group dissolution or a solo owner joining a group irreversibly detaches its stack. Ordinary group membership changes preserve attached group registration. Detached stacks cannot refresh; progression, replacement and registration release follow the individual note.
 
-Different compatible DEF reduction and Vulnerability sources stack additively within their corresponding calculation categories.
+Attached stacks share their specified timer, detached stacks maintain independent timers. Detachment, replacement, individual stack expiration and partial cleansing do not remove corresponding incorporated damage records merely because their Viral Stack changes. Shared incorporated Slash and Poison records retain their original individual attribution. They are not duplicated by the number of registered groups or stacks.
 
-### Independent Damage Categories
+Final Viral Stack natural expiration establishes enemy-wide Slash Stabilization (provisional five seconds). Individual expiration while other stacks remain, detachment, replacement, maintenance and cleansing do not independently establish stabilization. Existing stabilization cannot be cleansed.
 
-Physical and magical defensive debuffs are evaluated independently.
+## 14. Participation Records and Personal Benefits
 
-### Expiration
+Keep retained constituent records, current group identities, actual generated DMG attribution, historical participation credit and personal benefit eligibility separate.
 
-When the strongest applicable ordinary debuff expires, the next strongest active applicable debuff takes effect.
+Eligible contributions may grant proportional participation credit without replacing retained damage values. Submitted stored DMG can inform weighting where established; the exact relationship remains undecided. A weaker contribution does not inherently gain a share of future damage or a personal buff. Previously earned damage and participation credit persist after replacement, cleansing or Barrier regeneration. Future damage credit follows retained records and applicable amplification attribution rules.
 
-The underlying ordinary status pools remain independently owned.
+Shared ownership does not grant personal buffs to every party member. Individual statuses and combinations determine beneficiaries, including Poisonous Strikes, eligible weaker contributions and completed-set replacement. Joining a party does not automatically grant existing contributor-specific benefits.
 
-See [[Status Damage]] and [[Status Resistance]].
+Identical personal buff sources use strongest-value aggregation while weaker instances retain independent durations. Compatible distinct sources may stack additively under the source identity framework. Newly generated personal offensive buffs affect subsequent damage instances only, never the triggering offensive snapshot.
 
----
+See [[Poison]], [[Status Damage]] and [[Participation and Loot]].
 
-## 15. Enemy-Wide Crowd Control
+## 15. World Stabilization
 
-Crowd control affects the enemy universally regardless of its originating party.
+World Stabilization is tracked against the enemy independently for Slash, Impact and Puncture. It is not personal or party-specific. Every context is subject to the same applicable family restriction, including groups that did not participate in the originating combination.
 
-### General Rules
+Ordinary physical buildup, enhanced effects and secondary overflow remain permitted during stabilization unless an explicit individual restriction applies. Applicable physical combination activation is blocked; party changes, guaranteed activation and resistance do not inherently bypass it. Party changes do not transfer, merge, refresh or remove enemy-wide timers.
 
-- Overlapping stuns retain the longest remaining applicable duration.
-- Normal non-Cold Slow follows strongest-value aggregation.
-- Cold applications from independent parties can collectively contribute toward freezing the enemy.
-- Freeze extension restrictions cannot ordinarily be bypassed through independent party ownership.
-- Crowd-control resistance is enemy-wide unless individually specified differently.
-
-Ordinary status buildup remains independently owned even when its resulting crowd-control effects are resolved universally.
-
-Individual Ice and combination mechanics determine their exact Slow and Freeze interactions.
-
-See [[Ice]] and [[Status Resistance]].
-
----
-
-## 16. Enemy-Wide Stability Barriers
-
-An enemy possesses one universal Stability Barrier that independent parties can collectively weaken.
-
-### General Rules
-
-- Barrier capacity is shared across all attackers.
-- Applicable Barrier DMG contributes toward participation.
-- Barrier capacity consumed through prevented crowd control contributes toward participation.
-- Destroying the Barrier does not inherently grant additional last-hit participation credit.
-- Previously earned Barrier participation remains recorded if the Barrier regenerates.
-
-Individual Barrier interactions remain governed by their respective status and combination mechanics.
-
-See [[Stability Barrier System]] and [[Participation and Loot]].
-
----
-
-## 17. Combination Ownership
-
-Combination ownership differs between elemental and physical combinations.
-
-### Elemental Combinations
-
-Elemental combinations remain party-specific.
-
-Independent parties may maintain separate instances of the same elemental combination against the same enemy.
-
-Their applicable:
-
-- Stored values.
-- Durations.
-- DMG attribution.
-- Progression.
-- Contributor-specific benefits.
-
-remain independently managed.
-
-### Physical Combinations
-
-Physical combinations are enemy-wide.
-
-Only one active instance of each individual physical combination can exist against the same enemy.
-
-Different physical combinations originating from the same physical status may coexist when activated by different parties.
-
-### Example
-
-The following combinations may coexist:
-
-| Party | Slash Combination |
-|---|---|
-| Party A | Frozen Wounds |
-| Party B | Conductive Wounds |
-| Party C | Viral Wounds |
-| Party D | Cauterization |
-
-Each combination remains subject to its individual requirements and ownership restrictions.
-
-See [[Status Combinations]].
-
----
-
-## 18. Combination Eligibility
-
-Parties must independently fulfill the applicable status requirements for combination activation.
-
-### General Rules
-
-- A party cannot use another party's ordinary status stacks.
-- A party cannot consume another party's completed elemental sets.
-- A party cannot use another party's enhanced physical statuses.
-- Only the activating party's applicable status resources are consumed or preserved according to the combination's mechanics.
-
-### Physical Combination Limit
-
-A party can ordinarily own only one active physical combination per originating physical status against the same enemy.
-
-The restriction is evaluated independently for:
-
-- Slash combinations.
-- Impact combinations.
-- Puncture combinations.
-
-Different parties can own different combinations originating from the same physical status.
-
-### Exceptional Party Ownership Transitions
-
-If party ownership changes result in a party owning multiple active combinations originating from the same physical status:
-
-- Existing combinations remain active.
-- Existing combinations are not forcibly removed.
-- The party cannot acquire another combination originating from that physical status while the ordinary ownership limit is reached or exceeded.
-- Applicable World Stabilization restrictions continue to apply.
-
-This rule primarily handles exceptional ownership transitions rather than establishing a dedicated party-merging feature.
-
-### Participation Without Ownership
-
-A party already owning a physical combination can submit a weaker contribution to another active physical combination originating from the same fundamental physical status.
-
-The contribution must not transfer ownership.
-
-All applicable participation restrictions, World Stabilization restrictions and individual requirements remain applicable.
-
-Stronger or equally strong contributions that would exceed the ownership limit remain prohibited.
-
-See [[Status Combinations]].
-
----
-
-## 19. Physical Combination Records
-
-Enemy-wide physical combinations distinguish between three separate records.
-
-| Record | Purpose |
-|---|---|
-| Ownership | Identifies the party owning the retained combination instance |
-| DMG Attribution | Identifies contributors receiving actual generated DMG credit |
-| Participation | Records parties and contributors that have contributed to the active combination |
-
-These records do not inherently represent the same entities.
-
-### Example
-
-A party can contribute to an existing stronger physical combination without acquiring ownership or future actual DMG attribution.
-
-Its successful contribution still grants applicable participation credit and contributor-specific benefits.
-
----
-
-## 20. Initial Physical Combination Activation
-
-When no corresponding physical combination is active, an eligible activation establishes a new enemy-wide instance.
-
-The activation determines:
-
-- Initial owning party.
-- Initial stored combination values.
-- Initial DMG attribution.
-- Initial duration.
-- Initial participation records.
-- Applicable contributor-specific benefits.
-
-The activating party is registered as a participant in that combination.
-
----
-
-## 21. Weaker Cross-Party Contributions
-
-An independent eligible party can contribute to an already active physical combination.
-
-If its submitted combination values are weaker than the retained values:
-
-- Its required status resources are consumed according to the individual combination mechanics.
-- The existing combination retains its stored values.
-- The existing owning party retains ownership.
-- Existing actual DMG attribution remains unchanged.
-- The duration can be refreshed.
-- Existing diminishing returns progression remains unchanged.
-- The contributing party is registered as a participant.
-- The contributing party receives applicable proportional participation credit.
-- Eligible contributor-specific buffs may activate.
-
-### Duration
-
-The refreshed duration cannot shorten the existing remaining duration.
-
-Otherwise fixed-duration physical combinations can receive eligible cross-party refreshing for now.
-
-### Further Combination Opportunities
-
-A party that contributes without acquiring ownership can remain eligible to activate a different combination originating from the same physical status.
-
-However, it cannot contribute to the same active physical combination again.
-
-See [[Status Duration]] and [[Status Combinations]].
-
----
-
-## 22. Stronger & Equal Cross-Party Contributions
-
-If an eligible independent party contributes stronger or equally strong combination values, the existing physical combination can be replaced.
-
-### Replacement Effects
-
-- Ownership transfers to the incoming party.
-- Retained stored combination values are replaced.
-- Future actual DMG attribution is updated.
-- Applicable diminishing returns progression resets.
-- The longer remaining duration is preserved.
-- Previous participation credit remains preserved.
-- Previous participating parties remain registered.
-
-### Previous Owner
-
-The previous owning party becomes eligible to activate a different combination originating from the same physical status, provided its remaining requirements and restrictions permit it.
-
-It remains unable to contribute to the same active physical combination again.
-
-See [[Status Stacking]], [[Status Duration]] and [[Status Combinations]].
-
----
-
-## 23. Physical Combination Participation Restrictions
-
-Each participating party can contribute to the same active enemy-wide physical combination only once.
-
-### General Rules
-
-The restriction applies to:
-
-- The initial activating party.
-- Parties submitting weaker contributions.
-- Parties submitting equally strong contributions.
-- Parties submitting stronger contributions.
-- Former owning parties.
-
-Replacing the retained combination does not erase its existing participating-party records.
-
-### Party-Wide Restriction
-
-The participation restriction applies to the entire participating party, including members who did not personally contribute.
-
-New members joining a participating party inherit its applicable participation restrictions.
-### Leaving a Participating Party
-
-Players leaving a participating party retain its applicable combination participation restrictions.
-
-- Leaving does not restore eligibility to contribute to the same active physical combination.
-- Former members receive the corresponding World Stabilization restriction when the combination naturally expires.
-- Changing parties cannot bypass existing participation restrictions.
-
-### Merging Participating Parties
-
-When party ownership contexts merge:
-
-- Existing combination participation restrictions are preserved.
-- The resulting party inherits the applicable restrictions of both originating parties.
-- Merging does not restore previously consumed contribution opportunities.
-### Expiration
-
-A participating party cannot ordinarily activate the same combination again until:
-
-1. The corresponding active combination has ended.
-2. Its applicable World Stabilization restriction has expired.
-
-Cleansing does not trigger a new World Stabilization duration.
-
-Existing World Stabilization restrictions remain unaffected by cleansing.
+Natural expiration or individually established lifecycle triggers establish applicable stabilization. Cleansing does not create new stabilization and cannot remove existing stabilization. Individual active and lingering phases determine timing; Viral Wounds follows Section 13. Immediately reevaluate prepared combinations when the restriction ends.
 
 See [[World Stabilization]].
 
----
+## 16. Cleansing Ownership
 
-## 24. Combination Participation Credit
+For applicable shared physical combinations, reconstruction is based on currently retained constituent records, including improvements, and attributed to their contributing groups rather than an exclusive current owner or all historical participants. Retain 50% of each contributing group's applicable stored value per contributed constituent and distribute evenly across three reconstructed ordinary stacks (group-specific total divided by six per stack). Preserve applicable category distribution, critical properties and original attribution proportionally; do not reapply combination-specific critical multipliers or reconstruct from actual generated DMG. Compare against independently accumulated ordinary records and retain strongest three where applicable; ordinary default duration applies. Reconstruction does not itself restore completed or enhanced states.
 
-Successful contributions to enemy-wide physical combinations can grant participation credit independently of actual generated DMG.
+Viral Wounds explicitly restores no constituents on cleansing. Complete entity cleansing removes reconstructed ordinary records as well. Existing stabilization and earned participation remain unaffected. Detailed constituent allocation, mixed categories, secondary reconstruction and exceptional group transitions remain deferred until cleansing implementation. Follow [[Status Cleansing]] and individual exceptions.
 
-### Contribution Strength
+## 17. Status Spreading Ownership
 
-Participation credit is proportional to the applicable submitted stored DMG.
+Spread statuses preserve applicable original stored offensive values and contributor attribution under the originating mechanic. The triggering player does not automatically acquire all transferred damage credit. Contributor count does not inherently multiply spread stacks. Individual spreading may preserve proportional contributions from multiple original contributors.
 
-Weaker contributions can therefore grant participation credit without replacing the stronger retained combination.
+Spreading retains the originating ownership context; changing parties does not transfer previously contributed statuses to the new party. Former members cannot maintain their former ordinary pools through new applications. Pools without eligible maintenance naturally expire. Receiving pools follow applicable ownership and retention rules. Inherited physical combination effects do not automatically occupy a family slot or register participation.
 
-### Actual DMG Attribution
+Death spreading references the final retained eligible status state, including improvements from the lethal event. Subsequent damage events resolve separately under [[Status Damage]]. See [[Status Spreading]] and [[Poison]].
 
-Actual combination DMG remains attributed according to its retained stored values and individual attribution mechanics.
+## 18. Aggro, Participation and Loot
 
-Submitting a weaker contribution does not inherently grant a share of the existing stronger combination's future actual DMG.
+Ordinary direct attacks generate normal aggro. Applying a status does not inherently generate additional aggro or duplicate the originating hit's aggro. Status damage generates applicable aggro according to actual individual attribution; shared ownership does not distribute aggro equally among members. Companion aggro follows companion ownership rules. Previously generated aggro remains unchanged when retained contributions change.
 
-### Replacement
+Applicable participation sources include actual HP damage, actual Barrier damage, Barrier capacity consumed through prevented crowd control, eligible physical combination contributions and other individually established sources. Preserve attribution across independently calculated simultaneous components and absorbed or overflow damage. Shared ownership does not automatically grant equal credit to party members. Previously earned credit persists through replacement, cleansing and Barrier regeneration.
 
-When a stronger or equally strong contribution replaces the retained combination:
+The participation and loot formula, combination and Barrier weighting, amplification attribution details and enemy disengagement/recovery reset conditions require further implementation review.
 
-- Previous actual DMG attribution remains recorded.
-- Previous participation credit remains recorded.
-- Future actual DMG attribution follows the incoming stored values.
-- Previous participants retain the credit earned through their earlier contributions.
+See [[Targeting and Aggro]] and [[Participation and Loot]].
 
-### Remaining Development
+## 19. Explicit Exceptions
 
-The exact mathematical relationship between submitted stored DMG and participation credit remains undecided.
+For applicable conflicting mechanical rules, priority is:
 
-This must be established during the participation and loot formula revision.
+1. Explicit enemy-specific or encounter-specific exceptions.
+2. Individual combination mechanics.
+3. Individual fundamental status mechanics.
+4. Universal status mechanics.
 
-See [[Participation and Loot]].
+An exception overrides only its documented scope. Undocumented interactions inherit universal behavior. Obsolete descriptions are not intentional exceptions merely because they appear in an older note. Document specialized ownership, attribution, spreading, progression, participation, personal benefit, and Otherworldly exceptions in the relevant individual note. Communicate relevant differences through appropriate descriptions or feedback; do not expose hidden stored values.
 
----
+## 20. Remaining Development
 
-## 25. Combination Contribution Example
-
-### Initial Activation
-
-Party A activates Frozen Wounds with 1,000 applicable stored DMG.
-
-- Party A owns the combination.
-- Its applicable contributors receive actual generated DMG attribution.
-- Party A is registered as a participant.
-
-### Weaker Contribution
-
-Party B activates Frozen Wounds with 800 applicable stored DMG.
-
-- Party A retains ownership.
-- Existing stored DMG remains 1,000.
-- The duration is refreshed where applicable.
-- Party B receives applicable proportional participation credit.
-- Party B is registered as a participant.
-- Party B can activate a different eligible Slash combination.
-
-### Stronger Contribution
-
-Party C activates Frozen Wounds with 1,500 applicable stored DMG.
-
-- Party C acquires ownership.
-- Stored DMG becomes 1,500.
-- Future actual DMG attribution follows Party C's contributing values.
-- Applicable diminishing returns progression resets.
-- Previous participation credit remains preserved.
-- Parties A, B and C remain registered as participants.
-
-### Result
-
-None of the three parties can contribute to the same active Frozen Wounds combination again.
-
-Other eligible independent parties can still contribute.
-
-The example values illustrate ownership behavior rather than finalized combination DMG calculations.
-
----
-
-## 26. Personal Buff Eligibility
-
-Shared status ownership does not automatically grant personal status-generated buffs to every party member.
-
-### General Rules
-
-- Individual statuses determine their eligible beneficiaries.
-- Individual combinations determine their eligible beneficiaries.
-- Newly joined members do not automatically qualify for existing contributor-specific buffs.
-- Contributors must fulfill the corresponding eligibility requirements.
-- Completed-set replacement can update beneficiary eligibility.
-
-### Weaker Combination Contributions
-
-Eligible contributors can receive applicable combination-specific personal buffs even when their submitted combination values do not replace the retained instance.
-
-### Poisonous Strikes
-
-Eligibility follows the individual Poison mechanics.
-
-See [[Poison]].
-
-### Other Personal Benefits
-
-See the respective individual elemental status and combination notes.
-
----
-
-## 27. World Stabilization Ownership
-
-World Stabilization is party-specific even when its originating physical combination is enemy-wide.
-
-### General Rules
-
-- World Stabilization is tracked independently for Slash, Impact and Puncture.
-- Natural expiration of a physical combination applies the corresponding restriction to all its participating parties.
-- Participating parties receive the same applicable stabilization duration.
-- Parties that did not participate do not inherit that restriction.
-- Ordinary status buildup can continue during World Stabilization.
-- World Stabilization cannot be cleansed or modified through resistance.
-
-### Party Changes
-
-When parties merge, the longer applicable remaining World Stabilization restriction is retained.
-
-Players retain their applicable remaining restrictions when leaving a party.
-
-Party changes must not provide a means of bypassing World Stabilization.
-
-### Individual Stabilization Timing
-
-Each physical combination determines its applicable stabilization timing relative to any active or lingering phases.
-
-### Personal Application Restrictions
-
-Personal World Stabilization can prevent corresponding physical status applications when a restricted player joins an otherwise unrestricted party.
-
-This does not prevent unrestricted party members from applying the corresponding status or activating eligible combinations.
-
-See [[World Stabilization]].
-
----
-
-## 28. Status Spreading Ownership
-
-Spread statuses retain their applicable original contributor attribution.
-
-### General Rules
-
-- Original stored offensive values are preserved according to the spreading mechanic.
-- Original contributors remain attributable.
-- The player triggering spreading does not automatically acquire attribution over all transferred contributions.
-- Spread stacks follow their applicable receiving status pool's ownership rules.
-- The number of contributors does not inherently multiply the number of spread stacks.
-
-Individual spreading mechanics can preserve proportional contributions from multiple original contributors.
-
-### Spreading After Party Changes
-
-Spread statuses preserve their originating ownership context.
-
-- A contributor changing parties does not transfer previously contributed statuses to their new party.
-- Subsequent spreading remains associated with the originating status pool's ownership context.
-- Original contributor attribution remains preserved.
-- Former party members cannot maintain their previous party's pools through new ordinary applications.
-- If the originating party cannot maintain its status pools, those pools naturally expire.
-
-See [[Status Spreading]] and [[Poison]].
-
----
-
-## 29. Aggro Attribution
-
-Status-generated DMG contributes toward enemy aggro according to its actual individual attribution.
-
-### General Rules
-
-- Ordinary direct hits generate their normal aggro.
-- Status application does not inherently generate additional aggro.
-- Subsequent status-generated DMG generates applicable aggro.
-- Shared status pools do not distribute aggro equally among all party members.
-- Previously generated aggro remains unchanged when ownership or stored contributions change.
-- Companion-generated aggro follows companion ownership rules.
-
-See [[Targeting and Aggro]].
-
----
-
-## 30. Participation & Loot
-
-Applicable status-related contributions are considered when determining enemy participation.
-
-### Contribution Sources
-
-- Actual HP DMG.
-- Actual Stability Barrier DMG.
-- Barrier capacity consumed through prevented crowd control.
-- Successful physical combination contributions.
-- Other individually established participation sources.
-
-### General Rules
-
-- Shared pool ownership does not automatically grant equal participation credit to all members.
-- Individual contributor attribution remains relevant.
-- Previously earned participation credit is preserved when stacks are replaced.
-- Cleansing does not remove previously earned participation credit.
-- Barrier regeneration does not remove previously earned participation credit.
-- Combination replacement does not remove previously earned participation credit.
-
-### Remaining Development
-
-The entire participation and loot formula requires revision to account for the expanded contribution system.
-
-Enemy disengagement and recovery-related participation reset conditions remain undecided.
-
-See [[Participation and Loot]].
-
----
-
-## 31. Otherworldly Ownership
-
-Otherworldly statuses are not automatically assigned ordinary party-shared ownership rules.
-
-Their compatibility with universal ownership mechanics is reviewed individually.
-
-See:
-
-- [[Instability]]
-- [[Coptering]]
-
----
-
-## 32. Special Rules & Exceptions
-
-Individual status and combination mechanics take priority over universal ownership rules when explicitly established.
-
-Potential exceptions include:
-
-- Specialized personal buff eligibility.
-- Alternative contributor attribution.
-- Contributor-dependent effects.
-- Specialized spreading ownership.
-- Independent progression records.
-- Restricted combination participation.
-- Alternative combination ownership.
-- Otherworldly ownership mechanics.
-
-Exceptions must be documented within their respective individual notes.
-
-Where applicable, relevant exceptions should also be communicated to players through status descriptions, tooltips or combat feedback.
-
-### Physical Combination Cleansing Ownership
-
-Only the current owning context receives the ordinary constituent statuses restored through physical combination cleansing.
-
-Original individual contributor attribution remains preserved.
-
-Previously participating parties do not receive restored stacks.
-
-This ownership rule remains provisional.
-
-See [[Status Cleansing]].
-
-See [[Status Visuals]].
-
----
-
-## Remaining Development
-
-### Party Ownership
-
-- Review exceptional ownership transitions during multiplayer implementation.
-
-### Combination Attribution
-
-- Review individual combination DMG attribution formulas.
-- Review proportional contribution calculations involving multiple contributors.
-- Review contributor-specific personal buff eligibility.
-
-### Participation
-
-- Revise the participation and loot formula.
-- Establish combination participation weighting.
-- Establish Barrier contribution weighting.
-- Establish enemy recovery-related participation reset conditions.
-
-### Individual Consistency
-
-- Review fundamental status ownership rules.
-- Review elemental combination ownership rules.
-- Review physical combination ownership rules.
-- Review Otherworldly ownership mechanics.
-
-See [[Status Consolidation]] and [[Status Balancing]].
-
----
+- Defer party merging and exceptional ownership transitions until after initial testing; reconcile legacy merge rules with the current pool framework.
+- Defer detailed cleansing reconstruction allocation until implementing cleansing effects.
+- Review individual combination attribution, proportional contributor calculations and specialized personal benefit eligibility.
+- Revise participation and loot weighting, Barrier credit and encounter recovery reset conditions.
+- Test source identifiers, independent modifier components and fallback, additive scaling, independent tick schedules and shared physical family occupancy.
+- Defer multiplicative aggregation comparisons, exact rounding, specialized mixed Barrier interactions, PvP, boss-specific balancing and detailed visuals.
+- Reconcile older individual notes with the shared physical framework without inventing new specialized mechanics.
 
 ## Related Notes
 
@@ -1042,6 +224,13 @@ See [[Status Consolidation]] and [[Status Balancing]].
 - [[Status Cleansing]]
 - [[Status Spreading]]
 - [[World Stabilization]]
+- [[Viral Wounds]]
+- [[Slash]]
+- [[Impact]]
+- [[Puncture]]
+- [[Poison]]
+- [[Status Structural Consolidation]]
+- [[Status Consolidation]]
 - [[Status Balancing]]
 - [[Status Visuals]]
 - [[Multiplayer]]
@@ -1049,3 +238,4 @@ See [[Status Consolidation]] and [[Status Balancing]].
 - [[Participation and Loot]]
 - [[Targeting and Aggro]]
 - [[Stability Barrier System]]
+- [[Damage Calculation]]
