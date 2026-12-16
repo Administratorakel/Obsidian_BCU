@@ -2,97 +2,45 @@
 
 ## Overview
 
-The Status Application system determines how attacks, abilities and other mechanics apply status stacks to an entity.
+The Status Application system determines how attacks, abilities and other mechanics apply status stacks to an entity. Each applicable Damage Type possesses its own Status Chance. Multiple statuses may originate from one hit; applications can be chance-based or explicitly guaranteed. Successful applications interact with the corresponding ownership context and status pools. All successful applications of a hit are processed before combination eligibility is evaluated.
 
-- Each applicable Damage Type possesses its own Status Chance.
-- Multiple different statuses can originate from the same hit.
-- Status applications can be chance-based or explicitly guaranteed.
-- Successful applications interact with the corresponding status pool.
-- Individual status mechanics can override universal application rules.
-
-See [[Status]].
-
----
+See [[Status]], [[Status Structural Consolidation]], [[Status Ownership]] and [[Status Stacking]].
 
 ## 1. Damage Categories & Damage Types
 
 Damage Category and Damage Type are independent classifications.
 
-### Damage Categories
-
-- Physical Damage (PH).
-- Magical Damage (MA).
-
-The Damage Category determines which corresponding defensive attribute mitigates incoming DMG.
-
-- Physical DMG uses Physical DEF.
-- Magical DMG uses Magical DEF.
+- Physical Damage (PH) uses Physical DEF.
+- Magical Damage (MA) uses Magical DEF.
 - Individual mechanics may partially or completely ignore corresponding DEF.
+- Physical and elemental statuses may originate from either category. Magical DMG is not inherently elemental; physical DMG is not restricted to physical status types. Each attack or ability defines its damage composition.
 
-See [[Damage Calculation]].
-
-### Damage Types
-
-#### Physical
-
-| Damage Type | Enhanced Status |
+| Physical Damage Type | Enhanced Status |
 |---|---|
 | [[Slash]] | Laceration |
 | [[Impact]] | Fracture |
 | [[Puncture]] | Breach |
 
-#### Elemental
-
-| Damage Type | Sixth-Stack Payoff |
+| Elemental Damage Type | Sixth-Stack Payoff |
 |---|---|
 | [[Fire]] | Combustion |
 | [[Ice]] | Freeze |
 | [[Lightning]] | Lightning Discharge |
 | [[Poison]] | Poisonous Strikes |
 
-#### Otherworldly
+These payoffs remain subject to combination priority and individual mechanics. Otherworldly statuses ([[Instability]], [[Coptering]]) are reviewed individually for compatibility with universal rules.
 
-- [[Instability]]
-- [[Coptering]]
-
-Otherworldly statuses are reviewed individually to determine their compatibility with universal status mechanics.
-
-### Damage Classification
-
-- Physical statuses can originate from physical or magical DMG.
-- Elemental statuses can originate from physical or magical DMG.
-- Magical DMG is not inherently elemental.
-- Physical DMG is not restricted to physical status types.
-- Each attack and ability defines its own damage composition.
-
-| Damage Component | Damage Category | Damage Type |
-|---|---|---|
-| Physical Slash | Physical | Slash |
-| Magical Slash | Magical | Slash |
-| Physical Impact | Physical | Impact |
-| Magical Impact | Magical | Impact |
-| Physical Puncture | Physical | Puncture |
-| Magical Puncture | Magical | Puncture |
-| Physical Fire | Physical | Fire |
-| Magical Fire | Magical | Fire |
-| Physical Poison | Physical | Poison |
-| Magical Poison | Magical | Poison |
-
----
+For example, Physical Slash and Magical Slash share the Slash Damage Type but retain separate Damage Categories; the same distinction applies to Impact, Puncture, Fire and other applicable types. See [[Damage Calculation]].
 
 ## 2. Individual Status Chances
 
 Every applicable Damage Type within a damage instance possesses its own Status Chance.
 
-### Universal Rules
-
 - Each Damage Type rolls independently.
 - Physical and magical variants of the same Damage Type share its Status Chance roll.
-- Multiple different statuses can be applied simultaneously.
-- There is no universal limit on how many different statuses can originate from one hit.
-- Status Chances can be individually configured for attacks, abilities and damage instances.
-
-### Example
+- Multiple different statuses can be applied by the same hit.
+- No universal limit exists on the number of different statuses originating from one hit.
+- Status Chances can be individually configured per attack, ability and damage instance.
 
 | Damage Type | PH DMG | MA DMG | Total DMG | Status Chance |
 |---|---:|---:|---:|---:|
@@ -101,24 +49,11 @@ Every applicable Damage Type within a damage instance possesses its own Status C
 | Fire | 10 | 40 | 50 | 10% |
 | Total | 130 | 70 | 200 | 70% |
 
-The attack independently rolls:
-
-- 40% Impact Chance.
-- 20% Slash Chance.
-- 10% Fire Chance.
-
-The attack can apply all three statuses, two statuses, one status or no status.
-
-Combined Status Chance represents the sum of individual Status Chances rather than the probability of applying at least one status.
-
----
+The attack independently rolls 40% Impact, 20% Slash and 10% Fire. It can apply all three statuses, two, one or none. Combined Status Chance is the sum of individual chances, not the probability of applying at least one status.
 
 ## 3. Base & Final Status Chance
 
-Status Chance modifiers are differentiated through:
-
-- Base Status Chance % (BC%).
-- Final Status Chance % (FC%).
+Status Chance modifiers are differentiated through Base Status Chance % (BC%) and Final Status Chance % (FC%).
 
 ### Base Status Chance
 
@@ -126,50 +61,29 @@ BC% increases individual base Status Chances proportionally.
 
 **Modified Base Chance = Original Base Chance × (1 + BC Modifier)**
 
-### Example — +50% BC
-
-| Damage Type | Original Chance | Modified Chance |
+| Damage Type | Original Chance | With +50% BC |
 |---|---:|---:|
 | Impact | 40% | 60% |
 | Slash | 20% | 30% |
 | Fire | 10% | 15% |
 | Total | 70% | 105% |
 
-### Final Status Chance
+### Final Status Chance — Proposed
 
-The proposed FC% implementation adds percentage points to the combined Status Chance and distributes them proportionally across the applicable Damage Types.
+The proposed FC% implementation adds percentage points to the combined Status Chance and distributes them proportionally across applicable Damage Types.
 
-### Proposed Example — +50% FC
-
-| Damage Type | Original Chance | Modified Chance |
+| Damage Type | Original Chance | With proposed +50% FC |
 |---|---:|---:|
 | Impact | 40% | 68.57% |
 | Slash | 20% | 34.29% |
 | Fire | 10% | 17.14% |
 | Total | 70% | 120% |
 
-### Remaining Development
-
-The following mechanics have not been finalized:
-
-- Exact FC% distribution.
-- Calculation order between BC% and FC%.
-- Stacking of multiple BC% modifiers.
-- Stacking of multiple FC% modifiers.
-- Whether modifiers can grant Status Chance to Damage Types with zero base Status Chance.
-
-See [[Status Balancing]].
-
----
+Exact FC distribution, BC/FC calculation order, stacking of multiple BC or FC modifiers and eligibility of types with zero base chance remain unresolved. General source aggregation follows [[Status Ownership]] where applicable; it does not finalize these chance-specific formulas. See [[Status Balancing]].
 
 ## 4. Status Chance Above 100%
 
-Individual Status Chances can exceed 100%.
-
-- Every complete 100% guarantees one stack.
-- The remaining percentage represents the chance of applying one additional stack.
-- This calculation occurs independently for each Damage Type.
-- Status Chance Resistance modifies the total applicable Status Chance before determining the number of stacks.
+Each complete 100% of an individual effective Status Chance guarantees one stack; the remainder is the chance of one additional stack. Apply Status Chance Resistance and applicable Vulnerability before determining stack counts. Calculate independently per Damage Type.
 
 | Effective Status Chance | Certain Stacks | Additional Stack Chance |
 |---|---:|---:|
@@ -180,435 +94,151 @@ Individual Status Chances can exceed 100%.
 | 200% | 2 | 0% |
 | 245% | 2 | 45% |
 
-### Important Distinction
-
-Stacks guaranteed through Status Chance are not explicitly guaranteed direct applications.
-
-They remain affected by:
-
-- Status Chance modifiers.
-- Status Chance Resistance.
-- Status Chance Vulnerability.
-
-A combined Status Chance exceeding 100% does not necessarily guarantee an application if no individual Status Chance reaches 100%.
-
-See [[Status Resistance]].
-
----
+Stacks guaranteed by chance are distinct from explicitly guaranteed direct applications: they remain subject to chance modifiers, resistance and vulnerability. Combined chance exceeding 100% does not guarantee an application if no individual effective chance reaches 100%. See [[Status Resistance]].
 
 ## 5. Damage Category Determination
 
-Physical and magical variants of the same Damage Type apply the same underlying status.
+Ordinarily applied stacks possess one category, PH or MA; hybrid stacks do not exist under ordinary application rules. Both categories share the underlying status pool, contribute equally to thresholds and compete equally for retention.
 
-### Universal Rules
+Each successfully applied stack independently rolls its category in proportion to the originating damage instance's PH/MA distribution for that Damage Type before target-side mitigation. Only damage belonging to the relevant type is considered. Multiple stacks from one hit can have different categories.
 
-- Each ordinarily applied stack possesses one Damage Category.
-- Ordinary stacks are either physical or magical.
-- Hybrid PH/MA stacks do not exist under ordinary application rules.
-- Both Damage Categories contribute equally toward status thresholds.
-- Both Damage Categories compete equally during stack replacement.
-- A shared status pool can contain both Damage Categories.
+Example: 70 PH Impact DMG and 30 MA Impact DMG yield a 70% probability of PH Impact and 30% probability of MA Impact for each successfully applied Impact stack. Different types determine their categories independently.
 
-### Category Roll
-
-Each successfully applied stack determines its Damage Category independently.
-
-The probability is proportional to the originating damage instance's PH/MA distribution for the corresponding Damage Type.
-
-- Only DMG belonging to the relevant Damage Type is considered.
-- Damage distribution is calculated before target-side mitigation.
-- Multiple stacks originating from the same hit can possess different Damage Categories.
-
-### Example
-
-An attack contains:
-
-- 70 Physical Impact DMG.
-- 30 Magical Impact DMG.
-
-Each successfully applied Impact stack independently possesses:
-
-- 70% probability of being Physical Impact.
-- 30% probability of being Magical Impact.
-
-Different Damage Types determine their Damage Categories independently.
-
-### Scripted Applications
-
-Guaranteed applications, spreading and combination effects may directly determine or inherit Damage Categories instead of performing ordinary category rolls.
-
-Their exact category assignment is determined by the originating mechanic.
-
-See [[Status Stacking]] and [[Status Spreading]].
-
----
+Guaranteed applications, spreading and combinations may directly determine or inherit categories instead of rolling, according to their originating mechanic. See [[Status Stacking]] and [[Status Spreading]].
 
 ## 6. Guaranteed Status Applications
 
-Certain attacks, abilities, weapon mechanics and status effects can directly apply predefined status stacks.
+Explicitly guaranteed applications apply their defined number of stacks without ordinary chance rolls. They bypass BC/FC modifiers, general and individual Status Chance Resistance and Status Chance Vulnerability. Chance modifiers do not increase their defined count.
 
-These applications do not perform ordinary Status Chance rolls.
+They still respect Application Immunity, ownership, stack limits, replacement, duration, completion thresholds, applicable combination participation and activation requirements. They do not inherently bypass DMG Resistance or Effect Immunity. World Stabilization restricts applicable combination activation, not ordinary fundamental buildup; a guaranteed application does not bypass stabilization or family occupancy when evaluating a combination.
 
-### Bypassed Mechanics
+Guaranteed and chance-based applications can coexist within the same damage instance. Two guaranteed Slash applications and 150% effective Slash Chance produce two guaranteed stacks, one certain chance-based stack and a 50% chance of one additional stack, subject to application eligibility. Process all successful applications under ordinary stacking rules.
 
-Explicitly guaranteed applications are unaffected by:
+Attacks and abilities contribute applicable captured offensive DMG to stored values. Guaranteed application does not itself create an additional damage instance or direct hit. Specialized applications may inherit stored DMG or use individually defined values. See [[Status Damage]].
 
-- Base Status Chance modifiers.
-- Final Status Chance modifiers.
-- General Status Chance Resistance.
-- Individual Status Chance Resistance.
-- Status Chance Vulnerability.
+### Weapon-Specific and Scripted Applications
 
-### Applicable Mechanics
+The Shooting Morningstar's guaranteed defense-reduction applications are intended to integrate with Impact; the weapon mechanic determines exact behavior. Scripted Fire applications, combination-generated applications and Poison spreading follow their individual rules. See [[Status Spreading]] and [[Status Combinations]].
 
-Guaranteed applications continue to respect:
+## 7. Independent Status Rolls and Hit Eligibility
 
-- Application Immunity.
-- Status pool ownership.
-- Maximum stack counts.
-- Stack replacement.
-- Duration rules.
-- Status completion thresholds.
-- Combination activation requirements.
-- Combination participation restrictions.
-- World Stabilization, where applicable.
+Ordinary Status Chances are calculated and rolled independently per damage instance, Damage Type and affected enemy.
 
-Guaranteed applications do not inherently bypass DMG Resistance or Effect Immunity.
+- Missed, dodged or blocked attacks do not ordinarily apply contributing status stacks; explicit non-hit scripted applications follow their own eligibility.
+- Every individual hit of a multi-hit attack performs its own applicable rolls and can have individually configured Status Chances.
+- Multiple stacks from one hit do not represent multiple direct hits.
+- AoE targets roll independently and may receive different types and counts.
+- Category determination and applicable independent status critical rolls remain separate for each eligible application as specified by the individual mechanic.
 
-### Application Count
-
-- Guaranteed applications apply their explicitly defined number of stacks.
-- Status Chance modifiers do not increase this number.
-- Guaranteed and chance-based applications can technically coexist within the same damage instance.
-
-### Example
-
-An attack possesses:
-
-- Two explicitly guaranteed Slash applications.
-- 150% effective Slash Chance.
-
-The attack applies:
-
-- Two guaranteed Slash stacks.
-- One certain chance-based Slash stack.
-- A 50% chance of one additional Slash stack.
-
-The resulting applications are processed according to ordinary stacking rules.
-
-### Stored DMG
-
-Attacks and abilities contribute their applicable offensive DMG to the stored values of their status applications.
-
-Guaranteed application does not inherently create an additional damage instance or direct attack hit.
-
-Specialized applications may inherit existing stored DMG or use individually defined values.
-
-See [[Status Damage]].
-
-### Weapon-Specific Applications
-
-Weapon mechanics may directly apply statuses.
-
-Example:
-
-- The Shooting Morningstar's guaranteed defense-reduction applications are intended to integrate with Impact.
-
-Exact weapon-specific behavior is determined by the originating weapon mechanic.
-
-### Status-Specific Applications
-
-Statuses and combinations can explicitly apply additional statuses.
-
-Examples:
-
-- Scripted Fire applications.
-- Combination-generated status applications.
-- Poison spreading.
-
-These follow their respective individual mechanics.
-
-See [[Status Spreading]] and [[Status Combinations]].
-
----
-
-## 7. Independent Status Rolls
-
-Ordinary Status Chances are calculated and rolled independently:
-
-- Per damage instance.
-- Per Damage Type.
-- Per affected enemy.
-
-### Multi-Hit Attacks
-
-- Every individual damage instance performs its own applicable Status Chance rolls.
-- Different hits of the same attack or ability can possess different Status Chances.
-- Multi-hit attacks can be individually balanced through their respective Status Chances.
-- Multiple stacks from one hit do not inherently represent multiple direct attack hits.
-
-### Area-of-Effect Attacks
-
-- Every affected enemy independently rolls its applicable Status Chances.
-- Different enemies can receive different statuses and stack counts.
-- Damage Category determination occurs independently for each successfully applied stack.
-- Applicable independent status critical rolls are also resolved separately.
-
-See [[Attack Principles]].
-
----
+See [[Attack Principles]] and [[Critical Hits]].
 
 ## 8. Successful & Failed Applications
 
-### Successful Applications
+A successful application is a successful ordinary chance application or a permitted explicitly guaranteed application. Success does not guarantee retention.
 
-A successful application occurs when:
+- Fill available slots under [[Status Stacking]]. A full pool uses strictly stronger replacement; FIFO selects the oldest among equally weak retained candidates. Equal incoming records do not replace retained records.
+- Physical primary overflow routes the displaced primary record or rejected incoming record into the secondary pool without duplication. Secondary records are effectless and follow independent retention and duration rules. Fracture enhancement follows [[Impact]].
+- Rejected weaker or equal incoming records still count as successful applications. Refresh eligible durations according to [[Status Duration]] and individual mechanics, including the distinction between primary rebuilding and secondary overflow refreshing.
+- A failed chance roll, Application Immunity or another explicit application restriction prevents application. Failed applications do not add or replace stacks, refresh ordinary durations or count as successful status-applying hits.
+- Effect Immunity and DMG Immunity do not inherently constitute failed applications.
 
-- An ordinary Status Chance application succeeds.
-- An explicitly guaranteed application is permitted.
+### World Stabilization and Family Occupancy
 
-A successful application does not necessarily result in an additional or replacement stack.
+Enemy-wide World Stabilization is tracked independently for Slash, Impact and Puncture. Ordinary physical buildup, enhanced effects and secondary overflow remain permitted during stabilization unless an explicit individual restriction applies. Applicable physical combination activation is blocked while its restriction is active. Only one active physical combination per family may exist against an enemy; contribution to an existing condition follows its own requirements. A blocked combination does not itself invalidate successful constituent applications or consume their sets. Party membership cannot bypass restrictions. No personal or party-specific stabilization application prohibition exists. See [[World Stabilization]], [[Status Combinations]] and [[Status Resistance]].
 
-If the corresponding pool is already full:
+## 9. Universal Event Resolution
 
-- Incoming stacks are evaluated through weakest-value replacement.
-- An incoming stack may be rejected because its stored value is insufficient.
-- A rejected weaker stack still counts as a successful application.
-- Successful applications refresh eligible shared durations even when their incoming stacks are rejected.
+The following sequence establishes mechanical ordering, not a mandatory engine architecture. See [[Status Structural Consolidation]] and [[Status Damage]].
 
-Individual mechanics may override this behavior.
+1. Capture applicable offensive properties before status application for the current damage instance. Derive stored offensive records from the appropriate captured properties and individual status formulas.
+2. Evaluate hit eligibility, applicable Status Chances, resistance, vulnerability and explicitly guaranteed applications. Determine successful incoming stacks, their applicable categories, stored properties and ownership. Process all successful applications belonging to the hit, including retention, routing and applicable threshold preparation.
+3. Evaluate all eligible combinations using [[Status Combinations]]. New combinations and genuine progression share the highest priority; maintenance is second; ordinary sixth-stack payoffs are third. Elemental and physical candidates have equal standing within a tier. Competing partner sets use completion timestamp FIFO; genuine ties resolve randomly. Select a completed physical primary set first when both primary and secondary are eligible. Recheck eligibility after each successful activation. Do not consume a completed set twice. Resolve applicable outstanding ordinary payoffs after eligible combinations.
+4. Establish all applicable enemy-side DEF reductions and vulnerabilities resulting from this status resolution before calculating simultaneous damage components.
+5. Independently calculate direct attack DMG and immediately generated status or combination DMG according to their applicable categories, types, defensive modifiers, resistances, critical properties and attribution.
+6. Resolve these components collectively as one simultaneous damage event, preserving individual identities and attribution without direct-versus-status priority. Apply applicable Barrier interactions as described in [[Status Damage]] and [[Stability Barrier System]].
+7. Evaluate death after all components of the current event resolve.
+8. Resolve eligible death-triggered effects using the final retained status state immediately before removal.
+9. Remove remaining effects on the dead entity according to their lifecycle rules.
+10. Resolve separately generated subsequent damage events under their own sequence. Discard pending damage against already dead entities without suppressing eligible effects on other targets.
 
-### Failed Applications
+### Offensive Snapshot and Immediate Enemy-Side Modifiers
 
-An application fails when:
+Newly generated personal offensive buffs affect subsequent damage instances only; they do not retroactively alter the triggering snapshot. Stored offensive values remain independent of target-side mitigation and later equipment, attribute or buff changes unless explicitly modified by a specialized mechanic.
 
-- Its ordinary Status Chance roll fails.
-- Application Immunity prevents the application.
-- An explicit mechanic prevents the application.
+New enemy-side modifiers, including Impact DEF reduction, Puncture vulnerability and applicable combination vulnerability, are available to the triggering simultaneous damage event. Apply source aggregation according to [[Status Ownership]]; this does not recursively increase originating stored offensive values. Newly established Viral vulnerability affects applicable HP damage from the triggering event, including eligible ordinary overflow after Barrier destruction, never Barrier damage itself.
 
-Failed applications do not:
+For components with identical Barrier interactions, distribute absorption proportionally to their calculated applicable damage. Specialized penetration, protection and Barrier-exclusive damage retain their individual rules; Barrier-exclusive bonus damage cannot overflow into HP. No universal allocation formula for mixed specialized interactions is established here. See [[Status Damage]], [[Damage Calculation]], [[Viral Wounds]] and [[Stability Barrier System]].
 
-- Add stacks.
-- Replace stacks.
-- Refresh ordinary status durations.
-- Count as successful status-applying hits.
-
-Effect Immunity and DMG Immunity do not inherently constitute failed applications.
-
-### Personal World Stabilization
-
-Players carrying personal World Stabilization into otherwise unrestricted parties cannot apply the corresponding fundamental physical status against the affected enemy.
-
-- Prevented applications count as failed applications.
-- Ordinary Status Chance cannot bypass the restriction.
-- Explicitly guaranteed player applications cannot bypass the restriction.
-- Prevented applications cannot replace stacks or refresh durations.
-- Corresponding direct DMG remains unaffected.
-- Other unrestricted status applications remain possible.
-
-Party-wide World Stabilization does not ordinarily prevent fundamental status applications.
-
-See [[World Stabilization]].
-
-See [[Status Resistance]] and [[Status Stacking]].
-
----
-
-## 9. Application Processing Order
-
-Successful status applications are resolved before calculating the triggering hit's final DMG.
-
-### General Resolution Order
-
-1. Determine the originating offensive DMG.
-2. Determine applicable Status Chances.
-3. Apply Status Chance Resistance and Vulnerability.
-4. Resolve ordinary and guaranteed status applications.
-5. Determine incoming stack Damage Categories and stored values.
-6. Apply successful stacks to their corresponding pools.
-7. Resolve applicable enhanced statuses and completed sets.
-8. Evaluate eligible status combinations.
-9. Calculate the triggering hit's final DMG using the updated target properties.
-10. Resolve the triggering hit and applicable death-related mechanics.
-
-Individual status and combination mechanics may require specialized resolution steps.
-
-### Immediate Offensive Debuffs
-
-Newly applied offensive debuffs can affect the hit responsible for applying them.
-
-This includes:
-
-- Puncture DMG Vulnerability.
-- Impact DEF reduction.
-- Offensive debuffs resulting from newly activated combinations.
-
-### Avoiding Circular Calculations
-
-Stored offensive DMG is determined independently of target-side modifiers.
-
-Newly applied DEF reduction and DMG Vulnerability can therefore affect the triggering hit without recursively increasing its originating stored offensive values.
-
-See [[Status Damage]] and [[Damage Calculation]].
-
----
-
-## 10. Multiple Applications
+## 10. Multiple Applications and Separate Hits
 
 ### Multiple Stacks From One Hit
 
-When one hit applies multiple stacks of the same status:
-
-- Each incoming stack is processed individually.
-- Each stack evaluates the current state of its corresponding pool.
-- Earlier applications can affect the replacement eligibility of subsequent applications.
-- Incoming replacement stacks receive new application timestamps.
+Process each incoming stack individually against the current pool state. Earlier successful applications can affect later retention eligibility. A newly applied record receives its own application timestamp; displaced records routed into secondary retain original timestamps. Prepare applicable completed states and threshold mechanics, but do not prematurely resolve competing ordinary sixth-stack payoffs before the combination priority step.
 
 ### Multiple Statuses From One Hit
 
-When one hit applies multiple different statuses:
+All successful applications of the hit are processed before evaluating combination eligibility. Independent rolls, individual stored properties, ownership and threshold preparation remain intact. Combination activation must not depend solely on arbitrary internal Damage Type iteration order. Atomic application processing does not merge separate damage components or eliminate individual status rules.
 
-- All successful applications are processed before checking combination eligibility.
-- Combination activation must not depend solely on arbitrary internal Damage Type processing order.
-- Applicable completed sets and enhanced statuses are evaluated according to their respective mechanics.
+### Multiple Hits Within a Simulation Tick
 
-See [[Status Combinations]].
-
-### Multiple Simultaneous Hits
-
-Hits occurring during the same simulation tick are processed individually.
-
-- Each hit completes its applicable resolution before the next hit is processed.
-- Subsequent hits use the updated target properties.
-- Simultaneous hits do not inherently share Status Chance rolls or stored values.
-
-The exact deterministic ordering of genuinely simultaneous hits remains an implementation detail.
-
----
+Distinct hits remain distinct damage events, with independent rolls and offensive snapshots. Each completes its applicable resolution before the next resolved hit uses updated target properties. The exact technical scheduling of unrelated concurrent events remains for implementation. This is distinct from simultaneous direct and immediately generated damage within a single event.
 
 ## 11. Status Effect Activation Frequency
 
-The number of applied stacks does not universally determine how often a status effect activates.
+Individual mechanics determine whether an effect activates per successful stack, successful status-applying hit, completed set, threshold, scheduled tick or explicitly defined event. Stack count does not universally determine activation frequency.
 
-Individual status mechanics may activate:
-
-- Per successful stack.
-- Per successful status-applying hit.
-- Per completed set.
-- Per threshold reached.
-- Per scheduled DMG tick.
-- Per explicitly defined event.
-
-### Example — Poison
-
-If one hit successfully applies three Poison stacks:
-
-- Three incoming stacks are processed.
-- Eligible additional maximum HP DMG associated with a successful Poison-applying hit activates only once.
-
-Separate successful hits can each trigger the additional effect.
-
-See [[Poison]].
-
----
+Example: a hit successfully applying three Poison stacks processes all three incoming stacks, but eligible additional maximum-HP DMG associated with the successful Poison-applying hit activates only once. Separate successful hits can each trigger it. Applicable maximum-HP-based damage references the receiving target's current maximum HP at the damage event; stored offensive scaling remains fixed where applicable. See [[Poison]] and [[Status Damage]].
 
 ## 12. Lethal Hits
 
-A lethal hit still resolves its successful status applications before evaluating applicable enemy death mechanics.
+Successful applications, eligible combinations, progression and maintenance from a lethal event resolve before death processing. All simultaneous components resolve before death is evaluated.
 
-### Stored DMG
+Stored offensive DMG is not limited by remaining HP; overkill does not reduce its originating stored offensive value. Target mitigation and actual HP loss remain separate from stored values.
 
-- Stored offensive DMG is not limited by the target's remaining HP.
-- Overkill does not reduce the originating stored offensive value.
-- Target-side mitigation and actual HP loss remain separate from stored offensive DMG.
+Death-triggered effects reference the final retained status state immediately before removal. This includes successful applications, combinations and improvements produced by the lethal event. Consumed or replaced records cannot independently trigger death effects unless their resulting mechanic explicitly preserves them. For example, eligible Poison spreading uses the final retained effect, including an improvement incorporated by lethal Viral maintenance. Follow the individual spreading requirements rather than assuming every Poison application can spread.
 
-### Death-Triggered Mechanics
+Pending damage against the dead target from later events is discarded; eligible death-triggered effects still resolve, including effects on other targets. See [[Status Spreading]] and [[Status Damage]].
 
-Successful status applications from the lethal hit can influence eligible death-triggered mechanics.
+## 13. Secondary Status Applications and Subsequent Events
 
-Example:
+Ordinary status-generated DMG does not automatically perform additional Status Chance rolls or recursively generate ordinary status applications. Explicit scripted applications and spreading remain permitted under their individual rules. They may contribute to ordinary buildup and further eligible combinations, subject to the same eligibility, priority, consumption and stabilization framework.
 
-- Poison spreading may account for eligible status contributions originating from the lethal hit.
+A further damage event explicitly triggered by status-generated DMG resolves separately after the current event, with its own universal resolution sequence; do not recursively merge it into the original simultaneous event. Immediately generated damage belonging to the current hit remains simultaneous under Section 9.
 
-The exact death-triggered behavior is determined individually.
+Status-generated DMG and direct status applications do not inherently trigger ordinary on-hit effects, including Life Steal, Stability refunds, equipment-triggered effects and effects requiring direct attack hits. Explicit individual exceptions remain valid.
 
-See [[Status Spreading]].
-
----
-
-## 13. Secondary Status Applications
-
-Status-generated DMG does not ordinarily perform additional Status Chance rolls.
-
-### Universal Rules
-
-- Ordinary status DMG cannot recursively generate ordinary status applications.
-- Explicit scripted status applications remain permitted.
-- Status spreading is distinct from ordinary Status Chance rolls.
-- Combinations may generate additional status applications through explicitly defined mechanics.
-- These applications may trigger further combinations when their requirements are fulfilled and the interaction is permitted.
-
-### On-Hit Effects
-
-Status-generated DMG and direct status applications do not inherently trigger ordinary on-hit effects.
-
-Examples:
-
-- Life Steal.
-- Stability refunds.
-- Equipment-triggered effects.
-- Effects requiring direct attack hits.
-
-Individual mechanics can explicitly override these restrictions.
-
-See [[Status Damage]].
-
----
+See [[Status Damage]], [[Status Combinations]] and [[Status Spreading]].
 
 ## 14. Aggro From Applications
 
-Applying a status does not inherently generate additional aggro.
-
-- The originating direct attack generates its ordinary aggro.
-- Status-generated DMG subsequently generates its corresponding aggro.
-- Status applications must not duplicate the aggro already generated by the originating hit.
-- Status-generated DMG retains its individual contributor attribution.
-
-See [[Targeting and Aggro]] and [[Status Ownership]].
-
----
+Applying a status does not inherently generate additional aggro. The originating direct attack generates ordinary aggro; status-generated DMG generates applicable aggro according to actual individual attribution. Do not duplicate aggro from the originating hit or distribute shared pool damage equally by ownership. Preserve attribution across simultaneous components and applicable absorbed/overflow damage. See [[Targeting and Aggro]], [[Status Ownership]] and [[Participation and Loot]].
 
 ## 15. Special Rules & Exceptions
 
-Individual status and combination mechanics take priority over universal application rules when explicitly stated.
+When applicable rules conflict, priority from highest to lowest is:
 
-Exceptions should:
+1. Explicit enemy-specific or encounter-specific exceptions.
+2. Individual combination mechanics.
+3. Individual fundamental status mechanics.
+4. Universal status mechanics.
 
-- Be documented within the respective individual status or combination note.
-- Clearly identify the overridden universal mechanic.
-- Be communicated to players through appropriate status descriptions, tooltips or combat feedback where applicable.
-
-See [[Status Visuals]].
-
----
+Document deviations explicitly in the relevant note and identify the overridden scope. All unaffected universal rules remain inherited. Undocumented interactions inherit applicable universal behavior. Obsolete descriptions predating finalized rules are not automatically intentional exceptions. Communicate relevant exceptions through appropriate descriptions, tooltips or feedback where applicable. See [[Status Structural Consolidation]] and [[Status Visuals]].
 
 ## Remaining Development
 
-- Finalize BC% and FC% interactions.
-- Finalize modifier stacking.
-- Determine whether modifiers can introduce Status Chance to Damage Types with zero base Status Chance.
-- Determine deterministic ordering of genuinely simultaneous damage instances.
-- Review threshold resolution for multi-stack applications within individual statuses.
+- Finalize BC/FC interactions, their specific modifier stacking and whether modifiers introduce chance to types with zero base chance.
+- Test specialized multi-stack threshold interactions without changing established combination priority.
 - Review stored DMG and critical behavior for guaranteed damaging applications without originating offensive DMG.
 - Review Otherworldly compatibility individually.
+- Defer exact scheduling of unrelated concurrent damage events, specialized mixed Barrier interactions and rounding to implementation/testing.
+- Defer numerical balancing, scaling limits, party merging and further cleansing development as established in [[Status Structural Consolidation]].
 
 See [[Status Balancing]] and [[Status Consolidation]].
-
----
 
 ## Related Notes
 
 - [[Status]]
+- [[Status Structural Consolidation]]
 - [[Status Stacking]]
 - [[Status Duration]]
 - [[Status Damage]]
@@ -625,3 +255,5 @@ See [[Status Balancing]] and [[Status Consolidation]].
 - [[Attack Principles]]
 - [[Stability Barrier System]]
 - [[Targeting and Aggro]]
+- [[Participation and Loot]]
+- [[Viral Wounds]]
