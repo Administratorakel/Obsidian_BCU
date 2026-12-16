@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gameplay/Combat/Status System/Physical/Slash.md",
+                "file": "Gameplay/Combat/Status System/Physical/Puncture.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Slash"
+              "title": "Puncture"
             }
           }
         ]
@@ -175,6 +175,8 @@
   },
   "active": "fadb0d63f1d24642",
   "lastOpenFiles": [
+    "Gameplay/Combat/Status System/Physical/Impact.md",
+    "Gameplay/Combat/Status System/Physical/Puncture.md",
     "Gameplay/Combat/Status System/Physical/Slash.md",
     "Gameplay/Combat/Status System/Core Mechanics/Status Duration.md",
     "Gameplay/Combat/Status System/Physical/Slash.md",
@@ -202,8 +204,6 @@
     "Gameplay/Combat/Status System/Combinations/Elemental Combinations",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations",
     "Gameplay/Combat/Status System/Combinations/Physical Combinations/Internal Combustion.md",
-    "Gameplay/Combat/Status System/Physical/Impact.md",
-    "Gameplay/Combat/Status System/Combinations/x Shattering Voltage.md",
     "Gameplay/Combat/Status System/Otherworldly",
     "Gameplay/Combat/Combat Philosophies/Weapons",
     "Experimental/Music_Responsive",
